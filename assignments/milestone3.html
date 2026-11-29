@@ -300,14 +300,27 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 <section id="milestone-3-summary" class="level2">
 <h2 class="anchored" data-anchor-id="milestone-3-summary">Milestone 3 summary</h2>
-<p>This milestone is about moving your analysis code <strong>out of your report and into scripts</strong>, and checking your data before you use it.</p>
+<p>This milestone is about moving your analysis code <strong>out of your report and into scripts</strong>, and checking your data before you use it. There are no new tools to set up: you reorganize code you already have, and add checks to it.</p>
 <ul class="task-list">
 <li><label><input type="checkbox">Split your analysis into <strong>4 or more scripts</strong> that take <span class="term" tabindex="0" data-tip="Values you type after the script name when you run it in the terminal, e.g. python scripts/clean.py --input data/raw/data.csv --output data/processed/clean.csv. They let you change inputs and outputs without editing the code.">command line arguments</span></label></li>
-<li><label><input type="checkbox">Add <span class="term" tabindex="0" data-tip="Data validation means automatic checks that your data looks the way your analysis expects (the right columns and types, no impossible values, not too many missing values) before you use it. Here the checks run inside your scripts, so a problem stops the analysis early instead of silently giving wrong results.">data validation</span> checks to your scripts</label></li>
-<li><label><input type="checkbox">Make your report a <code>.qmd</code> that <strong>shows</strong> the figures and tables your scripts saved, instead of computing them</label></li>
-<li><label><input type="checkbox">Add any new packages to your environment and publish a new Docker image</label></li>
+<li><label><input type="checkbox">Add <span class="term" tabindex="0" data-tip="Data validation means automatic checks that your data looks the way your analysis expects (the right columns and types, no impossible values, not too many missing values) before you use it. Here the checks run inside your scripts, so a problem stops the analysis early instead of silently giving wrong results.">data validation</span> checks: at least one for each item on the textbook’s checklist</label></li>
+<li><label><input type="checkbox">Make your report <strong>show</strong> the figures and tables your scripts saved, instead of computing them</label></li>
+<li><label><input type="checkbox">Add any new packages to your environment</label></li>
 <li><label><input type="checkbox">Update your <code>README</code> so it says how to run each script in the container</label></li>
 </ul>
+<div class="callout callout-style-default callout-important callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Important</span>You only lose points once for the same mistake
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>If you lost points for something in Milestone 2, we won’t take points off again for it in Milestone 3. Still fix it once you get the feedback: in Milestone 4 you can win back points for it.</p>
+</div>
+</div>
 <div class="callout callout-style-default callout-important callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
@@ -318,11 +331,11 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p>An example Milestone 3 that corresponds to our expectations is here: <strong><a href="https://github.com/ttimbers/breast-cancer-predictor/tree/2.0.0">Breast Cancer Predictor 2.0.0</a></strong>. Look at its <code>scripts/</code> folder and its <code>README</code>. It uses conda for its environment: ignore that part and keep the uv/renv setup from Milestone 2.</p>
+<p>An example Milestone 3 that corresponds to our expectations from this year is here: <strong><a href="https://github.com/UBC-MDS/DSCI_522_project-template-breast-cancer-predictor/tree/2.0.0">Breast Cancer Predictor in Python 2.0.0</a></strong>. It is the same project as the Milestone 2 example, one step further. Use it as your model: compare your repository with it before you submit.</p>
 </div>
 </div>
 <div class="callout callout-style-default callout-tip callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-3-contents" aria-controls="callout-3" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-4-contents" aria-controls="callout-4" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
@@ -331,7 +344,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-3" class="callout-3-contents callout-collapse collapse">
+<div id="callout-4" class="callout-4-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <ul>
 <li><a href="https://ubc-dsci.github.io/reproducible-and-trustworthy-workflows-for-data-science/lectures/scripts.html">Scripts</a>: writing scripts with command line arguments (<code>click</code> and <code>docopt</code>)</li>
@@ -347,16 +360,19 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <li><p><strong>Split your analysis into 4 or more scripts</strong> (<code>.py</code> or <code>.R</code>) in a <code>scripts/</code> folder, one script per step of the analysis. The code doesn’t need to be turned into functions yet (that is Milestone 4). A common split:</p>
 <ul>
 <li>download the data</li>
-<li>clean and split the data</li>
+<li>clean, validate and split the data</li>
 <li>exploratory figures and tables</li>
 <li>fit the model and evaluate it</li>
 </ul></li>
 <li><p><strong>Chain them:</strong> the files one script writes are the files the next script reads.</p></li>
 <li><p><strong>Give every script command line arguments</strong> for at least its input path and its output path, so nothing is hard-coded. Use <a href="https://click.palletsprojects.com/"><code>click</code></a> in Python, or <code>docopt</code> in R. Use descriptive file names (<code>data/processed/cancer_train.csv</code>, not <code>data/file.csv</code>).</p></li>
-<li><p><strong>Save every figure and table to a file</strong> (for example in <code>results/</code>), so the report can show it.</p></li>
+<li><p><strong>Save every figure and table to a file in <code>results/</code></strong>, so the report can show it: figures as <code>.png</code>, tables as <code>.csv</code> (not as images, so the report shows them as real tables).</p></li>
+<li><p><strong>Document each script:</strong> a short comment or docstring at the top that says what it does, and a help text for every argument (<code>help=</code> in <code>click</code>, the usage block in <code>docopt</code>).</p></li>
+<li><p><strong>Set a seed</strong> in any script that uses randomness (a train/test split, cross-validation), for example as a <code>--seed</code> argument, so it gives the same result every run.</p></li>
 </ol>
+<p>Write the code in the <a href="https://black.readthedocs.io/en/stable/the_black_code_style/index.html">black</a> (Python) or <a href="https://style.tidyverse.org/">tidyverse</a> (R) style.</p>
 <div class="callout callout-style-default callout-tip callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-4-contents" aria-controls="callout-4" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-5-contents" aria-controls="callout-5" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
@@ -365,7 +381,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-4" class="callout-4-contents callout-collapse collapse">
+<div id="callout-5" class="callout-5-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <table class="caption-top table">
 <colgroup>
@@ -387,7 +403,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <td><code>data/raw/...</code></td>
 </tr>
 <tr class="even">
-<td>clean and split</td>
+<td>clean, validate and split</td>
 <td>the raw data</td>
 <td>cleaned train and test files in <code>data/processed/</code></td>
 </tr>
@@ -416,39 +432,58 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <section id="add-data-validation-checks" class="level3">
 <h3 class="anchored" data-anchor-id="add-data-validation-checks">2. Add data validation checks</h3>
 <ol type="1">
-<li><strong>Write the checks as code in your scripts</strong>, for example in the script that cleans or splits the data.</li>
-<li><strong>Write at least one check for each item</strong> in the textbook’s <a href="https://ubc-dsci.github.io/reproducible-and-trustworthy-workflows-for-data-science/lectures/data-validation.html#data-validation-checklist">data validation checklist</a>.</li>
+<li><strong>Write the checks as code in your scripts</strong>, usually in the script that cleans the data, right after it reads the raw data.</li>
+<li><strong>Write at least one check for each of the 11 items</strong> in the textbook’s <a href="https://ubc-dsci.github.io/reproducible-and-trustworthy-workflows-for-data-science/lectures/data-validation.html#data-validation-checklist">data validation checklist</a>. Checks about columns (names, types, missing values, value ranges, categories) must cover <strong>every column your analysis uses</strong>.</li>
 <li><strong>Decide what happens when a check fails</strong> (stop with an error, or warn and continue), and make the code do that.</li>
-<li><strong>Don’t leak test data:</strong> checks that look at relationships between columns (such as correlations) run on the training data only.</li>
+<li><strong>Don’t leak test data:</strong> checks that look at relationships between columns (the two correlation checks) run on the training data only, after the split.</li>
 </ol>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-6-contents" aria-controls="callout-6" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Which tool covers which checklist item
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-6" class="callout-6-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<ul>
+<li><strong>Python:</strong> a <code>pandera</code> schema covers column names, types, missing values, value ranges, category levels, duplicates and empty rows. For the two correlation checks, compute the correlations with <code>pandas</code> (<code>.corr()</code>) and raise an error if one is above a threshold you choose. Skip Deepchecks, which the textbook also shows: it doesn’t work with this year’s package versions.</li>
+<li><strong>R:</strong> <code>pointblank</code> covers the same column and row checks. For the correlations, compute them with <code>cor()</code> and stop with an error if one is above your threshold.</li>
+<li><strong>File format and target distribution:</strong> a few lines of plain code are fine (for example, check the file ends in <code>.csv</code> and reads without errors, and that each class is at least a set share of the rows).</li>
+</ul>
+</div>
+</div>
+</div>
 </section>
 <section id="make-your-report-show-your-scripts-results" class="level3">
 <h3 class="anchored" data-anchor-id="make-your-report-show-your-scripts-results">3. Make your report show your scripts’ results</h3>
 <ol type="1">
-<li>If your report is not a <code>.qmd</code> yet, convert it: <code>quarto convert report.ipynb</code> for a Jupyter notebook, or just rename an <code>.Rmd</code> file to <code>.qmd</code>.</li>
-<li>Replace the analysis code in the report with code that <strong>reads and displays</strong> the figures and tables your scripts saved.</li>
-<li>Don’t polish its formatting yet (cross-references, citations, hidden code): that is Milestone 4.</li>
-<li>After you re-render it, copy it to <code>docs/index.html</code> again and push, so the report on GitHub Pages stays current (see <a href="../assignments/milestone2.html#publish-your-report-on-github-pages">Milestone 2</a>).</li>
+<li>Replace the analysis code in your report with code that <strong>reads and displays</strong> the files your scripts saved: figures with <code>![caption](../results/your-figure.png)</code>, tables by reading the <code>.csv</code> and putting the data frame on the last line of the code cell (not inside <code>print()</code>), so it shows as a table. Don’t use screenshots. Paths in the report are relative to the report’s own folder (hence the <code>../</code>).</li>
+<li>Don’t polish its formatting yet (cross-references, citations, hidden code, numbers filled in by code): that is Milestone 4, and you practise it in <a href="../assignments/individual3.html">Individual Assignment 3</a>.</li>
+<li><strong>Republish it</strong> as in <a href="../assignments/milestone2.html#publish-your-report-on-github-pages">Milestone 2</a>: render, copy it to <code>docs/index.html</code>, and push. Keep <code>embed-resources: true</code>: it packs your figures from <code>results/</code> into the HTML file, so they show on GitHub Pages.</li>
 </ol>
 </section>
 <section id="update-your-environment" class="level3">
 <h3 class="anchored" data-anchor-id="update-your-environment">4. Update your environment</h3>
-<p>Your scripts probably use new packages (<code>click</code> or <code>docopt</code>, a validation package). Add each one, pinned, the same way you did in Milestone 2: add it with uv or renv, commit the changed files and push, let GitHub Actions publish a new image and update the tag in <code>docker-compose.yml</code>, then <code>git pull</code> and <code>docker compose pull</code>. (<a href="https://ubc-mds.github.io/DSCI_521_platforms-dsci_book/lectures/virtual-environments-uv.html">uv recap from DSCI 521</a>)</p>
+<p>Your scripts probably use new packages (<code>click</code> or <code>docopt</code>, a validation package). Add each one, pinned, the same way as in <a href="../assignments/milestone2.html#put-your-environment-in-a-container">Milestone 2</a> (step 6): on a branch, add it with uv or renv, commit and push. GitHub Actions publishes a new image and updates the tag in <code>docker-compose.yml</code> for you. Then run <code>git pull</code> and <code>docker compose pull</code>. (<a href="https://ubc-mds.github.io/DSCI_521_platforms-dsci_book/lectures/virtual-environments-uv.html">uv recap from DSCI 521</a>)</p>
 </section>
 <section id="update-your-readme" class="level3">
 <h3 class="anchored" data-anchor-id="update-your-readme">5. Update your <code>README</code></h3>
-<p>Your <code>README</code> must say <strong>how to run each script</strong>, in order, with the exact command and its arguments, using the container (<code>docker compose run --rm analysis-env ...</code>), then how to render the report.</p>
+<p>Keep the setup steps from Milestone 2 (ssh key, <code>docker compose pull</code>). Then add <strong>how to run each script, in order</strong>, with the exact command and its arguments in the container (<code>docker compose run --rm analysis-env ...</code>), and finally how to render the report.</p>
 <div class="callout callout-style-default callout-important callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Important</span>5 all-or-nothing points for your README instructions
+<span class="screen-reader-only">Important</span>Reproducibility is worth 20 points
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p>If someone can’t run each of your scripts and render your report by following your instructions <strong>exactly as written</strong>, you lose all 5 points. Test them on <strong>both Windows and Mac</strong>. If your team doesn’t have both, ask another team to test them.</p>
+<p>We clone your repository, then run every script and render your report by following your <code>README</code> <strong>exactly as written</strong>. The less of it we can run (a missing package, a wrong file path, a step we had to guess or fix), the more points you lose. Test them on <strong>both Windows and Mac</strong>. If your team doesn’t have both, ask another team to test them.</p>
 </div>
 </div>
 </section>
@@ -456,18 +491,17 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <section id="submission-instructions" class="level2">
 <h2 class="anchored" data-anchor-id="submission-instructions">Submission instructions</h2>
 <ol type="1">
-<li>Just before you submit, create a GitHub release named exactly <code>2.0.0</code> (<a href="https://docs.github.com/en/repositories/releasing-projects-on-github/managing-releases-in-a-repository#creating-a-release">how to create a release</a>).</li>
+<li>Just before you submit, after your last commit, create a GitHub release named exactly <code>2.0.0</code> (<a href="https://docs.github.com/en/repositories/releasing-projects-on-github/managing-releases-in-a-repository#creating-a-release">how to create a release</a>).</li>
 <li>On Gradescope, enter these three URLs (there is no PDF to make):
 <ul>
-<li>the GitHub release</li>
+<li>the GitHub release: the link ending in <code>/releases/tag/2.0.0</code>, not <code>/releases/latest</code> (which changes at your next release)</li>
 <li>your group project’s repository (general one without GitHub release)</li>
-<li>your report on GitHub Pages</li>
 <li>your report on GitHub Pages</li>
 </ul></li>
 </ol>
 <p>You don’t need to include Milestone 2 feedback in this submission.</p>
 <div class="callout callout-style-default callout-tip callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-6-contents" aria-controls="callout-6" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-8-contents" aria-controls="callout-8" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
@@ -476,45 +510,43 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-6" class="callout-6-contents callout-collapse collapse">
+<div id="callout-8" class="callout-8-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <ul class="task-list">
-<li><label><input type="checkbox">At least 4 scripts, each taking its input and output paths as command line arguments</label></li>
-<li><label><input type="checkbox">Each script reads what the previous one wrote</label></li>
-<li><label><input type="checkbox">At least one validation check for each item in the data validation checklist, with a planned response when it fails</label></li>
-<li><label><input type="checkbox">Your report is a <code>.qmd</code> that shows saved figures and tables instead of computing them</label></li>
-<li><label><input type="checkbox">Every new package is pinned, and <code>docker-compose.yml</code> uses the new image’s <code>sha-</code> tag</label></li>
-<li><label><input type="checkbox">Someone on Windows and someone on Mac followed your <code>README</code> steps exactly</label></li>
-<li><label><input type="checkbox">Your report on GitHub Pages matches your release</label></li>
-<li><label><input type="checkbox">No generated files committed by mistake (except <code>docs/</code>, which GitHub Pages needs)</label></li>
+<li><label><input type="checkbox">At least 4 scripts in <code>scripts/</code>, each with its input and output paths as command line arguments, and help text for each</label></li>
+<li><label><input type="checkbox">Each script reads what the previous one wrote, and saves figures (<code>.png</code>) and tables (<code>.csv</code>) in <code>results/</code></label></li>
+<li><label><input type="checkbox">Every script that uses randomness sets a seed</label></li>
+<li><label><input type="checkbox">At least one check for each of the 11 checklist items, covering every column you use</label></li>
+<li><label><input type="checkbox">Each check really fails when you feed it bad data (try it on a copy with a planted problem)</label></li>
+<li><label><input type="checkbox">The correlation checks use the training data only</label></li>
+<li><label><input type="checkbox">Your report reads the saved figures and tables, and computes nothing itself</label></li>
+<li><label><input type="checkbox">Every new package is pinned, and <code>docker-compose.yml</code> uses your newest <code>sha-</code> tag</label></li>
+<li><label><input type="checkbox">Someone on Windows and someone on Mac cloned your repository fresh, ran every <code>README</code> command exactly, and got the report without changing any file</label></li>
+<li><label><input type="checkbox">Your report on GitHub Pages shows all its figures and matches your release</label></li>
+<li><label><input type="checkbox">No unnecessary files are committed (such as <code>.venv/</code>, <code>renv/library/</code>, <code>.DS_Store</code>, or <code>_files/</code> folders)</label></li>
 <li><label><input type="checkbox">You created the <code>2.0.0</code> release</label></li>
 </ul>
 </div>
 </div>
 </div>
-<div class="callout callout-style-default callout-tip callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-7-contents" aria-controls="callout-7" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout callout-style-default callout-important callout-titled">
+<div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Tip</span>Teamwork expectations (these are marked)
+<span class="screen-reader-only">Important</span>Teamwork expectations (these are marked)
 </div>
-<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-7" class="callout-7-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <ul>
 <li><strong>Everyone contributes equally</strong> to code, writing and project management, shown by a roughly equal number of commits, pull request reviews and GitHub issue comments.</li>
-<li>Use the <a href="https://docs.github.com/en/get-started/using-github/github-flow">GitHub flow</a>: a branch for each feature or fix, reviewed by at least one teammate before the pull request is merged.</li>
+<li>Use the <a href="https://docs.github.com/en/get-started/using-github/github-flow">GitHub flow</a>: a small branch for each feature or fix, in your team’s repository (not a fork), with a name that says what it does (<code>add-validation-checks</code>, not <code>branch1</code>). Every change goes through a pull request, reviewed by at least one teammate before it is merged.</li>
 <li>Commit and push every time you work on the project, with meaningful commit messages (one or two less meaningful ones are OK).</li>
-<li>Talk to your teammates in GitHub issues, not email or Slack: at least 3 issues per person on average in this milestone.</li>
+<li>Talk to your teammates in GitHub issues, not email or Slack: at least 3 issues per person on average in this milestone. Close an issue when it is done.</li>
 <li>Your question, analysis and visualization should make sense. They don’t have to be complicated.</li>
-<li>Your analysis should be correct and run reproducibly from your <code>README</code> instructions.</li>
-<li>Follow the <a href="https://black.readthedocs.io/en/stable/the_black_code_style/index.html">black style guide</a> (Python) or the <a href="https://style.tidyverse.org/">tidyverse style guide</a> (R).</li>
 <li>Write your <code>README</code> in full sentences with proper grammar. Keep point form under 10% of it.</li>
 </ul>
-</div>
 </div>
 </div>
 
