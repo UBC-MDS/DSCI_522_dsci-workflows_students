@@ -203,7 +203,7 @@
   <div class="reveal">
     <div class="slides">
 
-<section id="title-slide" data-notes="[1] iClicker Cloud open<br>[2] Encourage questions: if one student has a question, likely others do too.<br>[3] Connect my logitech highlighter<br>[4] Connect my writing notepad to the laptop" class="quarto-title-block center">
+<section id="title-slide" data-notes="[1] iClicker Cloud open<br>[2] Encourage questions: if one student has a question, likely others do too.<br>[3] Connect my logitech highlighter<br>[4] Connect my writing notepad to the laptop<br>[5] Before class, at home (large image, not on classroom wifi): docker pull ttimbers/dsci-522-individual-assignment-quarto-r:86552dd<br>[6] Before class: start Docker Desktop. Log in to github.com in the browser. Have the demo repository from lecture 5 cloned (dsci522-scripts-validation-demo).<br>[7] Before class: check that my GitHub account has no repository called dsci522-ia3-quarto yet (pick another name if it does).<br>[8] Demo from the IA3 page with the R template: RStudio at localhost:8787, username rstudio, password password.<br>Time plan (70 min):<br>0 to 5: recap, what <strong>name</strong> does<br>5 to 12: why not Word, reports powered by code, IA3 overview<br>12 to 22: demo, IA3 steps 1 to 3 (repository, docker compose up, script)<br>22 to 52: demo, IA3 step 4 (the 7 edits)<br>52 to 60: demo, render to HTML and PDF, push<br>60 to 66: optional bonus, GitHub Actions, clean up<br>66 to 70: Milestone 3 tips, readings" class="quarto-title-block center">
   <h1 class="title">DSCI 522 Lecture 6</h1>
   <p class="subtitle">Reproducible reports</p>
 
@@ -217,98 +217,236 @@ Sky Sheng
 
 </section>
 <section>
-<section id="recap-from-non-interactive-scripts" class="title-slide slide level1 center">
-<h1>📜 Recap from non-interactive scripts</h1>
+<section id="recap-non-interactive-scripts" class="title-slide slide level1 center">
+<h1>Recap: non-interactive scripts</h1>
 
 </section>
 <section id="recap-what-is-__main__" class="slide level2">
 <h2>Recap: What is <code>__main__</code>?</h2>
 <p><code>__name__</code> is a special built-in variable in Python. The value of <code>__name__</code> depends on how the Python file is being executed:</p>
 <ul>
-<li>When you run the script directly: <code>_name__</code> == “<strong>main</strong>”</li>
+<li>When you run the script directly: <code>__name__</code> == “<strong>main</strong>”</li>
 <li>When you import the script as a module: <code>__name__</code> == the module’s name (filename without <code>.py</code>)</li>
 </ul>
 </section>
-<section id="try-it-out-yourself" class="slide level2 scrollable">
-<h2>Try it out yourself! 👩‍💻</h2>
-<div class="smaller" style="font-size: 0.8em;">
-<p>Let’s use the same repostiory as we have been using in the past 2 lectures:</p>
+<section id="try-it-out-yourself" class="slide level2 scrollable" style="font-size: 0.8em;">
+<h2>Try it out yourself!</h2>
+<p>Use the same repository as last lecture:</p>
 <ol type="1">
-<li>Clone the repository if you have not yet done so:</li>
+<li>Clone it if you have not yet done so, then <code>uv sync</code>:</li>
 </ol>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode numberSource bash number-lines code-with-copy"><code class="sourceCode bash"><span id="cb1-1"><a aria-label="1"></a><span class="fu">git</span> clone https://github.com/skysheng7/DSCI522_data_validation_demo.git</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<ul>
-<li>If you already cloned this repository last time, please <code>git pull</code> to get the latest updates.</li>
-</ul>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode numberSource bash number-lines code-with-copy"><code class="sourceCode bash"><span id="cb1-1"><a aria-label="1"></a><span class="fu">git</span> clone https://github.com/skysheng7/dsci522-scripts-validation-demo.git</span>
+<span id="cb1-2"><a aria-label="2"></a><span class="bu">cd</span> dsci522-scripts-validation-demo</span>
+<span id="cb1-3"><a aria-label="3"></a><span class="ex">uv</span> sync</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <ol start="2" type="1">
-<li><p>You can open this folder with any IDE or your choice. You do not neccessarily need to do <code>docker compose up</code> to launch the container.</p></li>
-<li><p>Go to the <code>scripts</code> directory, and run the <code>main_test.py</code> script.</p></li>
-<li><p>Run the <code>import_main_test.py</code> script.</p></li>
-<li><p>Observe the outputs.</p></li>
+<li>Go to the <code>scripts</code> folder and run both scripts:</li>
 </ol>
-</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode numberSource bash number-lines code-with-copy"><code class="sourceCode bash"><span id="cb2-1"><a aria-label="1"></a><span class="bu">cd</span> scripts</span>
+<span id="cb2-2"><a aria-label="2"></a><span class="ex">uv</span> run python main_test.py</span>
+<span id="cb2-3"><a aria-label="3"></a><span class="ex">uv</span> run python import_main_test.py</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<ol start="3" type="1">
+<li>Observe the outputs.</li>
+</ol>
+<aside class="notes">
+<p>If you already cloned it last lecture: <code>git pull</code> first. No Docker needed for this one.</p>
+<p>Expected output:</p>
+<ul>
+<li><code>main_test.py</code>: <code>__name__ is: __main__</code>, then <code>Running as main script</code> and <code>Hello from my_function!</code></li>
+<li><code>import_main_test.py</code>: only <code>__name__ is: main_test</code>. The code under <code>if __name__ == "__main__":</code> did not run.</li>
+</ul>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
 </section>
-<section id="run-the-scripts-and-observe-how-__name__-changes-depending-on-how-the-script-is-being-executed." class="slide level2">
-<h2>Run the scripts and observe how <code>__name__</code> changes depending on how the script is being executed.</h2>
+<section id="run-the-scripts-and-observe-how-__name__-changes-depending-on-how-the-script-is-being-executed" class="slide level2">
+<h2>Run the scripts and observe how <code>__name__</code> changes depending on how the script is being executed</h2>
 <div class="smaller" style="font-size: 0.8em;">
 <p><code>main_test.py</code> script</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a aria-label="1"></a><span class="bu">print</span>(<span class="ss">f"__name__ is: </span><span class="sc">{</span><span class="va">__name__</span><span class="sc">}</span><span class="ss">"</span>)</span>
-<span id="cb2-2"><a aria-label="2"></a></span>
-<span id="cb2-3"><a aria-label="3"></a><span class="kw">def</span> my_function():</span>
-<span id="cb2-4"><a aria-label="4"></a>    <span class="bu">print</span>(<span class="st">"Hello from my_function!"</span>)</span>
-<span id="cb2-5"><a aria-label="5"></a></span>
-<span id="cb2-6"><a aria-label="6"></a><span class="cf">if</span> <span class="va">__name__</span> <span class="op">==</span> <span class="st">"__main__"</span>:</span>
-<span id="cb2-7"><a aria-label="7"></a>    <span class="bu">print</span>(<span class="st">"Running as main script"</span>)</span>
-<span id="cb2-8"><a aria-label="8"></a>    my_function()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a aria-label="1"></a><span class="bu">print</span>(<span class="ss">f"__name__ is: </span><span class="sc">{</span><span class="va">__name__</span><span class="sc">}</span><span class="ss">"</span>)</span>
+<span id="cb3-2"><a aria-label="2"></a></span>
+<span id="cb3-3"><a aria-label="3"></a></span>
+<span id="cb3-4"><a aria-label="4"></a><span class="kw">def</span> my_function():</span>
+<span id="cb3-5"><a aria-label="5"></a>    <span class="bu">print</span>(<span class="st">"Hello from my_function!"</span>)</span>
+<span id="cb3-6"><a aria-label="6"></a></span>
+<span id="cb3-7"><a aria-label="7"></a></span>
+<span id="cb3-8"><a aria-label="8"></a><span class="cf">if</span> <span class="va">__name__</span> <span class="op">==</span> <span class="st">"__main__"</span>:</span>
+<span id="cb3-9"><a aria-label="9"></a>    <span class="bu">print</span>(<span class="st">"Running as main script"</span>)</span>
+<span id="cb3-10"><a aria-label="10"></a>    my_function()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p><code>import_main_test.py</code> script</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a aria-label="1"></a><span class="im">import</span> main_test</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb4-1"><a aria-label="1"></a><span class="im">import</span> main_test</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
+<aside class="notes">
+<p>Why it matters: next week, a test file imports the functions from your scripts. Without the main guard, importing a script would also run the whole analysis.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
 </section>
 <section id="todays-topic-reproducible-reports" class="slide level2">
 <h2>Today’s topic: Reproducible reports</h2>
 
 <img data-src="images/otter_quarto.jpg" style="margin-bottom: 0px;" width="3600" class="r-stretch"></section></section>
 <section>
-<section id="what-you-see-is-what-you-get-wysiwyg-editors" class="title-slide slide level1 center">
-<h1>What You See Is What You Get (WYSIWYG) editors</h1>
-<p>Do you have any complains with Microsoft Word documents? 😅</p>
+<section id="what-could-go-wrong-in-a-word-report" class="title-slide slide level1 center">
+<h1>What could go wrong in a Word report?</h1>
+
 </section>
-<section id="reproducible-reports-powered-by-code" class="slide level2">
-<h2>Reproducible reports powered by code</h2>
+<section id="your-supervisor-asks-for-one-more-figure-at-the-top" class="slide level2">
+<h2>Your supervisor asks for one more figure, at the top</h2>
+<ul>
+<li class="fragment">Every figure number after it is now wrong</li>
+<li class="fragment">So is every “see Figure 2” in the text</li>
+<li class="fragment">The table was copied from your code: is it from the latest data?</li>
+<li class="fragment">The reference list was typed by hand: did you cite them all?</li>
+</ul>
+<aside class="notes">
+<p>Ask first: “who has written a thesis or report in Word, and then had to add a figure?” Let them tell their stories before revealing the bullets.</p>
+<p>Each bullet is a job a human does by hand, and humans forget. Today Quarto does every one of these jobs for us: that is IA3.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="reports-powered-by-code" class="slide level2">
+<h2>Reports powered by code</h2>
 <ul>
 <li><p>You are very familiar with <strong><em>R Markdown</em></strong> &amp; <strong><em>Jupyter</em></strong> already.</p></li>
 <li><p>You might have used <strong><em>LaTeX</em></strong> in the past.</p></li>
-<li><p>Today we will talk about <strong><em>Quarto</em></strong>! All of the slides, website you have seeen in this course are built with Quarto!</p>
+<li><p>Today we will talk about <strong><em>Quarto</em></strong>! All of the slides and the website you have seen in this course are built with Quarto!</p>
 <ul>
-<li>Why we use <strong><em>Quarto</em></strong> over <strong><em>LaTeX</em></strong>? 🤔</li>
+<li>Why do we use <strong><em>Quarto</em></strong> over <strong><em>LaTeX</em></strong>?</li>
 </ul></li>
 </ul>
 </section>
-<section id="converting-jupyter-notebooks-to-quarto" class="slide level2 scrollable">
-<h2>Converting Jupyter Notebooks to Quarto</h2>
-<div class="smaller" style="font-size: 0.8em;">
-<ol type="1">
-<li>Install quarto in your conda environment if you have not yet done so.</li>
-</ol>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4"><pre class="sourceCode numberSource bash number-lines code-with-copy"><code class="sourceCode bash"><span id="cb4-1"><a aria-label="1"></a><span class="ex">conda</span> install quarto</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<ul>
-<li>Note: Please remember to redo conda lock of your enviornment, rebuild docker image after instaling quarto.</li>
-<li>If you are running things locally, you may need to manually convert your conda enviornment to jupyter kernel:</li>
-</ul>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5"><pre class="sourceCode numberSource bash number-lines code-with-copy"><code class="sourceCode bash"><span id="cb5-1"><a aria-label="1"></a><span class="ex">python</span> <span class="at">-m</span> ipykernel install <span class="at">--user</span> <span class="at">--name</span> <span class="op">&lt;</span>conda_env_name<span class="op">&gt;</span> --display-name <span class="st">"Python (&lt;conda_env_name&gt;)"</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<ol start="2" type="1">
-<li>Convert your Jupyter Notebook to Quarto.</li>
-</ol>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb6"><pre class="sourceCode numberSource bash number-lines code-with-copy"><code class="sourceCode bash"><span id="cb6-1"><a aria-label="1"></a><span class="ex">quarto</span> convert notebook.ipynb</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</div>
+<section id="ia3-one-messy-report-7-edits" class="slide level2" style="font-size: 0.62em;">
+<h2>IA3: one messy report, 7 edits</h2>
+<table class="caption-top">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Edit</th>
+<th>By hand in Word</th>
+<th>In Quarto</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td>Type the section names and the table of contents</td>
+<td><code>#</code> headers, <code>toc: true</code></td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td>Type every citation and the reference list</td>
+<td><code>[@key]</code>, <code>bibliography: references.bib</code></td>
+</tr>
+<tr class="odd">
+<td>3</td>
+<td>Type “Figure 1:” under each figure</td>
+<td>caption and <code>#fig-</code> label</td>
+</tr>
+<tr class="even">
+<td>4</td>
+<td>Type “Table 1.” above the table</td>
+<td><code>tbl-cap</code> and <code>tbl-</code> label</td>
+</tr>
+<tr class="odd">
+<td>5</td>
+<td>Type “see Figure 1” in the text</td>
+<td><code>@fig-horse-pop</code></td>
+</tr>
+<tr class="even">
+<td>6</td>
+<td>Copy a result from your code into a sentence</td>
+<td><code>`{python} largest_sd`</code></td>
+</tr>
+<tr class="odd">
+<td>7</td>
+<td>Delete the code from the printout</td>
+<td><code>echo: false</code></td>
+</tr>
+</tbody>
+</table>
+<p>Instructions: <a href="https://ubc-mds.github.io/DSCI_522_dsci-workflows_students/assignments/individual3.html">Individual Assignment 3</a></p>
+<aside class="notes">
+<p>Point back at the previous slide: every row is one of the jobs a human forgot. We do all 7 together today, so you finish IA3 in class and can spend the week on Milestone 3.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
 </section></section>
 <section>
-<section id="quarto-demo" class="title-slide slide level1 center">
-<h1>👩‍💻 Quarto demo</h1>
-<p>We will use this repository to demo Quarto today: <a href="https://github.com/UBC-MDS/dsci-522-individual-assignment-quarto-python">https://github.com/UBC-MDS/dsci-522-individual-assignment-quarto-python</a></p>
+<section id="steps-1-to-3-set-up" class="title-slide slide level1 center">
+<h1>Steps 1 to 3: set up</h1>
+
+</section>
+<section id="demo-ia3-steps-1-to-3" class="slide level2">
+<h2>Demo: IA3 steps 1 to 3</h2>
+<p>Follow along on the <a href="https://ubc-mds.github.io/DSCI_522_dsci-workflows_students/assignments/individual3.html#instructions">IA3 page</a>:</p>
 <ul>
-<li>Quarto in RStudio</li>
-<li>Quarto in VSCode</li>
+<li>Make the repository from the template</li>
+<li>Start the container with <code>docker compose up</code></li>
+<li>Make the figures and the table: <a href="https://ubc-mds.github.io/DSCI_522_dsci-workflows_students/assignments/individual3.html#commands-to-run">Commands to run</a></li>
+</ul>
+</section></section>
+<section>
+<section id="the-7-edits" class="title-slide slide level1 center">
+<h1>The 7 edits</h1>
+
+</section>
+<section id="demo-ia3-step-4-the-7-edits" class="slide level2">
+<h2>Demo: IA3 step 4, the 7 edits</h2>
+<p>Follow along on the <a href="https://ubc-mds.github.io/DSCI_522_dsci-workflows_students/assignments/individual3.html#step-4">IA3 page</a>:</p>
+<ul>
+<li>One edit at a time, render after each one</li>
+<li>The code for every edit: <a href="https://ubc-mds.github.io/DSCI_522_dsci-workflows_students/assignments/individual3.html#syntax-you-need">Syntax you need</a></li>
+</ul>
+</section></section>
+<section>
+<section id="render-push-publish" class="title-slide slide level1 center">
+<h1>Render, push, publish</h1>
+
+</section>
+<section id="demo-ia3-steps-5-to-7" class="slide level2">
+<h2>Demo: IA3 steps 5 to 7</h2>
+<p>Follow along on the <a href="https://ubc-mds.github.io/DSCI_522_dsci-workflows_students/assignments/individual3.html#instructions">IA3 page</a>:</p>
+<ul>
+<li>Render to HTML and PDF, then commit and push</li>
+<li>Optional bonus: <a href="https://ubc-mds.github.io/DSCI_522_dsci-workflows_students/assignments/individual3.html#github-pages-bonus">publish with GitHub Actions</a></li>
+<li>Clean up the container</li>
 </ul>
 </section>
 <section id="tips-for-m3" class="slide level2">
@@ -316,11 +454,11 @@ Sky Sheng
 <div class="smaller" style="font-size: 0.95em;">
 <p>Scripts:</p>
 <ul>
-<li class="fragment">At least 4 scripts, living in a folder with reasonable name (e.g., <code>scripts</code>).</li>
-<li class="fragment">README should document exactly how to run each in command line (in sequence).</li>
+<li class="fragment">At least 4 scripts, living in a folder with a reasonable name (e.g., <code>scripts</code>).</li>
+<li class="fragment">README should document exactly how to run each in the command line (in sequence).</li>
 <li class="fragment">All scripts should run, no error, no warning.</li>
 <li class="fragment">All output (e.g., plots, tables, artifacts) should be saved by code in the script.</li>
-<li class="fragment">Well organized, broken down into smaller scripts. Well documented, consistent namiing and documentation style.</li>
+<li class="fragment">Well organized, broken down into smaller scripts. Well documented, with consistent naming and documentation style.</li>
 </ul>
 </div>
 </section>
@@ -340,17 +478,17 @@ Sky Sheng
 </div>
 </section></section>
 <section id="milestone-grading-policy-update" class="title-slide slide level1 center">
-<h1>🎯 Milestone grading policy update</h1>
+<h1>Milestone grading policy update</h1>
 <div class="smaller" style="font-size: 0.8em;">
 <ul>
-<li>In week 4, you will get the chance to make changes based on TA’s feedback. You will be able to get 50% of the points back for each question you lost marks for through M1-M3.</li>
+<li>In week 4, you will get the chance to make changes based on TA’s feedback. You will be able to get 50% of the points back for each question you lost marks for in M1 to M3.</li>
 </ul>
 </div>
 </section>
 
 <section>
 <section id="good-luck-with-m3" class="title-slide slide level1 center">
-<h1>⭐️ Good luck with M3!</h1>
+<h1>Good luck with M3!</h1>
 
 </section>
 <section id="readings-for-this-lecture" class="slide level2" style="font-size: 0.85em;">
