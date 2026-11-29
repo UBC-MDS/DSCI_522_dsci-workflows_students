@@ -26,20 +26,28 @@ with a focus on reproducible and trustworthy workflows.
 
 This milestone is about moving your analysis code **out of your report and into scripts**,
 and checking your data before you use it.
+There are no new tools to set up: you reorganize code you already have, and add checks to it.
 
 - [ ] Split your analysis into **4 or more scripts** that take [command line arguments]{.term tabindex="0" data-tip="Values you type after the script name when you run it in the terminal, e.g. python scripts/clean.py --input data/raw/data.csv --output data/processed/clean.csv. They let you change inputs and outputs without editing the code."}
-- [ ] Add [data validation]{.term tabindex="0" data-tip="Data validation means automatic checks that your data looks the way your analysis expects (the right columns and types, no impossible values, not too many missing values) before you use it. Here the checks run inside your scripts, so a problem stops the analysis early instead of silently giving wrong results."} checks to your scripts
-- [ ] Make your report a `.qmd` that **shows** the figures and tables your scripts saved, instead of computing them
-- [ ] Add any new packages to your environment and publish a new Docker image
+- [ ] Add [data validation]{.term tabindex="0" data-tip="Data validation means automatic checks that your data looks the way your analysis expects (the right columns and types, no impossible values, not too many missing values) before you use it. Here the checks run inside your scripts, so a problem stops the analysis early instead of silently giving wrong results."} checks: at least one for each item on the textbook's checklist
+- [ ] Make your report **show** the figures and tables your scripts saved, instead of computing them
+- [ ] Add any new packages to your environment
 - [ ] Update your `README` so it says how to run each script in the container
+
+::: callout-important
+## You only lose points once for the same mistake
+
+If you lost points for something in Milestone 2, we won't take points off again for it in Milestone 3.
+Still fix it once you get the feedback: in Milestone 4 you can win back points for it.
+:::
 
 ::: callout-important
 ## See what a finished Milestone 3 looks like
 
-An example Milestone 3 that corresponds to our expectations is here:
-**[Breast Cancer Predictor 2.0.0](https://github.com/ttimbers/breast-cancer-predictor/tree/2.0.0)**.
-Look at its `scripts/` folder and its `README`.
-It uses conda for its environment: ignore that part and keep the uv/renv setup from Milestone 2.
+An example Milestone 3 that corresponds to our expectations from this year is here:
+**[Breast Cancer Predictor in Python 2.0.0](https://github.com/UBC-MDS/DSCI_522_project-template-breast-cancer-predictor/tree/2.0.0)**.
+It is the same project as the Milestone 2 example, one step further.
+Use it as your model: compare your repository with it before you submit.
 :::
 
 ::: {.callout-tip collapse="true"}
@@ -57,7 +65,7 @@ It uses conda for its environment: ignore that part and keep the uv/renv setup f
     The code doesn't need to be turned into functions yet (that is Milestone 4).
     A common split:
     -   download the data
-    -   clean and split the data
+    -   clean, validate and split the data
     -   exploratory figures and tables
     -   fit the model and evaluate it
 
@@ -68,7 +76,17 @@ It uses conda for its environment: ignore that part and keep the uv/renv setup f
     Use [`click`](https://click.palletsprojects.com/) in Python, or `docopt` in R.
     Use descriptive file names (`data/processed/cancer_train.csv`, not `data/file.csv`).
 
-4.  **Save every figure and table to a file** (for example in `results/`), so the report can show it.
+4.  **Save every figure and table to a file in `results/`**, so the report can show it:
+    figures as `.png`, tables as `.csv` (not as images, so the report shows them as real tables).
+
+5.  **Document each script:** a short comment or docstring at the top that says what it does,
+    and a help text for every argument (`help=` in `click`, the usage block in `docopt`).
+
+6.  **Set a seed** in any script that uses randomness (a train/test split, cross-validation),
+    for example as a `--seed` argument, so it gives the same result every run.
+
+Write the code in the [black](https://black.readthedocs.io/en/stable/the_black_code_style/index.html) (Python)
+or [tidyverse](https://style.tidyverse.org/) (R) style.
 
 ::: {.callout-tip collapse="true"}
 ## What each script could look like
@@ -76,7 +94,7 @@ It uses conda for its environment: ignore that part and keep the uv/renv setup f
 | Script | Reads | Writes |
 |---|---|---|
 | download | a URL | `data/raw/...` |
-| clean and split | the raw data | cleaned train and test files in `data/processed/` |
+| clean, validate and split | the raw data | cleaned train and test files in `data/processed/` |
 | EDA | the training data | figures and tables in `results/` |
 | model | the training and test data | the fitted model, plus result figures and tables in `results/` |
 
@@ -95,52 +113,70 @@ What matters is having about 4, so you can practise joining them into a pipeline
 
 ### 2. Add data validation checks
 
-1.  **Write the checks as code in your scripts**, for example in the script that cleans or splits the data.
-2.  **Write at least one check for each item** in the textbook's
+1.  **Write the checks as code in your scripts**, usually in the script that cleans the data, right after it reads the raw data.
+2.  **Write at least one check for each of the 11 items** in the textbook's
     [data validation checklist](https://ubc-dsci.github.io/reproducible-and-trustworthy-workflows-for-data-science/lectures/data-validation.html#data-validation-checklist).
+    Checks about columns (names, types, missing values, value ranges, categories) must cover **every column your analysis uses**.
 3.  **Decide what happens when a check fails** (stop with an error, or warn and continue), and make the code do that.
-4.  **Don't leak test data:** checks that look at relationships between columns (such as correlations)
-    run on the training data only.
+4.  **Don't leak test data:** checks that look at relationships between columns (the two correlation checks)
+    run on the training data only, after the split.
+
+::: {.callout-tip collapse="true"}
+## Which tool covers which checklist item
+
+-   **Python:** a `pandera` schema covers column names, types, missing values, value ranges, category levels, duplicates and empty rows.
+    For the two correlation checks, compute the correlations with `pandas` (`.corr()`) and raise an error if one is above a threshold you choose.
+    Skip Deepchecks, which the textbook also shows: it doesn't work with this year's package versions.
+-   **R:** `pointblank` covers the same column and row checks.
+    For the correlations, compute them with `cor()` and stop with an error if one is above your threshold.
+-   **File format and target distribution:** a few lines of plain code are fine
+    (for example, check the file ends in `.csv` and reads without errors, and that each class is at least a set share of the rows).
+:::
 
 ### 3. Make your report show your scripts' results
 
-1.  If your report is not a `.qmd` yet, convert it:
-    `quarto convert report.ipynb` for a Jupyter notebook, or just rename an `.Rmd` file to `.qmd`.
-2.  Replace the analysis code in the report with code that **reads and displays** the figures and tables your scripts saved.
-3.  Don't polish its formatting yet (cross-references, citations, hidden code): that is Milestone 4.
-4.  After you re-render it, copy it to `docs/index.html` again and push,
-    so the report on GitHub Pages stays current (see [Milestone 2](milestone2.qmd#publish-your-report-on-github-pages)).
+1.  Replace the analysis code in your report with code that **reads and displays** the files your scripts saved:
+    figures with `![caption](../results/your-figure.png)`,
+    tables by reading the `.csv` and putting the data frame on the last line of the code cell (not inside `print()`), so it shows as a table.
+    Don't use screenshots.
+    Paths in the report are relative to the report's own folder (hence the `../`).
+2.  Don't polish its formatting yet (cross-references, citations, hidden code, numbers filled in by code):
+    that is Milestone 4, and you practise it in [Individual Assignment 3](individual3.qmd).
+3.  **Republish it** as in [Milestone 2](milestone2.qmd#publish-your-report-on-github-pages):
+    render, copy it to `docs/index.html`, and push.
+    Keep `embed-resources: true`: it packs your figures from `results/` into the HTML file, so they show on GitHub Pages.
 
 ### 4. Update your environment
 
 Your scripts probably use new packages (`click` or `docopt`, a validation package).
-Add each one, pinned, the same way you did in Milestone 2:
-add it with uv or renv, commit the changed files and push, let GitHub Actions publish a new image
-and update the tag in `docker-compose.yml`, then `git pull` and `docker compose pull`.
+Add each one, pinned, the same way as in [Milestone 2](milestone2.qmd#put-your-environment-in-a-container) (step 6):
+on a branch, add it with uv or renv, commit and push.
+GitHub Actions publishes a new image and updates the tag in `docker-compose.yml` for you.
+Then run `git pull` and `docker compose pull`.
 ([uv recap from DSCI 521](https://ubc-mds.github.io/DSCI_521_platforms-dsci_book/lectures/virtual-environments-uv.html))
 
 ### 5. Update your `README`
 
-Your `README` must say **how to run each script**, in order, with the exact command and its arguments,
-using the container (`docker compose run --rm analysis-env ...`), then how to render the report.
+Keep the setup steps from Milestone 2 (ssh key, `docker compose pull`).
+Then add **how to run each script, in order**, with the exact command and its arguments
+in the container (`docker compose run --rm analysis-env ...`), and finally how to render the report.
 
 ::: callout-important
-## 5 all-or-nothing points for your README instructions
+## Reproducibility is worth 20 points
 
-If someone can't run each of your scripts and render your report by following your instructions
-**exactly as written**, you lose all 5 points.
+We clone your repository, then run every script and render your report by following your `README` **exactly as written**.
+The less of it we can run (a missing package, a wrong file path, a step we had to guess or fix), the more points you lose.
 Test them on **both Windows and Mac**.
 If your team doesn't have both, ask another team to test them.
 :::
 
 ## Submission instructions
 
-1.  Just before you submit, create a GitHub release named exactly `2.0.0`
+1.  Just before you submit, after your last commit, create a GitHub release named exactly `2.0.0`
     ([how to create a release](https://docs.github.com/en/repositories/releasing-projects-on-github/managing-releases-in-a-repository#creating-a-release)).
 2.  On Gradescope, enter these three URLs (there is no PDF to make):
-    -   the GitHub release
+    -   the GitHub release: the link ending in `/releases/tag/2.0.0`, not `/releases/latest` (which changes at your next release)
     -   your group project's repository (general one without GitHub release)
-    -   your report on GitHub Pages
     -   your report on GitHub Pages
 
 You don't need to include Milestone 2 feedback in this submission.
@@ -148,31 +184,33 @@ You don't need to include Milestone 2 feedback in this submission.
 ::: {.callout-tip collapse="true"}
 ## Check yourself before submitting
 
-- [ ] At least 4 scripts, each taking its input and output paths as command line arguments
-- [ ] Each script reads what the previous one wrote
-- [ ] At least one validation check for each item in the data validation checklist, with a planned response when it fails
-- [ ] Your report is a `.qmd` that shows saved figures and tables instead of computing them
-- [ ] Every new package is pinned, and `docker-compose.yml` uses the new image's `sha-` tag
-- [ ] Someone on Windows and someone on Mac followed your `README` steps exactly
-- [ ] Your report on GitHub Pages matches your release
-- [ ] No generated files committed by mistake (except `docs/`, which GitHub Pages needs)
+- [ ] At least 4 scripts in `scripts/`, each with its input and output paths as command line arguments, and help text for each
+- [ ] Each script reads what the previous one wrote, and saves figures (`.png`) and tables (`.csv`) in `results/`
+- [ ] Every script that uses randomness sets a seed
+- [ ] At least one check for each of the 11 checklist items, covering every column you use
+- [ ] Each check really fails when you feed it bad data (try it on a copy with a planted problem)
+- [ ] The correlation checks use the training data only
+- [ ] Your report reads the saved figures and tables, and computes nothing itself
+- [ ] Every new package is pinned, and `docker-compose.yml` uses your newest `sha-` tag
+- [ ] Someone on Windows and someone on Mac cloned your repository fresh, ran every `README` command exactly, and got the report without changing any file
+- [ ] Your report on GitHub Pages shows all its figures and matches your release
+- [ ] No unnecessary files are committed (such as `.venv/`, `renv/library/`, `.DS_Store`, or `_files/` folders)
 - [ ] You created the `2.0.0` release
 :::
 
-::: {.callout-tip collapse="true"}
+::: callout-important
 ## Teamwork expectations (these are marked)
 
 -   **Everyone contributes equally** to code, writing and project management,
     shown by a roughly equal number of commits, pull request reviews and GitHub issue comments.
 -   Use the [GitHub flow](https://docs.github.com/en/get-started/using-github/github-flow):
-    a branch for each feature or fix, reviewed by at least one teammate before the pull request is merged.
+    a small branch for each feature or fix, in your team's repository (not a fork),
+    with a name that says what it does (`add-validation-checks`, not `branch1`).
+    Every change goes through a pull request, reviewed by at least one teammate before it is merged.
 -   Commit and push every time you work on the project, with meaningful commit messages
     (one or two less meaningful ones are OK).
 -   Talk to your teammates in GitHub issues, not email or Slack:
-    at least 3 issues per person on average in this milestone.
+    at least 3 issues per person on average in this milestone. Close an issue when it is done.
 -   Your question, analysis and visualization should make sense. They don't have to be complicated.
--   Your analysis should be correct and run reproducibly from your `README` instructions.
--   Follow the [black style guide](https://black.readthedocs.io/en/stable/the_black_code_style/index.html) (Python)
-    or the [tidyverse style guide](https://style.tidyverse.org/) (R).
 -   Write your `README` in full sentences with proper grammar. Keep point form under 10% of it.
 :::

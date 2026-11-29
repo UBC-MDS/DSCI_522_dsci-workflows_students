@@ -7,48 +7,70 @@ format:
 
 ## Summary
 
-This assignment is hands-on practice with Quarto reports, which you will use for your project report.
+This assignment is hands-on practice with Quarto reports, which you will use for your project report in Milestone 4.
 You get a short, messy report and turn it into a polished one:
 Quarto numbers the figures and tables, builds the table of contents and the reference list,
 and fills in numbers from your code, so you never update them by hand.
 
 - [ ] Copy the template repository and run its script to make the figures and table
-- [ ] Make the **7 edits** to the report (listed below)
+- [ ] Make the **7 edits** to the report ([listed below](#step-4))
 - [ ] Render the report to HTML and PDF, then push
-- [ ] Optional bonus: publish the HTML report on GitHub Pages
+- [ ] Optional bonus: publish the report on GitHub Pages with GitHub Actions
 
 ::: {.callout-tip collapse="true"}
 ## Readings for this assignment
 
 -   Textbook: [Reproducible reports with Quarto](https://ubc-dsci.github.io/reproducible-and-trustworthy-workflows-for-data-science/lectures/reproducible-reports-quarto.html)
 -   [Quarto cheatsheet](../cheatsheets/quarto.qmd): the code we ran in class for this assignment, step by step
--   For the bonus: [Quarto and GitHub Pages](https://ubc-mds.github.io/DSCI_521_platforms-dsci_book/lectures/quarto-github-pages.html) (DSCI 521 notes)
+-   For the bonus: [Using custom workflows with GitHub Pages](https://docs.github.com/en/pages/getting-started-with-github-pages/using-custom-workflows-with-github-pages) (GitHub docs)
 :::
 
 ## Instructions
 
 1.  **Make the repository.**
-    Open the [Python template](https://github.com/UBC-MDS/dsci-522-individual-assignment-quarto-python)
-    or the [R template](https://github.com/UBC-MDS/dsci-522-individual-assignment-quarto-r),
+    Open the [template repository](https://github.com/UBC-MDS/DSCI_522_dsci-individual-assignment-quarto-r),
     click **Use this template** \> **Create a new repository**,
     and make a **public** repository under your personal account (not under UBC-MDS).
     Clone it and `cd` into it.
+    The report is in R, and you edit it in RStudio, a great Quarto editor.
+    The Quarto syntax is the same as in Python, so everything carries over to your project.
+
+    ::: {.callout-tip collapse="true"}
+    ## Show me where to click
+
+    On the template page, click **Use this template** \> **Create a new repository**
+    (the screenshots show an older template, but the buttons are the same):
+
+    ![](images/ia3-1.png)
+
+    Pick your own account as the **Owner**, give it a name, and keep it **Public**:
+
+    ![](images/ia3-2.png){width=80%}
+
+    Then clone it:
+
+    ```bash
+    git clone <repository_url>
+    cd <repository_name>
+    ```
+    :::
 
 2.  **Start the container.**
     Open Docker Desktop, then run `docker compose up` in the repository folder.
-    It gives you JupyterLab (Python) or RStudio (R) with everything installed (see below).
+    It gives you RStudio in your browser with everything installed ([how to open it](#commands-to-run)).
 
 3.  **Make the figures and table.**
-    In the terminal *inside* JupyterLab or RStudio, run the script (command below).
+    In the terminal *inside* RStudio, run the script ([command below](#commands-to-run)).
     New plots and a `.csv` file appear in `results/`.
 
-4.  **Make the 7 edits** to `reports/qmd_example.qmd`.
-    The **Syntax you need** section below has an example of each.
+4.  [**Make the 7 edits**]{#step-4} to `reports/qmd_example.qmd`.
+    The [**Syntax you need**](#syntax-you-need) section below has an example of each.
+    Render after each edit (`quarto render reports/qmd_example.qmd --to html`), so you catch a mistake right away.
 
     1.  **Headers and table of contents:** turn the plain section names (Aim, Data, Methods, Results, References)
         into `#` headers, and add a table of contents to the [YAML header]{.term tabindex="0" data-tip="The YAML header is the block between the two --- lines at the top of a .qmd file. It holds settings for the whole document, such as the title, the output formats and the table of contents. Each setting is a name, a colon and a value."}.
     2.  **References:** point the YAML header at `references.bib`, and replace each hand-typed citation
-        (e.g. "Van Rossum and Drake 2009") with a [citation key]{.term tabindex="0" data-tip="A citation key is the short name of a reference in a BibTeX (.bib) file: the word right after the opening { of each entry. Here, @Manual{click, ...} has the key click. You cite it in the text as [@click], and Quarto writes the full reference at the end."}.
+        (e.g. "Van Rossum and Drake 2009") with a [citation key]{.term tabindex="0" data-tip="A citation key is the short name of a reference in a BibTeX (.bib) file: the word right after the opening { of each entry. Here, @Manual{tidyverse, ...} has the key tidyverse. You cite it in the text as [@tidyverse], and Quarto writes the full reference at the end."}.
     3.  **Figures:** give both figures a caption and a `#fig-` label, and make the second one 60 to 70% wide.
     4.  **Table:** give the table a `tbl-` label and a caption.
     5.  **Cross-references:** replace every hard-coded "Figure 1", "Table 1" and so on in the text
@@ -56,16 +78,17 @@ and fills in numbers from your code, so you never update them by hand.
     6.  **Inline code:** replace the `???` in the text with [inline code]{.term tabindex="0" data-tip="Inline code is a bit of code written inside a sentence. Quarto runs it when it renders and puts the result in the text. Here it prints the province name stored in largest_sd, so the sentence stays right if the data change."} that prints `largest_sd`.
     7.  **Hide the code:** set `echo: false` so the rendered report shows figures and tables, but no code.
 
-5.  **Render** the report to HTML **and** PDF (commands below) and open both to check your edits.
+5.  **Render** the report to HTML **and** PDF, made with [Typst]{.term tabindex="0" data-tip="Typst is a modern typesetting program that turns text into a PDF. Quarto comes with it, so you can make a PDF without installing LaTeX. In Quarto you ask for it with --to typst or a typst: format in the YAML header."} ([commands below](#commands-to-run)) and open both to check your edits.
     Then commit and push.
 
 6.  **Optional bonus: GitHub Pages.**
-    Publish the HTML report on the web (steps below).
+    Let GitHub Actions publish the report on the web every time you push ([steps below](#github-pages-bonus)).
 
 7.  **Clean up.**
-    Press `Ctrl + C` in the terminal where you ran `docker compose up`, then run `docker compose rm`.
+    Press `Ctrl + C` in the terminal where you ran `docker compose up`, then run `docker compose down`.
+    It removes the container (your files and the image stay).
 
-::: {.callout-tip collapse="true"}
+::: {#commands-to-run .callout-tip collapse="true"}
 ## Commands to run (steps 2, 3 and 5)
 
 Start the container from your repository folder:
@@ -74,39 +97,22 @@ Start the container from your repository folder:
 docker compose up
 ```
 
-::: panel-tabset
-## Python
-
-Open the link that starts with `http://127.0.0.1:8888/lab?token=` from the terminal output.
-Then open a terminal in JupyterLab and run:
-
-```bash
-python scripts/generate_figures.py --input_dir="data/00030067-eng.csv" \
-    --out_dir="results"
-
-quarto render reports/qmd_example.qmd --to html
-quarto render reports/qmd_example.qmd --to pdf
-```
-
-## R
-
 Go to <http://localhost:8787> and log in with username `rstudio` and password `password`.
-Then open a terminal in RStudio and run:
+Then open a terminal in RStudio (**Tools** \> **Terminal** \> **New Terminal**) and run:
 
 ```bash
 Rscript scripts/generate_figures.R --input_dir="data/00030067-eng.csv" \
     --out_dir="results"
 
 quarto render reports/qmd_example.qmd --to html
-quarto render reports/qmd_example.qmd --to pdf
+quarto render reports/qmd_example.qmd --to typst
 ```
+
+The rendered files (`qmd_example.html` and `qmd_example.pdf`) appear next to `qmd_example.qmd` in `reports/`.
+To look at one, click it in RStudio's **Files** pane, then **View in Web Browser**.
 :::
 
-The rendered files appear next to `qmd_example.qmd` in `reports/`.
-JupyterLab may not show the figures inside the HTML file: open it from your own file browser instead.
-:::
-
-::: {.callout-tip collapse="true"}
+::: {#syntax-you-need .callout-tip collapse="true"}
 ## Syntax you need (step 4)
 
 **YAML header** (edits 1, 2 and 7), at the top of `qmd_example.qmd`.
@@ -121,7 +127,7 @@ format:
   html:
     toc: true
     toc-depth: 3
-  pdf:
+  typst:
     toc: true
     toc-depth: 3
 bibliography: references.bib
@@ -134,7 +140,18 @@ Delete the old `format: html` line: a setting can only appear once.
 
 **Headers** (edit 1): `# Aim`, `# Data`, `# Methods`, `# Results`, `# References`.
 
-**Citations** (edit 2): put the key in square brackets after `@`. Separate several keys with `;`.
+**Citations** (edit 2): the key is the word right after `{` in each entry of `reports/references.bib`.
+This entry has the key `tidyverse`, so you cite it as `[@tidyverse]`:
+
+```bibtex
+@Manual{tidyverse,
+    title         = {tidyverse: Easily Install and Load the 'Tidyverse'},
+    author        = {Hadley Wickham},
+    ...
+}
+```
+
+Put the key in square brackets after `@`. Separate several keys with `;`.
 
 ```markdown
 Horse population data were sourced from the
@@ -155,24 +172,6 @@ We can see from @fig-horse-pop that Ontario, Saskatchewan and Alberta ...
 **Table** (edits 4 and 5): add a label and caption as the first lines of the code cell that makes the table,
 and delete the old "Table 1. ..." line above it.
 
-::: panel-tabset
-## Python
-
-````markdown
-We present the standard deviations in @tbl-horse-sd.
-
-```{{python}}
-#| label: tbl-horse-sd
-#| tbl-cap: Standard deviation of historical (1906-1972) horse populations for each Canadian province.
-
-horses_sd_table = pd.read_csv("../results/horses_sd.csv")
-largest_sd = horses_sd_table['Province'].values[0]
-Markdown(horses_sd_table.to_markdown(index = False))
-```
-````
-
-## R
-
 ````markdown
 We present the standard deviations in @tbl-horse-sd.
 
@@ -185,24 +184,11 @@ largest_sd <- horses_sd_table$Province[1]
 knitr::kable(horses_sd_table)
 ```
 ````
-:::
-
-**Inline code** (edit 6): a single backtick, the language in curly brackets, then the code.
-
-::: panel-tabset
-## Python
-
-```markdown
-we zoom in and look at the province of `{python} largest_sd`, which had ...
-```
-
-## R
+**Inline code** (edit 6): a single backtick, `{r}`, then the code.
 
 ```markdown
 we zoom in and look at the province of `{r} largest_sd`, which had ...
 ```
-:::
-
 Quarto docs if you want more detail:
 [table of contents](https://quarto.org/docs/output-formats/html-basics.html#table-of-contents),
 [citations](https://quarto.org/docs/authoring/citations.html),
@@ -212,28 +198,69 @@ Quarto docs if you want more detail:
 [execution options](https://quarto.org/docs/computations/execution-options.html).
 :::
 
-::: {.callout-tip collapse="true"}
-## Optional bonus: publish on GitHub Pages (step 6)
+::: {#github-pages-bonus .callout-tip collapse="true"}
+## Optional bonus: publish with GitHub Actions (step 6)
 
-1.  In the **root** of your repository, create `_quarto.yml` with:
+In the milestones you publish by copying the report into `docs/` yourself.
+Here you let **GitHub Actions** do it: on every push, a fresh computer at GitHub starts the same Docker image you use,
+runs your script, renders the report and publishes it.
 
-    ```{.yaml filename="_quarto.yml"}
-    project:
-      type: website
-      output-dir: docs
-    ```
+1.  On GitHub, go to **Settings** \> **Pages**, and under **Source** pick **GitHub Actions**.
+2.  Create `.github/workflows/publish-report.yml` with the workflow below.
+    Change the `container:` line to the `image:` in your `docker-compose.yml`.
+3.  Commit and push. Open the **Actions** tab to watch it run (a few minutes).
+4.  When both jobs have a green tick, your report is live at `https://<username>.github.io/<repo>/`.
+    Submit this URL.
 
-2.  Also in the root, create an empty `.nojekyll` file (`touch .nojekyll`).
-    It tells GitHub Pages to serve your files as they are.
-3.  From the root, run `quarto render`. The rendered site lands in `docs/`.
-    Check that `docs/` contains `index.html` and `.nojekyll` (`ls -a docs`).
-4.  Commit and push, including `docs/`.
-5.  On GitHub, go to **Settings** \> **Pages**.
-    Under **Source** pick **Deploy from a branch**, then pick the `main` branch and the `/docs` folder, and click **Save**.
+```{.yaml filename=".github/workflows/publish-report.yml"}
+name: Publish report
 
-    ![](images/ia3-3.png){width=70%}
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
 
-6.  Wait a few minutes and refresh: the page shows the link to your live report.
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    # the same image as in docker-compose.yml
+    container: skysheng7/dsci_522_dsci-individual-assignment-quarto-r:sha-0000000
+    steps:
+      - uses: actions/checkout@v7
+      - name: Make the figures and table
+        run: |
+          Rscript scripts/generate_figures.R \
+            --input_dir="data/00030067-eng.csv" --out_dir="results"
+      - name: Render the report into one HTML file
+        run: |
+          quarto render reports/qmd_example.qmd --to html -M embed-resources:true
+          mkdir -p _site
+          cp reports/qmd_example.html _site/index.html
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: _site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v5
+```
+
+What the key lines do:
+
+-   `container:` runs the steps inside the same image as RStudio, so GitHub has exactly the packages you have.
+-   `-M embed-resources:true` packs the figures into the HTML file, so `index.html` works on its own.
+-   `upload-pages-artifact` hands the `_site/` folder to GitHub, and the `deploy` job puts it online.
 :::
 
 ::: {.callout-tip collapse="true"}
@@ -244,7 +271,10 @@ Quarto docs if you want more detail:
 -   **The reference list is empty:** you haven't cited anything yet. Add `[@key]` citations in the text.
 -   **`@fig-...` or `@tbl-...` shows as "?@fig-...":** labels must start with `fig-` or `tbl-` and use `-`, not `_`
     (`fig-horse-pop`, not `horse_pop`).
+-   **The Actions run fails (bonus):** click the red run in the **Actions** tab and open the failed step to read the error.
+    If `deploy` fails, check that **Settings** \> **Pages** \> **Source** is set to **GitHub Actions**.
 -   **The PDF fails but the HTML works:** read the error message for the line number, and check special characters in your captions.
+    If it says a path *would escape the project root*, check that `_quarto.yml` is still in the root of your repository.
 :::
 
 ## Submission instructions
@@ -252,7 +282,7 @@ Quarto docs if you want more detail:
 On Gradescope, enter (there is no PDF to make):
 
 1.  the URL of your GitHub.com repository for this assignment
-2.  optional bonus: the URL of your report on GitHub Pages
+2.  optional bonus: the URL of your report on GitHub Pages (`https://<username>.github.io/<repo>/`)
 
 See the [syllabus](../index.qmd) for the due date.
 
@@ -269,3 +299,22 @@ This assignment is graded for completion:
 | -15%  | The report does not render to a working PDF and HTML file |
 | -100% | The assignment was not attempted |
 :::
+
+```{=html}
+<script>
+// When a link points at a collapsed callout (e.g. #commands-to-run), open it.
+(function () {
+  function openTarget() {
+    var id = decodeURIComponent(location.hash.slice(1));
+    var el = id && document.getElementById(id);
+    if (!el) return;
+    var box = el.closest(".callout") || el;
+    var body = box.querySelector(".callout-collapse");
+    var header = box.querySelector(".callout-header");
+    if (body && header && !body.classList.contains("show")) header.click();
+  }
+  window.addEventListener("hashchange", openTarget);
+  window.addEventListener("load", openTarget);
+})();
+</script>
+```
