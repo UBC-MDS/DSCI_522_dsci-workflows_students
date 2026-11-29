@@ -32,7 +32,7 @@ and fills in numbers from your code, so you never update them by hand.
     click **Use this template** \> **Create a new repository**,
     and make a **public** repository under your personal account (not under UBC-MDS).
     Clone it and `cd` into it.
-    The report is a Quarto report, and you can edit it in R Studio.
+    The report is a Quarto report, and you can edit it in RStudio.
 
     ::: {.callout-tip collapse="true"}
     ## Show me where to click
@@ -66,16 +66,22 @@ and fills in numbers from your code, so you never update them by hand.
     The [**Syntax you need**](#syntax-you-need) section below has an example of each.
     Render after each edit (`quarto render reports/qmd_example.qmd --to html`), so you catch a mistake right away.
 
-    1.  **Headers and table of contents:** turn the plain section names (Aim, Data, Methods, Results, References)
+    4.1.  **Headers and table of contents:** turn the plain section names (Aim, Data, Methods, Results, References)
         into `#` headers, and add a table of contents to the [YAML header]{.term tabindex="0" data-tip="The YAML header is the block between the two --- lines at the top of a .qmd file. It holds settings for the whole document, such as the title, the output formats and the table of contents. Each setting is a name, a colon and a value."}.
-    2.  **References:** point the YAML header at `references.bib`, and replace each hand-typed citation
+
+    4.2.  **References:** point the YAML header at `references.bib`, and replace each hand-typed citation
         (e.g. "Van Rossum and Drake 2009") with a [citation key]{.term tabindex="0" data-tip="A citation key is the short name of a reference in a BibTeX (.bib) file: the word right after the opening { of each entry. Here, @Manual{tidyverse, ...} has the key tidyverse. You cite it in the text as [@tidyverse], and Quarto writes the full reference at the end."}.
-    3.  **Figures:** give both figures a caption and a `#fig-` label, and make the second one 60 to 70% wide.
-    4.  **Table:** give the table a `tbl-` label and a caption.
-    5.  **Cross-references:** replace every hard-coded "Figure 1", "Table 1" and so on in the text
+
+    4.3.  **Figures:** give both figures a caption and a `#fig-` label, and make the second one 60 to 70% wide.
+
+    4.4.  **Table:** give the table a `tbl-` label and a caption.
+
+    4.5.  **Cross-references:** replace every hard-coded "Figure 1", "Table 1" and so on in the text
         with a [cross-reference]{.term tabindex="0" data-tip="A cross-reference is a link to a figure or table by its label, like @fig-horse-pop. Quarto turns it into Figure 1 (with the right number) when it renders. Add a new figure at the top, and every number updates by itself."} such as `@fig-horse-pop`.
-    6.  **Inline code:** replace the `???` in the text with [inline code]{.term tabindex="0" data-tip="Inline code is a bit of code written inside a sentence. Quarto runs it when it renders and puts the result in the text. Here it prints the province name stored in largest_sd, so the sentence stays right if the data change."} that prints `largest_sd`.
-    7.  **Hide the code:** set `echo: false` so the rendered report shows figures and tables, but no code.
+
+    4.6.  **Inline code:** replace the `???` in the text with [inline code]{.term tabindex="0" data-tip="Inline code is a bit of code written inside a sentence. Quarto runs it when it renders and puts the result in the text. Here it prints the province name stored in largest_sd, so the sentence stays right if the data change."} that prints `largest_sd`.
+
+    4.7.  **Hide the code:** set `echo: false` so the rendered report shows figures and tables, but no code.
 
 5.  **Render** the report to HTML **and** PDF, made with [Typst]{.term tabindex="0" data-tip="Typst is a modern typesetting program that turns text into a PDF. Quarto comes with it, so you can make a PDF without installing LaTeX. In Quarto you ask for it with --to typst or a typst: format in the YAML header."} ([commands below](#commands-to-run)) and open both to check your edits.
     Then commit and push.
@@ -114,33 +120,47 @@ To look at one, click it in RStudio's **Files** pane, then **View in Web Browser
 ::: {#syntax-you-need .callout-tip collapse="true"}
 ## Syntax you need (step 4)
 
-**YAML header** (edits 1, 2 and 7), at the top of `qmd_example.qmd`.
-This is what it looks like when you're done:
+4.1, 4.2 and 4.7 change the YAML header, so it comes first. The rest follows the order of the 7 edits.
+
+#### The finished YAML header (4.1, 4.2 and 4.7) {.unlisted}
 
 ```{.yaml}
 ---
-title: "DSCI 310: Historical Horse Population in Canada"
-author: "Tiffany Timbers & Jordan Bourak"
+title: "Historical Horse Population in Canada"
+author: "Tiffany Timbers, Jordan Bourak, Sky (Kehan) Sheng""
 editor: source
-format:
+format:                        # 4.1: table of contents
   html:
     toc: true
     toc-depth: 3
   typst:
     toc: true
     toc-depth: 3
-bibliography: references.bib
-execute:
+bibliography: references.bib   # 4.2: references
+execute:                       # 4.7: hide the code
   echo: false
 ---
 ```
 
 Delete the old `format: html` line: a setting can only appear once.
 
-**Headers** (edit 1): `# Aim`, `# Data`, `# Methods`, `# Results`, `# References`.
+#### 4.1. Headers and table of contents {.unlisted}
 
-**Citations** (edit 2): the key is the word right after `{` in each entry of `reports/references.bib`.
-This entry has the key `tidyverse`, so you cite it as `[@tidyverse]`:
+Put `#` and a space before each section name. The table of contents is in the YAML header above.
+
+```markdown
+# Aim
+# Data
+# Methods
+# Results
+# References
+```
+
+[Quarto docs: table of contents](https://quarto.org/docs/output-formats/html-basics.html#table-of-contents)
+
+#### 4.2. References {.unlisted}
+
+Find the key in `reports/references.bib`: it is the word right after `{`. Here it is `tidyverse`.
 
 ```bibtex
 @Manual{tidyverse,
@@ -150,7 +170,7 @@ This entry has the key `tidyverse`, so you cite it as `[@tidyverse]`:
 }
 ```
 
-Put the key in square brackets after `@`. Separate several keys with `;`.
+Cite it as `[@tidyverse]`. Separate several keys with `;`.
 
 ```markdown
 Horse population data were sourced from the
@@ -159,21 +179,25 @@ Horse population data were sourced from the
 
 Only references you cite show up in the reference list.
 
-**Figures** (edits 3 and 5): caption in the square brackets, label and width in the curly brackets, then refer to the label in the text.
+[Quarto docs: citations](https://quarto.org/docs/authoring/citations.html)
+
+#### 4.3. Figures {.unlisted}
+
+Caption in the square brackets, label and width in the curly brackets.
 Delete the old "Figure 1: ..." line under the image.
 
 ```markdown
 ![Horse populations for all provinces in Canada from 1906 - 1972.](../results/horse_pops_plot.png){#fig-horse-pop width=80%}
-
-We can see from @fig-horse-pop that Ontario, Saskatchewan and Alberta ...
 ```
 
-**Table** (edits 4 and 5): add a label and caption as the first lines of the code cell that makes the table,
-and delete the old "Table 1. ..." line above it.
+[Quarto docs: figures](https://quarto.org/docs/authoring/figures.html)
+
+#### 4.4. Table {.unlisted}
+
+Label and caption go in the first lines of the code cell that makes the table.
+Delete the old "Table 1. ..." line above it.
 
 ````markdown
-We present the standard deviations in @tbl-horse-sd.
-
 ```{{r}}
 #| label: tbl-horse-sd
 #| tbl-cap: Standard deviation of historical (1906-1972) horse populations for each Canadian province.
@@ -183,18 +207,36 @@ largest_sd <- horses_sd_table$Province[1]
 knitr::kable(horses_sd_table)
 ```
 ````
-**Inline code** (edit 6): a single backtick, `{r}`, then the code.
+
+[Quarto docs: tables](https://quarto.org/docs/authoring/tables.html#cross-references)
+
+#### 4.5. Cross-references {.unlisted}
+
+Write `@` and the label from 4.3 or 4.4. Quarto fills in "Figure 1" or "Table 1".
+
+```markdown
+We can see from @fig-horse-pop that Ontario, Saskatchewan and Alberta ...
+
+We present the standard deviations in @tbl-horse-sd.
+```
+
+[Quarto docs: cross-references](https://quarto.org/docs/authoring/cross-references.html)
+
+#### 4.6. Inline code {.unlisted}
+
+A single backtick, `{r}`, then the code and a closing backtick.
 
 ```markdown
 we zoom in and look at the province of `{r} largest_sd`, which had ...
 ```
-Quarto docs if you want more detail:
-[table of contents](https://quarto.org/docs/output-formats/html-basics.html#table-of-contents),
-[citations](https://quarto.org/docs/authoring/citations.html),
-[figures](https://quarto.org/docs/authoring/figures.html),
-[tables](https://quarto.org/docs/authoring/tables.html#cross-references),
-[inline code](https://quarto.org/docs/computations/inline-code.html),
-[execution options](https://quarto.org/docs/computations/execution-options.html).
+
+[Quarto docs: inline code](https://quarto.org/docs/computations/inline-code.html)
+
+#### 4.7. Hide the code {.unlisted}
+
+Set `echo: false` under `execute:` in the YAML header above.
+
+[Quarto docs: execution options](https://quarto.org/docs/computations/execution-options.html)
 :::
 
 ::: {#github-pages-bonus .callout-tip collapse="true"}
