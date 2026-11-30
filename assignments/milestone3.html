@@ -83,9 +83,9 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <link href="../site_libs/quarto-html/quarto-syntax-highlighting-5a8ea6506bd74de719dafad1d662b7b4.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-c8d4f4575634447e56d8383e886acdd8.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="../site_libs/bootstrap/bootstrap-dark-5f0a814506a036b70dbabdb9521614c8.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="light">
-<link href="../site_libs/bootstrap/bootstrap-c8d4f4575634447e56d8383e886acdd8.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-86abfff4ea397ce80fca2e08295ab694.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-dark-5de2174b4b58a5f5dfb3c6166fd0d0b7.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-86abfff4ea397ce80fca2e08295ab694.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -452,7 +452,13 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <ul>
 <li><a href="https://ubc-dsci.github.io/reproducible-and-trustworthy-workflows-for-data-science/lectures/scripts.html">Scripts</a>: writing scripts with command line arguments (<code>click</code> and <code>docopt</code>)</li>
 <li><a href="https://ubc-dsci.github.io/reproducible-and-trustworthy-workflows-for-data-science/lectures/data-validation.html">Data validation</a>: what to check, and the checklist you must cover</li>
-<li><a href="https://ubc-dsci.github.io/reproducible-and-trustworthy-workflows-for-data-science/lectures/data-validation-python-pandera.html">Data validation with pandera</a> (Python) or <a href="https://ubc-dsci.github.io/reproducible-and-trustworthy-workflows-for-data-science/lectures/data-validation-r-pointblank.html">with pointblank</a> (R)</li>
+<li>The chapter for the validation library you use (any library is fine; these are the ones the textbook covers). Each one ends with <em>The rest of the checklist</em>: the two correlation checks, the target distribution and the file format.
+<ul>
+<li><a href="https://ubc-dsci.github.io/reproducible-and-trustworthy-workflows-for-data-science/lectures/data-validation-python-pointblank.html">pointblank in Python</a> (shown in lecture 4), including <a href="https://ubc-dsci.github.io/reproducible-and-trustworthy-workflows-for-data-science/lectures/data-validation-python-pointblank.html#rest-of-checklist">The rest of the checklist</a> and <a href="https://ubc-dsci.github.io/reproducible-and-trustworthy-workflows-for-data-science/lectures/data-validation-python-pointblank.html#stopping-a-script">Stopping a script when a check fails</a></li>
+<li><a href="https://ubc-dsci.github.io/reproducible-and-trustworthy-workflows-for-data-science/lectures/data-validation-python-pandera.html">pandera</a> (Python), including <a href="https://ubc-dsci.github.io/reproducible-and-trustworthy-workflows-for-data-science/lectures/data-validation-python-pandera.html#rest-of-checklist">The rest of the checklist</a></li>
+<li><a href="https://ubc-dsci.github.io/reproducible-and-trustworthy-workflows-for-data-science/lectures/data-validation-r-pointblank.html">pointblank in R</a>, including <a href="https://ubc-dsci.github.io/reproducible-and-trustworthy-workflows-for-data-science/lectures/data-validation-r-pointblank.html#validating-a-real-data-set">Validating a real data set</a> and <a href="https://ubc-dsci.github.io/reproducible-and-trustworthy-workflows-for-data-science/lectures/data-validation-r-pointblank.html#rest-of-checklist">The rest of the checklist</a></li>
+</ul></li>
+<li><a href="#which-library">Which library covers which checklist item</a> below sums up the checks for each library.</li>
 </ul>
 </div>
 </div>
@@ -535,9 +541,9 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <section id="add-data-validation-checks" class="level3">
 <h3 class="anchored" data-anchor-id="add-data-validation-checks">2. Add data validation checks</h3>
 <ol type="1">
-<li><strong>Write the checks as code in your scripts</strong>, usually in the script that cleans the data, right after it reads the raw data.</li>
+<li><strong>Write the checks as code in your scripts</strong>, usually in the script that cleans the data, right after it reads the raw data. Use any data validation library you like, such as pointblank (Python or R) or pandera (Python), or more than one: for example, as many checks as you can in one library, and the rest in the other.</li>
 <li><strong>Write at least one check for each of the 11 items</strong> in the <a href="#validation-checklist">data validation checklist</a> below. Checks about columns (names, types, missing values, value ranges, categories) must cover <strong>every column your analysis uses</strong>.</li>
-<li><strong>Decide what happens when a check fails</strong> (stop with an error, or warn and continue), and make the code do that.</li>
+<li><strong>Decide what happens when a check fails</strong> (stop with an error, or warn and continue), and make the code do that. Some libraries only report a failure and let your script carry on: <a href="#which-library">Which library covers which checklist item</a> shows how to make each one stop.</li>
 <li><strong>Don’t leak test data:</strong> checks that look at relationships between columns (the two correlation checks) run on the training data only, after the split.</li>
 </ol>
 <div id="validation-checklist" class="callout callout-style-default callout-note callout-titled">
@@ -569,27 +575,34 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 </div>
 </div>
-<div class="callout callout-style-default callout-tip callout-titled">
+<div id="which-library" class="callout callout-style-default callout-tip callout-titled">
 <div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-7-contents" aria-controls="callout-7" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Tip</span>Which tool covers which checklist item
+<span class="screen-reader-only">Tip</span>Which library covers which checklist item
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
 <div id="callout-7" class="callout-7-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
+<p>Either pointblank or pandera, plus a few lines of plain code, covers all 11 items: you don’t need any other package.</p>
 <ul>
-<li><strong>Python:</strong> a <code>pandera</code> schema covers column names, types, missing values, value ranges, category levels, duplicates and empty rows. For the two correlation checks, compute the correlations with <code>pandas</code> (<code>.corr()</code>) and raise an error if one is above a threshold you choose.</li>
-<li><strong>R:</strong> <code>pointblank</code> covers the same column and row checks. For the correlations, compute them with <code>cor()</code> and stop with an error if one is above your threshold.</li>
-<li><strong>File format and target distribution:</strong> no package needed, a few lines of plain code are enough.
+<li><strong>Column names, types, missing values, value ranges, category levels, duplicates and empty rows:</strong>
 <ul>
-<li><em>File format:</em> check that the file is the kind you expected. For example, the path ends in <code>.csv</code> and reading it doesn’t raise an error.</li>
-<li><em>Target distribution:</em> check that the column you predict looks the way you expect. For example, each class makes up at least a minimum share of the rows (you pick the number, such as 10%), so you notice if a bug dropped most of one class.</li>
+<li><em>pandera (Python):</em> one schema covers all of them, as in the textbook chapter. <code>schema.validate()</code> stops with an error when a check fails.</li>
+<li><em>pointblank (Python or R):</em> <code>col_exists()</code>, <code>col_schema_match()</code> (types), <code>col_vals_not_null()</code> with thresholds, <code>col_vals_between()</code>, <code>col_vals_in_set()</code> and <code>rows_distinct()</code>. For empty rows, <code>rows_complete()</code> is stricter (it fails a row with any missing value), so to find rows that are completely empty, write a custom check with <code>specially()</code>.</li>
+<li><em>Making pointblank stop:</em> in Python, pointblank only reports failures. After <code>.interrogate()</code>, call <code>.assert_below_threshold(level="error")</code>, or <code>.assert_passing()</code> to stop on any failure. In R, a check used directly on a data frame (without <code>create_agent()</code>) stops with an error when it fails, unless you give it <code>actions = warn_on_fail()</code>.</li>
 </ul></li>
+<li><strong>The two correlation checks and the target distribution:</strong> neither library has a ready-made check, so compute the value with a line of <code>pandas</code> (or base R) and put it in a custom check, so it stops or warns like your other checks: a <code>pa.Check()</code> on the whole data frame in pandera, or <code>specially()</code> in pointblank (in Python, return a list: <code>[result]</code>).
+<ul>
+<li><em>Correlations</em> (training data only): turn the target into numbers first, because <code>.corr()</code> fails on text columns, e.g.&nbsp;<code>is_malignant = train["class"].eq("Malignant").astype(int)</code>. Then <code>train[features].corrwith(is_malignant)</code> gives the feature–target correlations, and <code>train[features].corr()</code> the feature–feature ones. In R, use <code>cor()</code> on the numeric columns. Pick a threshold (such as 0.9), and decide whether going over it stops or warns.</li>
+<li><em>Target distribution:</em> check that the column you predict looks the way you expect. For example, each class makes up at least a minimum share of the rows (you pick the number, such as 10%), so you notice if a bug dropped most of one class: <code>data["class"].value_counts(normalize=True).min() &gt;= 0.1</code>. For a numeric target, check that its range or mean is within values you expect. Optionally, if you know the class shares to expect (for example from the data’s documentation), a chi-square goodness-of-fit test can check them, as in <a href="https://github.com/UBC-MDS/DSCI_552_stat-inf-1/blob/master/lectures/07_lecture-tests-for-mutiple-groups.ipynb">DSCI 552 lecture 7</a>, section 1.1 (<code>chisq.test()</code> in R, <code>scipy.stats.chisquare()</code> in Python).</li>
+</ul></li>
+<li><strong>File format:</strong> a few lines of plain code, before the library sees the data. For example, check that the path ends in <code>.csv</code> and that reading it doesn’t raise an error.</li>
 </ul>
+<p>The textbook also has a chapter on Deepchecks for the correlation checks. Skip it: Deepchecks doesn’t work with the current versions of Python and scikit-learn.</p>
 </div>
 </div>
 </div>
