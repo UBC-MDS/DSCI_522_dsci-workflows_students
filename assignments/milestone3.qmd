@@ -55,7 +55,17 @@ Use it as your campass and compare your repository with it before you submit.
 
 -   [Scripts](https://ubc-dsci.github.io/reproducible-and-trustworthy-workflows-for-data-science/lectures/scripts.html): writing scripts with command line arguments (`click` and `docopt`)
 -   [Data validation](https://ubc-dsci.github.io/reproducible-and-trustworthy-workflows-for-data-science/lectures/data-validation.html): what to check, and the checklist you must cover
--   [Data validation with pandera](https://ubc-dsci.github.io/reproducible-and-trustworthy-workflows-for-data-science/lectures/data-validation-python-pandera.html) (Python) or [with pointblank](https://ubc-dsci.github.io/reproducible-and-trustworthy-workflows-for-data-science/lectures/data-validation-r-pointblank.html) (R)
+-   The chapter for the validation library you use (any library is fine; these are the ones the textbook covers).
+    Each one ends with *The rest of the checklist*: the two correlation checks, the target distribution and the file format.
+    -   [pointblank in Python](https://ubc-dsci.github.io/reproducible-and-trustworthy-workflows-for-data-science/lectures/data-validation-python-pointblank.html) (shown in lecture 4),
+        including [The rest of the checklist](https://ubc-dsci.github.io/reproducible-and-trustworthy-workflows-for-data-science/lectures/data-validation-python-pointblank.html#rest-of-checklist)
+        and [Stopping a script when a check fails](https://ubc-dsci.github.io/reproducible-and-trustworthy-workflows-for-data-science/lectures/data-validation-python-pointblank.html#stopping-a-script)
+    -   [pandera](https://ubc-dsci.github.io/reproducible-and-trustworthy-workflows-for-data-science/lectures/data-validation-python-pandera.html) (Python),
+        including [The rest of the checklist](https://ubc-dsci.github.io/reproducible-and-trustworthy-workflows-for-data-science/lectures/data-validation-python-pandera.html#rest-of-checklist)
+    -   [pointblank in R](https://ubc-dsci.github.io/reproducible-and-trustworthy-workflows-for-data-science/lectures/data-validation-r-pointblank.html),
+        including [Validating a real data set](https://ubc-dsci.github.io/reproducible-and-trustworthy-workflows-for-data-science/lectures/data-validation-r-pointblank.html#validating-a-real-data-set)
+        and [The rest of the checklist](https://ubc-dsci.github.io/reproducible-and-trustworthy-workflows-for-data-science/lectures/data-validation-r-pointblank.html#rest-of-checklist)
+-   [Which library covers which checklist item](#which-library) below sums up the checks for each library.
 :::
 
 ### 1. Move your code into scripts
@@ -114,9 +124,13 @@ What matters is having about 4, so you can practise joining them into a pipeline
 ### 2. Add data validation checks
 
 1.  **Write the checks as code in your scripts**, usually in the script that cleans the data, right after it reads the raw data.
+    Use any data validation library you like, such as pointblank (Python or R) or pandera (Python), or more than one:
+    for example, as many checks as you can in one library, and the rest in the other.
 2.  **Write at least one check for each of the 11 items** in the [data validation checklist](#validation-checklist) below.
     Checks about columns (names, types, missing values, value ranges, categories) must cover **every column your analysis uses**.
 3.  **Decide what happens when a check fails** (stop with an error, or warn and continue), and make the code do that.
+    Some libraries only report a failure and let your script carry on:
+    [Which library covers which checklist item](#which-library) shows how to make each one stop.
 4.  **Don't leak test data:** checks that look at relationships between columns (the two correlation checks)
     run on the training data only, after the split.
 
@@ -138,19 +152,46 @@ What matters is having about 4, so you can practise joining them into a pipeline
 From the [textbook](https://ubc-dsci.github.io/reproducible-and-trustworthy-workflows-for-data-science/lectures/data-validation.html#data-validation-checklist), which explains them in more detail.
 :::
 
-::: {.callout-tip collapse="true"}
-## Which tool covers which checklist item
+::: {#which-library .callout-tip collapse="true"}
+## Which library covers which checklist item
 
--   **Python:** a `pandera` schema covers column names, types, missing values, value ranges, category levels, duplicates and empty rows.
-    For the two correlation checks, compute the correlations with `pandas` (`.corr()`) and raise an error if one is above a threshold you choose.
--   **R:** `pointblank` covers the same column and row checks.
-    For the correlations, compute them with `cor()` and stop with an error if one is above your threshold.
--   **File format and target distribution:** no package needed, a few lines of plain code are enough.
-    -   *File format:* check that the file is the kind you expected.
-        For example, the path ends in `.csv` and reading it doesn't raise an error.
+Either pointblank or pandera, plus a few lines of plain code, covers all 11 items: you don't need any other package.
+
+-   **Column names, types, missing values, value ranges, category levels, duplicates and empty rows:**
+    -   *pandera (Python):* one schema covers all of them, as in the textbook chapter.
+        `schema.validate()` stops with an error when a check fails.
+    -   *pointblank (Python or R):* `col_exists()`, `col_schema_match()` (types), `col_vals_not_null()` with thresholds,
+        `col_vals_between()`, `col_vals_in_set()` and `rows_distinct()`.
+        For empty rows, `rows_complete()` is stricter (it fails a row with any missing value),
+        so to find rows that are completely empty, write a custom check with `specially()`.
+    -   *Making pointblank stop:* in Python, pointblank only reports failures.
+        After `.interrogate()`, call `.assert_below_threshold(level="error")`, or `.assert_passing()` to stop on any failure.
+        In R, a check used directly on a data frame (without `create_agent()`) stops with an error when it fails,
+        unless you give it `actions = warn_on_fail()`.
+-   **The two correlation checks and the target distribution:** neither library has a ready-made check,
+    so compute the value with a line of `pandas` (or base R) and put it in a custom check,
+    so it stops or warns like your other checks:
+    a `pa.Check()` on the whole data frame in pandera, or `specially()` in pointblank (in Python, return a list: `[result]`).
+    -   *Correlations* (training data only):
+        turn the target into numbers first, because `.corr()` fails on text columns,
+        e.g. `is_malignant = train["class"].eq("Malignant").astype(int)`.
+        Then `train[features].corrwith(is_malignant)` gives the feature–target correlations,
+        and `train[features].corr()` the feature–feature ones.
+        In R, use `cor()` on the numeric columns.
+        Pick a threshold (such as 0.9), and decide whether going over it stops or warns.
     -   *Target distribution:* check that the column you predict looks the way you expect.
         For example, each class makes up at least a minimum share of the rows (you pick the number, such as 10%),
-        so you notice if a bug dropped most of one class.
+        so you notice if a bug dropped most of one class: `data["class"].value_counts(normalize=True).min() >= 0.1`.
+        For a numeric target, check that its range or mean is within values you expect.
+        Optionally, if you know the class shares to expect (for example from the data's documentation),
+        a chi-square goodness-of-fit test can check them, as in
+        [DSCI 552 lecture 7](https://github.com/UBC-MDS/DSCI_552_stat-inf-1/blob/master/lectures/07_lecture-tests-for-mutiple-groups.ipynb),
+        section 1.1 (`chisq.test()` in R, `scipy.stats.chisquare()` in Python).
+-   **File format:** a few lines of plain code, before the library sees the data.
+    For example, check that the path ends in `.csv` and that reading it doesn't raise an error.
+
+The textbook also has a chapter on Deepchecks for the correlation checks.
+Skip it: Deepchecks doesn't work with the current versions of Python and scikit-learn.
 :::
 
 ### 3. Make your report show your scripts' results
