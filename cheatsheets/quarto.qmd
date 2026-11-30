@@ -1,6 +1,7 @@
 ---
 title: "Quarto Cheatsheet"
-subtitle: "Quick Reference Guide for Quarto"
+subtitle: "Quick Reference Guide for Reproducible Reports with Quarto"
+engine: markdown
 execute:
   eval: false
 format:
@@ -12,408 +13,301 @@ format:
     code-block-border-left: "#e0cfea"
 ---
 
+Run the commands in your terminal, from inside your project folder.
+For the full explanations, see the textbook chapter on
+[reproducible reports](https://ubc-dsci.github.io/reproducible-and-trustworthy-workflows-for-data-science/lectures/reproducible-reports-quarto.html).
+To practise, do [Individual Assignment 3](../assignments/individual3.qmd).
 
-# Quarto Basics
+---
 
-## Converting Jupyter Notebooks to Quarto
+## Render a report
 
-1. Install quarto in your conda environment if you have not yet done so.
+| Task | Command |
+|------|---------|
+| Render every format in the YAML header | `quarto render report.qmd` |
+| Render to HTML only | `quarto render report.qmd --to html` |
+| Render to PDF, with [Typst]{.term tabindex="0" data-tip="Typst is a program that turns text into a PDF. It comes with Quarto, so you can make a PDF without installing LaTeX. Here you ask for it with --to typst, or typst: under format in the YAML header."} (no LaTeX needed) | `quarto render report.qmd --to typst` |
+| Render all the documents in the project | `quarto render` |
+| Preview in the browser, updates when you save (`Ctrl + C` to stop) | `quarto preview report.qmd` |
+| Turn a Jupyter notebook into a `.qmd` file | `quarto convert notebook.ipynb` |
+| Check the Quarto installation | `quarto check` |
 
-```bash
-conda install quarto
-```
+In a uv project, put `uv run` in front: `uv run quarto render report.qmd`
+(see the [uv cheatsheet](uv.qmd)).
 
-* Note: Please remember to redo conda lock of your enviornment,
-  rebuild docker image after instaling quarto.
-* If you are running things locally,
-  you may need to manually convert your conda enviornment to jupyter kernel: 
+## The YAML header
 
-```bash
-python -m ipykernel install --user --name <conda_env_name> --display-name "Python (<conda_env_name>)"
-```
+The [YAML header]{.term tabindex="0" data-tip="YAML is a simple way to write settings, each as a name, a colon and a value. In a .qmd file, the YAML header is the block between the two --- lines at the top. It holds the settings for the whole report."} goes at the very top of the `.qmd` file:
 
-2. Convert your Jupyter Notebook to Quarto.
-
-```bash
-quarto convert notebook.ipynb
-```
-
-# Code we run in class: Individual Assignment 3
-
-## Create a new repository
-
-1.  Use this [github repository](https://github.com/UBC-MDS/dsci-522-individual-assignment-quarto-python) as a template,
-    and create a new repository under your own GitHub account.
-
-Click on "Use this template" button,
-and then click "create a new repository" button to create a public repository
-using default settings under your own GitHub account.
-
-![](images/ia3-1.png)
-
-2.  Clone the repository and `cd` into the repository.
-
-``` bash
-git clone <repository_url>
-cd <repository_name>
-```
-
-3.  Launch the Docker container using the following command:
-
-``` bash
-docker compose up
-```
-
-4.  Copy and open the URL that starts with `http://127.0.0.1:8888/lab?token=` in your browser,
-    to launch jupyter lab docker container.
-
-5.  Run the python script in the terminal to generate the plots and tables in the results folder.
-
-``` bash
-python scripts/generate_figures.py --input_dir="data/00030067-eng.csv" \
-    --out_dir="results"
-```
-
-You will see the results folder now has new plots and csv files saved.
-
-## Update `.qmd` file
-
-### Header formatting & table of contents
-
-> **TODO**: Add header formatting to sections (e.g., “Aim”, “Data”, “Methods”, “Results”, “References”) and Quarto configuration
-> so that a table of contents that is automatically generated from the document headers will be created
-> when the document is rendered
-
-We will update the `yml` header to add table of contents.
-We will add table of content (toc) with depth 3 for both html and pdf formats.
-Your `yml` header at the begining of the file (i.e., `qmd_example.qmd`) should be updated to look like this:
-
-``` yaml
-title: "DSCI 310: Historical Horse Population in Canada"
-author: "Tiffany Timbers & Jordan Bourak"
-editor: source
+```yaml
+---
+title: "Predicting breast cancer"
+author: "Your name"
 format:
   html:
     toc: true
     toc-depth: 3
-  pdf:
+    embed-resources: true
+  typst:
     toc: true
-    toc-depth: 3
-```
-
-Delete the template's old `format: html` line: a setting can only appear once in the YAML header.
-
-You will format header sections using `#`, `##`, `###`, etc. For example,
-I've added the following header sections to the `qmd_example.qmd` file:
-
-``` markdown
-# Aim
-...
-# Data
-...
-# Methods
-...
-# Results
-...
-# References
-```
-
-### References
-
-> **TODO**: Add correctly formatted inline BibTeX references
-> so that a nicely formatted reference list will be present at the end of the document.
-
-You already have a `references.bib` file in the repository under the `reports` folder.
-We will point `bibliography` to look for references in this file in the `yml` header as follows:
-
-``` yaml
-title: "DSCI 310: Historical Horse Population in Canada"
-author: "Tiffany Timbers & Jordan Bourak"
-editor: source
-format:
-  html:
-    toc: true
-    toc-depth: 3
-  pdf:
-    toc: true
-    toc-depth: 3
-bibliography: references.bib
-```
-
-::: callout-note
-## High bug zone: indentation & missing colon:
-
--   Quarto's yaml uses 2 whitespaces to indent the yaml fields (not 4 whitespaces!! not tab!!).
--   Please use `:` to separate the field name and the field value.
-:::
-
-Let's render what we have so far to see the result.
-In your terminal, please run the following commands:
-
-``` bash
-# go to the reports directory if you are in the root directory
-cd reports
-
-# render the html file
-quarto render qmd_example.qmd
-```
-
-::: callout-note
-## No references listed in the rendered report??
-
-You will notice that no references are listed in the rendered pdf or html file.
-This is because we have not added in-text citations to the `.qmd` file.
-You can list as many BibTex references as you want in your `references.bib` file.
-However, only the references that are cited in the `.qmd` file will be listed in the rendered pdf
-or html file under "References" section.
-:::
-
-Let's add in-text citations to the `.qmd` file.
-We will use the `[@reference_key]` syntax (or `[@reference_key1; @reference_key2]` when you have more than 1 reference) to cite references.
-Please note the `reference_key` is the first phrase after `{` in the BibTex entry.
-For example, for this entry in the `references.bib` file:
-
-``` bibtex
-@Manual{click,
-    title           = {Click Python Package},
-    author          = {Pallets Team},
-    year            = {2020},
-    url             = {https://click.palletsprojects.com/},
-}
-```
-
-The `reference_key` is `click`.
-We will use `[@click]` to cite this reference in the `.qmd` file.
-
-For example, I've added the following in-text citations to the `.qmd` file.
-Please complete all other in-text citations yourself:
-
-``` markdown
-Horse population data were sourced from the 
-[Government of Canada's Open Data website](http://open.canada.ca/en/open-data) [@horses1; @horses2]...
-```
-
-### Figure formatting
-
-> **TODO**: Edit the figure formatting so that Quarto:
->
-> -   automatically numbers them
-> -   has a label for easy cross referencing
-> -   controls the figure sizes so the figures are not too big (in particular the second figure in the report should be only 60-70% of the default width)
-
-We use the syntax `![description](relative/path/to/figure.png){#fig-label width=60%}` to format the figure.
-For example, I've added the following figure to the `.qmd` file,
-and I use `@fig-label` to refer to it in the text.
-This will be rendered as `Figure 1` in the rendered pdf or html file.
-You will do so for both Figure 1 + 2.
-
-``` markdown
-# Results
-
-![Horse populations for all provinces in Canada from 1906 - 1972.](../results/horse_pops_plot.png){#fig-horse-pop width=60%}
-
-We can see from @fig-horse-pop that Ontario, Saskatchewan and Alberta 
-```
-
-::: callout-note
-## High bug zone: Pay attention to using `fig-label`
-
--   You have to name your figure with starting with a `fig` prefix (sorry for my mistakes in class!).
--   You have to use `-` instead of `_` in the figure label.
--   Example: `fig-horse-pop` instead of `horse_pop`.
-:::
-
-### Table formatting
-
-> **TODO**: add a table description argument so that they are automatically numbered by Quarto
-> and use cross referencing to link to the table if/when it is discussed in the text
-
-We use the syntax below inside of python code block to format the table:
-
-``` markdown
-#| label: tbl-label
-#| tbl-cap: Table description
-```
-
-For example, I've added the following table to the `.qmd` file.
-`@tbl-horse-sd` will be rendered as `Table 1` in the rendered pdf or html file.
-
-```` markdown
-We present the standard deviations in @tbl-horse-sd.
-
-```{{python}}
-#| label: tbl-horse-sd
-#| tbl-cap: Standard deviation of historical (1906-1972) horse populations for each Canadian province.
-
-horses_sd_table = pd.read_csv("../results/horses_sd.csv")
-largest_sd = horses_sd_table['Province'].values[0]
-Markdown(horses_sd_table.to_markdown(index = False))
-```
-````
-
-::: callout-note
-## High bug zone: Pay attention to using `tbl-label`
-
--   You have to name your table with starting with a `tbl` prefix (sorry for my mistakes in class!).
--   You have to use `-` instead of `_` in the table label.
--   Example: `tbl-horse-sd` instead of `horse_sd`.
-:::
-
-### Cross-referencing
-
-> **TODO**: Edit the narrative so it uses cross-referencing to refer to the figures
-> and tables instead of having their reference hardcode the figure and table numbers.
-
-In the steps above, we have already used cross-referencing to refer to the figures
-and tables (e.g., `@fig-horse-pop` and `@tbl-horse-sd`).
-
-### Inline Quarto code
-
-> **TODO**: replace the ??? in the Quarto report narrative text with inline Quarto code,
-> so that the text will be automatically updated with the correct value
-
-We use the syntax below to do inline Quarto code.
-It will execute the python / R code inside of the code block
-and resulting value will be displayed in the text.
-
-``` markdown
-`{python} <python_code>`
-```
-
-For example, I've added the following inline Quarto code (i.e., `{python} largest_sd`) to the `.qmd` file:
-
-```` markdown
-```{{python}}
-#| label: tbl-horse-sd
-#| tbl-cap: Standard deviation of historical (1906-1972) horse populations for each Canadian province.
-
-
-horses_sd_table = pd.read_csv("../results/horses_sd.csv")
-largest_sd = horses_sd_table['Province'].values[0]
-Markdown(horses_sd_table.to_markdown(index = False))
-```
-
-...
-
-In @fig-horse-largest we zoom in and look at the province of `{python} largest_sd`, which had the largest spread of values in terms of standard deviation.
-````
-
-### No code chunk visible
-
-> **TODO**: change the code chunk options so that no code is viewable in the rendered report,
-> just the code outputs where needed (e.g., figures and tables)
-
-We will set `echo: false` in the `yml` header to hide the code chunk in the rendered report.
-
-``` yaml
-title: "DSCI 310: Historical Horse Population in Canada"
-author: "Tiffany Timbers & Jordan Bourak"
-editor: source
-format:
-  html:
-    toc: true
-    toc-depth: 3
-  pdf:
-    toc: true
-    toc-depth: 3
 bibliography: references.bib
 execute:
   echo: false
+---
 ```
 
-### GitHub Pages
+| Setting | Where | What it does |
+|------|------|---------|
+| `toc: true` | under a format | Adds a table of contents |
+| `toc-depth: 3` | under a format | Shows headers down to `###` in the table of contents |
+| `number-sections: true` | under a format | Numbers the headers |
+| `embed-resources: true` | under `html` | Packs figures and styling into one HTML file |
+| `bibliography: references.bib` | top level | Where the references are |
+| `echo: false` | under `execute` | Hides the code, keeps its output |
+| `warning: false` | under `execute` | Hides warnings |
 
-> **TODO**: (optional/bonus) Turn on GitHub pages
-> so that it serves up the docs directory so that the report is viewable on the web.
-
-At the **root directoy** of your repository,
-please create a new file called `_quarto.yml` and add the following content:
-
-``` yaml
-project:
-  type: website
-  output-dir: docs
-```
-
-This file will tell Quarto to output the rendered report to the `docs` folder, as a website.
-
-Also create an empty file called `.nojekyll` at the **root directory** of your repository:
-
-``` bash
-touch .nojekyll
-```
-
-Quarto copies it into the `docs` folder every time you render,
-and it tells GitHub Pages to serve your files exactly as they are
-(see [Turning off Jekyll with `.nojekyll`](https://ubc-mds.github.io/DSCI_521_platforms-dsci_book/lectures/quarto-github-pages.html#nojekyll)
-in the DSCI 521 notes).
-
-Then, at the **root directoy** of your repository,
-please run the following command to render the report in the terminal:
-
-``` bash
-quarto render
-```
-
-You will see that the rendered report is now all in the `docs` folder.
-There is a `index.html` file in the `docs` folder,
-you can open it in your browser to view the report.
-
-Confirm that `.nojekyll` is in `docs`, the folder GitHub Pages publishes from.
-`ls` hides files whose names start with a dot, so add `-a`:
-
-``` bash
-ls -a docs
-```
-
-You should see `.nojekyll` in the list.
-
-::: callout-note
-## No image showing in Jupyter lab??
-
-It is normal to not see figures being rendered inside of Jupyter lab.
-You will need to go to local folder,
-and double click on the `index.html` file to view the report in a browser.
+::: {.callout-warning}
+## Indent with 2 spaces
+Use 2 spaces (never a tab), put a space after each `:`, and write each setting only once.
 :::
 
-## Clean up
+## Markdown text
 
-1.  After you are sure that you have completed everything.
-    Close the jupyter lab docker container.
-    In your terminal, press `Ctrol + C` to stop the container.
-    Then run `docker compose rm` to remove the docker container.
+| You want | You write |
+|------|---------|
+| Headers | `# Methods`, `## Data`, `### Cleaning` |
+| Bold, italic | `**bold**`, `*italic*` |
+| Link | `[text](https://example.com)` |
+| List item | `- item` or `1. item` (leave an empty line before the list) |
+| Inline math | `$y = \beta_0 + \beta_1 x$` |
+| Footnote | `text^[The footnote.]` |
+| Page break | `{{{< pagebreak >}}}` |
 
-2.  Push your changes to github as usual.
+## Code cells
 
-## Hosting on GitHub Pages
+Options go in the first lines of the cell and start with `#|`.
 
-1.  After you pushed all changes to your github pages, please follow these steps:
+::: {.panel-tabset group="language"}
+## Python
 
-    -   Go to your github repository
-    -   Click on "Settings" gear icon
-    -   Click on "Pages" on the left panel
-    -   Under "Source", select "Deploy from a branch"
-    -   Under "Branch", select "main"
-    -   Then select "docs" folder from the dropdown menu
-    -   Click on "Save" button
+````markdown
+```{{python}}
+#| label: load-data
+#| warning: false
 
-![GitHub Pages](images/ia3-3.png)
+import pandas as pd
+scores = pd.read_csv("../results/scores.csv")
+```
+````
 
-2.  Wait a few minutes, and refresh the page.
-    You will see that github now says something like the message shown below:
+## R
 
-![](images/ia3-4.png)
+````markdown
+```{{r}}
+#| label: load-data
+#| message: false
 
-3.  On GitHub.com, open the `docs` folder of your repository
-    and check that `.nojekyll` is there.
-    GitHub Pages reads that copy, not the one on your computer.
-    If your published site looks different from the report you rendered locally,
-    a missing `docs/.nojekyll` is the first thing to check.
+library(readr)
+scores <- read_csv("../results/scores.csv")
+```
+````
+:::
 
-# Congratulations!
+| Option | What it does |
+|------|---------|
+| `echo: false` | Runs the code, hides the code, shows the output |
+| `eval: false` | Shows the code, does not run it |
+| `include: false` | Runs the code, shows nothing |
+| `output: false` | Runs the code, hides the output |
+| `warning: false` | Hides warnings |
+| `message: false` | Hides messages (R) |
 
-You have successfully fixed the Quarto report and hosted it on GitHub Pages!
+To set an option for the whole report, put it under `execute:` in the YAML header.
 
-If you want to see all the changes I made in the `qmd_example.qmd` file,
-please click on the "Commits" tab in the repository
-and you will see the changes I made in the [commit history](https://github.com/skysheng7/dsci-522-ia3/commit/47c14fc98aba0696ff899f7b8ed0599162dabea8).
+## Inline code
+
+Put a value from your code into a sentence, so you never type results by hand:
+
+::: {.panel-tabset group="language"}
+## Python
+
+```markdown
+The accuracy was `{python} accuracy`.
+
+The accuracy was `{python} f"{accuracy:.2f}"`.
+```
+
+## R
+
+```markdown
+The accuracy was `{r} accuracy`.
+
+The accuracy was `{r} round(accuracy, 2)`.
+```
+:::
+
+Create the value in a code cell above the sentence.
+
+## Figures
+
+| Task | Syntax |
+|------|---------|
+| Add an image with a caption and a label | `![My caption.](../results/plot.png){#fig-plot}` |
+| Change the size | `![My caption.](../results/plot.png){#fig-plot width=60%}` |
+| Add alt text | `![My caption.](../results/plot.png){#fig-plot fig-alt="What the plot shows"}` |
+
+Paths are relative to the `.qmd` file.
+
+### Two figures side by side
+
+```markdown
+::: {#fig-both layout-ncol=2}
+
+![Radius.](../results/radius.png){#fig-radius}
+
+![Texture.](../results/texture.png){#fig-texture}
+
+Distribution of two features.
+:::
+```
+
+### A figure made in a code cell
+
+````markdown
+```{{python}}
+#| label: fig-radius
+#| fig-cap: "Distribution of the radius."
+#| fig-width: 6
+#| fig-height: 4
+
+# ... your plotting code
+```
+````
+
+Use the same options in an `{r}` cell.
+`fig-width` and `fig-height` are in inches, and work for matplotlib and R plots (in Altair, set the size in the chart).
+
+## Tables
+
+::: {.panel-tabset group="language"}
+## Python
+
+````markdown
+```{{python}}
+#| label: tbl-scores
+#| tbl-cap: "Model scores on the test data."
+
+from IPython.display import Markdown
+Markdown(scores.to_markdown(index=False))
+```
+````
+
+`to_markdown()` needs the `tabulate` package (`uv add tabulate`).
+
+## R
+
+````markdown
+```{{r}}
+#| label: tbl-scores
+#| tbl-cap: "Model scores on the test data."
+
+knitr::kable(scores)
+```
+````
+
+## Markdown
+
+```markdown
+| Model | Accuracy |
+|-------|---------:|
+| k-NN  | 0.98     |
+
+: Model scores on the test data. {#tbl-scores}
+```
+:::
+
+## Cross-references
+
+Give it a label, then write `@` and the label. Quarto fills in the number.
+
+| What | Label | In the text | Shows as |
+|------|------|------|------|
+| Figure | `{#fig-plot}` or `label: fig-plot` | `@fig-plot` | Figure 1 |
+| Table | `{#tbl-scores}` or `label: tbl-scores` | `@tbl-scores` | Table 1 |
+| Section (needs `number-sections: true`) | `## Data {#sec-data}` | `@sec-data` | Section 1 |
+| Equation | `$$y = x^2$$ {#eq-square}` | `@eq-square` | Equation 1 |
+
+::: {.callout-warning}
+## Labels start with `fig-`, `tbl-`, `sec-` or `eq-`
+Use dashes everywhere: `fig-horse-pop` works, `fig_horse_pop` and `horse-pop` do not.
+Figures and tables also need a caption.
+:::
+
+## Citations
+
+1. Save the references in a `.bib` file. The [citation key]{.term tabindex="0" data-tip="A citation key is the short name of a reference in a .bib file: the word right after the opening { of the entry. You use it to cite that reference in your report."} is the word after the first `{` (here `click`):
+
+    ```bibtex
+    @Manual{click,
+        title   = {Click Python Package},
+        author  = {{Pallets Team}},
+        year    = {2020},
+        url     = {https://click.palletsprojects.com/},
+    }
+    ```
+
+2. Add `bibliography: references.bib` to the YAML header (the path is relative to the `.qmd` file).
+3. Cite in the text:
+
+| Syntax | Shows as |
+|------|---------|
+| `[@click]` | (Pallets Team 2020) |
+| `@click` | Pallets Team (2020) |
+| `[@click; @pandas]` | Two references in the same brackets |
+
+The reference list is added at the end. It only shows references you cite, so end your report with `# References`.
+
+## Publish on GitHub Pages
+
+Render one self-contained HTML file (`embed-resources: true`), then copy it into `docs/`:
+
+```bash
+mkdir -p docs
+cp reports/report.html docs/index.html
+touch docs/.nojekyll
+```
+
+Commit and push `docs/`. The GitHub settings are in
+[Milestone 2](../assignments/milestone2.qmd#publish-your-report-on-github-pages).
+To publish with GitHub Actions instead, see the bonus in
+[Individual Assignment 3](../assignments/individual3.qmd#github-pages-bonus).
+
+## Fix common problems
+
+::: {.callout-tip collapse="true"}
+## Something looks wrong in my report
+
+| Problem | Likely fix |
+|------|---------|
+| YAML error when rendering | Indent with 2 spaces, and check every `:` |
+| A setting is ignored | Check it is at the right level, and appears only once |
+| No reference list | Cite something: `[@key]` |
+| `?@fig-plot` in the report | The label does not exist: check the spelling and the caption |
+| `(fig_plot?)` in the report | Use a dash: `fig-plot` |
+| Image is missing | Check the path, starting from the folder of the `.qmd` file |
+| Image is missing on GitHub Pages only | Add `embed-resources: true`, render and copy again |
+| Inline code shows as code | Use one backtick and curly braces: `` `{{python}} accuracy` `` |
+| Python: no kernel or module found | Run with `uv run`; the project needs `ipykernel`, `nbclient` and `pyyaml` |
+:::
+
+## Learn more
+
+Quarto docs:
+[Markdown](https://quarto.org/docs/authoring/markdown-basics.html),
+[figures](https://quarto.org/docs/authoring/figures.html),
+[tables](https://quarto.org/docs/authoring/tables.html),
+[cross-references](https://quarto.org/docs/authoring/cross-references.html),
+[citations](https://quarto.org/docs/authoring/citations.html),
+[inline code](https://quarto.org/docs/computations/inline-code.html),
+[execution options](https://quarto.org/docs/computations/execution-options.html),
+[PDF with Typst](https://quarto.org/docs/output-formats/typst.html)
