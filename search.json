@@ -4028,7 +4028,7 @@
     "href": "slides/slides/slides_05.html#the-data-validation-checklist",
     "title": "DSCI 522 Lecture 5",
     "section": "The data validation checklist",
-    "text": "The data validation checklist\n\nCorrect data file format\nCorrect column names\nNo empty observations\nMissingness not beyond expected threshold\nCorrect data types in each column\nNo duplicate observations\nNo outlier or anomalous values\nCorrect category levels (i.e., no string mismatches or single values)\nTarget/response variable follows expected distribution\nNo anomalous correlations between target/response variable and features/explanatory variables\nNo anomalous correlations between features/explanatory variables\n\n\nMilestone 3: at least one check for each of the 11 items\n\n\nSource: textbook, data validation checklist\n\n\nDon’t read all 11 out loud. Group them: 1 to 3 and 6 look at the whole file, 4, 5, 7 and 8 at one column at a time, 9 to 11 at the target and at pairs of columns.\nGo back to the new batch: malignant is item 8, -9999 is item 7, 863270 twice is item 6, the empty row is item 3.\nThe small “Checklist” line on the next slides says which items that code covers."
+    "text": "The data validation checklist\n\nCorrect data file format\nCorrect column names\nNo empty observations\nMissingness not beyond expected threshold\nCorrect data types in each column\nNo duplicate observations\nNo outlier or anomalous values\nCorrect category levels (i.e., no string mismatches or single values)\nTarget/response variable follows expected distribution\nNo anomalous correlations between target/response variable and features/explanatory variables\nNo anomalous correlations between features/explanatory variables\n\n\nMilestone 3: at least one check for each of the 11 items. Code for 4, 9 and 11 is in the bonus slides.\n\n\nSource: textbook, data validation checklist\n\n\nDon’t read all 11 out loud. Group them: 1 to 3 and 6 look at the whole file, 4, 5, 7 and 8 at one column at a time, 9 to 11 at the target and at pairs of columns.\nGo back to the new batch: malignant is item 8, -9999 is item 7, 863270 twice is item 6, the empty row is item 3.\nThe small “Checklist” line on the next slides says which items that code covers."
   },
   {
     "objectID": "slides/slides/slides_05.html#write-your-expectations-down-a-schema",
@@ -4045,13 +4045,6 @@
     "text": "Try it yourself: break the schema\n\nChecklist: (2) column names, (3) no empty observations, (5) data types, (6) no duplicates, (7) no outliers, (8) category levels\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nThe schema from the previous slide is already loaded.\n\nRun it → All checks passed.\nChange validate(valid_data to validate(invalid_data and run again → 5 problems:\n\nindex 1, multiple_fields_uniqueness: the same row as row 0\nindex 4, Empty rows found. and not_nullable: the empty row (its missing class is also not allowed)\nindex 2, isin: benign in lowercase\nindex 3, in_range(5, 45): -9999\n\nRemove , lazy=True and run again: this time pandera stops at the first problem and raises SchemaError (singular), which our except does not catch. lazy=True runs every check, then reports all the failures together.\nAsk the class to fix invalid_data so it passes.\n\nThe first run takes a few seconds while the browser loads pandas and pandera."
   },
   {
-    "objectID": "slides/slides/slides_05.html#try-it-yourself-too-many-missing-values",
-    "href": "slides/slides/slides_05.html#try-it-yourself-too-many-missing-values",
-    "title": "DSCI 522 Lecture 5",
-    "section": "Try it yourself: too many missing values?",
-    "text": "Try it yourself: too many missing values?\n\nChecklist: (4) missingness not beyond expected threshold\n\n\n\n\n\n\n\n\nnullable=True allows any number of missing values. This check, from the textbook, allows at most 5%.\n\nRun it → 20 of 569 missing (3.5%), All checks passed.\nChange :19 to :39 and run again → 40 of 569 (7%), Too many null values."
-  },
-  {
     "objectID": "slides/slides/slides_05.html#try-it-yourself-validate-the-real-data",
     "href": "slides/slides/slides_05.html#try-it-yourself-validate-the-real-data",
     "title": "DSCI 522 Lecture 5",
@@ -4059,67 +4052,18 @@
     "text": "Try it yourself: validate the real data\n\nChecklist: (1) file format, (2) column names, (5) data types, (6) no duplicates, (7) no outliers, (8) category levels\n\n\n\n\n\n\n\n\n\nRun it → All checks passed: 569 rows. This is the data our model learnt from.\nChange the path to data/new_batch.csv and run again → 4 failures. Walk through the rows:\n\nindex 30, multiple_fields_uniqueness, 863270: the same patient twice\nindex 31, not_nullable: the empty last row\nindex 3, isin(['Benign', 'Malignant']), malignant: the lowercase category\nindex 5, in_range(5, 45), -9999.0: the impossible radius\n\nSame code, new file: that is the point. Write the expectations once, reuse them for every batch.\n\nHere unique=[\"id\"], not class and mean_radius like on the schema slide: two real patients can share a class and a radius, but not an id.\nIf there are many failures, count them as in the textbook: err.failure_cases.groupby([\"column\", \"check\"]).size()."
   },
   {
-    "objectID": "slides/slides/slides_05.html#try-it-yourself-the-target-distribution",
-    "href": "slides/slides/slides_05.html#try-it-yourself-the-target-distribution",
-    "title": "DSCI 522 Lecture 5",
-    "section": "Try it yourself: the target distribution",
-    "text": "Try it yourself: the target distribution\n\nChecklist: (9) target/response variable follows expected distribution\n\n\n\n\n\n\n\n\nThe pandera chapter has no example for this item, so we write our own check, the same way as the empty row check.\n\nRun it → share of malignant cases 0.37, All checks passed.\nChange 0.6 to 0.3 and run again → Share of malignant cases is not as expected. Ask: where do 20% and 60% come from? Domain knowledge, what we expect from this hospital."
-  },
-  {
     "objectID": "slides/slides/slides_05.html#when-a-check-fails-stop-drop-or-warn",
     "href": "slides/slides/slides_05.html#when-a-check-fails-stop-drop-or-warn",
     "title": "DSCI 522 Lecture 5",
     "section": "When a check fails: stop, drop or warn?",
-    "text": "When a check fails: stop, drop or warn?\n\nStop (raise an error): the analysis can’t be trusted, e.g. impossible values, unknown categories\nDrop the invalid rows, and log what was dropped: a system that can’t stop, e.g. autonomous driving\nWarn and continue: worth a look, but not wrong, e.g. two features that are near copies\nMilestone 3: decide for every check, and make the code do it\n\n\nIn a script, “stop” means the script exits with an error, so nothing after it runs. Next lecture we chain scripts, and lecture 7 Make stops the whole pipeline at the first failing script. That is exactly what we want.\nDropping is for systems in production. It is not enough on its own: a human should be told, so the textbook also writes the errors to a log file (validation_errors.log). In our projects, stopping is usually the honest choice."
-  },
-  {
-    "objectID": "slides/slides/slides_05.html#try-it-yourself-drop-the-invalid-rows",
-    "href": "slides/slides/slides_05.html#try-it-yourself-drop-the-invalid-rows",
-    "title": "DSCI 522 Lecture 5",
-    "section": "Try it yourself: drop the invalid rows",
-    "text": "Try it yourself: drop the invalid rows\n\n\n\n\n\n\n\n\nRun it → no error, and only row 0 is left. The duplicate, benign, -9999 and the empty row are all gone.\nTwo things make this work: drop_invalid_rows=True in the schema, and lazy=True in validate().\nAsk: who would notice that 4 of 5 rows disappeared? Nobody, unless we write a log. The textbook shows how (section “Writing data validation logs”)."
-  },
-  {
-    "objectID": "slides/slides/slides_05.html#correlations-training-data-only",
-    "href": "slides/slides/slides_05.html#correlations-training-data-only",
-    "title": "DSCI 522 Lecture 5",
-    "section": "Correlations: training data only",
-    "text": "Correlations: training data only\n\nChecklist: (10) target vs features, (11) features vs features\n\nfeatures = train.filter(like=\"mean_\")\ntarget = train[\"class\"].eq(\"Malignant\").astype(int)\n\n# a feature that predicts the target too well: stop\nwith_target = features.corrwith(target).abs()\n\n# two features that say the same thing: warn\nbetween_features = features.corr().abs()\n\nWhy only train? Looking at the test data before the model does is a leak.\n\n\nThe last two checklist items. pandera has no ready check for these, so we compute them with pandas, after the split, and decide on a threshold (0.9 on the next slides).\nFeature vs target close to 1: suspicious. Usually the feature was made from the target (a leak), for example a column “treatment” that only malignant patients have.\nFeature vs feature close to 1: we will see one in a minute, and it has a very good reason."
+    "text": "When a check fails: stop, drop or warn?\n\nStop (raise an error): the analysis can’t be trusted, e.g. impossible values, unknown categories\nDrop the invalid rows, and log what was dropped: a system that can’t stop, e.g. autonomous driving (code in the bonus slides)\nWarn and continue: worth a look, but not wrong, e.g. two features that are near copies\nMilestone 3: decide for every check, and make the code do it\n\n\nIn a script, “stop” means the script exits with an error, so nothing after it runs. Next lecture we chain scripts, and lecture 7 Make stops the whole pipeline at the first failing script. That is exactly what we want.\nDropping is for systems in production. It is not enough on its own: a human should be told, so the textbook also writes the errors to a log file (validation_errors.log). In our projects, stopping is usually the honest choice."
   },
   {
     "objectID": "slides/slides/slides_05.html#try-it-yourself-feature-vs-target-stop",
     "href": "slides/slides/slides_05.html#try-it-yourself-feature-vs-target-stop",
     "title": "DSCI 522 Lecture 5",
     "section": "Try it yourself: feature vs target (stop)",
-    "text": "Try it yourself: feature vs target (stop)\n\nChecklist: (10) no anomalous correlations between target/response variable and features/explanatory variables\n\n\n\n\n\n\n\n\n\nRun it → All below 0.9, highest: 0.78.\nRemove the first # on the mean_treatment line and run again → the error Possible leak: mean_treatment. Nothing after the raise runs: that is what stop means."
-  },
-  {
-    "objectID": "slides/slides/slides_05.html#try-it-yourself-feature-vs-feature-warn",
-    "href": "slides/slides/slides_05.html#try-it-yourself-feature-vs-feature-warn",
-    "title": "DSCI 522 Lecture 5",
-    "section": "Try it yourself: feature vs feature (warn)",
-    "text": "Try it yourself: feature vs feature (warn)\n\nChecklist: (11) no anomalous correlations between features/explanatory variables\n\n\n\n\n\n\n\n\n\nRun it → a warning with 4 pairs: perimeter vs radius 1.00, area vs radius 0.99, area vs perimeter 0.99, concave points vs concavity 0.93.\nAsk: why is perimeter vs radius 1.00? The perimeter of a circle is 2πr and its area is πr². Not bad data: three columns that say the same thing. That is why this check warns instead of stopping. What to do about it is a modelling decision.\nChange 0.9 to 0.8 and run again → more pairs. The threshold is your decision."
-  },
-  {
-    "objectID": "slides/slides/slides_05.html#you-have-already-been-using-scripts",
-    "href": "slides/slides/slides_05.html#you-have-already-been-using-scripts",
-    "title": "DSCI 522 Lecture 5",
-    "section": "You have already been using scripts!",
-    "text": "You have already been using scripts!\n\nLecture 3: uv run python hello.py\nToday: uv run python scripts/validate_data.py --input ... --output ...\nNext lecture (IA3): python scripts/generate_figures.py --input_dir=... --out_dir=...\n\n\nEach of these is a file of Python code that we run from the terminal, top to bottom, with no clicking. The parts after the script name are the command line arguments. Today: how to write one."
-  },
-  {
-    "objectID": "slides/slides/slides_05.html#what-is-a-script",
-    "href": "slides/slides/slides_05.html#what-is-a-script",
-    "title": "DSCI 522 Lecture 5",
-    "section": "What is a script?",
-    "text": "What is a script?\n\nA script is a plain text file that contains a sequence of commands (e.g., written in R or Python). It is usually executed from top to bottom from the command line.\nExample: validate_data.py\n\n\nSource: Timbers, T. A., Ostblom, J., D’Andrea, F., Lourenzutti, R., & Chen, D. Reproducible and Trustworthy Workflows for Data Science"
-  },
-  {
-    "objectID": "slides/slides/slides_05.html#read-eval-print-loop-repl-framework-i.e.-interactive-mode",
-    "href": "slides/slides/slides_05.html#read-eval-print-loop-repl-framework-i.e.-interactive-mode",
-    "title": "DSCI 522 Lecture 5",
-    "section": "Read-eval-print-loop (REPL) framework (i.e., interactive mode)",
-    "text": "Read-eval-print-loop (REPL) framework (i.e., interactive mode)\n\nRead-eval-print-loop (REPL) framework is when the machine reads the input, evaluates/executes it through functions, and prints out the result to the user.\nREPL example:\n\nRun code in the console for R & Python\nRun code in cells of a Jupyter Notebook"
+    "text": "Try it yourself: feature vs target (stop)\n\nChecklist: (10) no anomalous correlations between target/response variable and features/explanatory variables\n\n\n\n\n\n\n\n\nWhy only train? Looking at the test data before the model does is a leak.\n\n\npandera has no ready check for correlations, so we compute them with pandas, after the split, and decide on a threshold (0.9 here). Feature vs target close to 1 is suspicious: usually the feature was made from the target, for example a column “treatment” that only malignant patients have.\n\nRun it → All below 0.9, highest: 0.78.\nRemove the first # on the mean_treatment line and run again → the error Possible leak: mean_treatment. Nothing after the raise runs: that is what stop means."
   },
   {
     "objectID": "slides/slides/slides_05.html#what-are-the-problems-with-jupyter-notebook",
@@ -4129,39 +4073,25 @@
     "text": "What are the problems with Jupyter Notebook?\n\nExample: a Jupyter notebook to analyze images output by text-to-image generative models (this repository in November 2024). My problems were:\n\n4800 images generated\n25 visualization plots generated\n\nDo you want to show every single step of your analysis in one single file to your reader?\n\nRemember my 5000-line R code that you roasted?"
   },
   {
-    "objectID": "slides/slides/slides_05.html#what-are-the-benefits-of-using-scripts",
-    "href": "slides/slides/slides_05.html#what-are-the-benefits-of-using-scripts",
+    "objectID": "slides/slides/slides_05.html#interactive-repl-vs-scripts",
+    "href": "slides/slides/slides_05.html#interactive-repl-vs-scripts",
     "title": "DSCI 522 Lecture 5",
-    "section": "What are the benefits of using scripts?",
-    "text": "What are the benefits of using scripts?\n\n\nAbstraction: hide the complexity of the code from the user\nReusability: the same script runs on every new batch of data\n\ne.g., validate_data.py checked the raw data and the new batch, with no code changes\n\nEfficiency: a Jupyter Notebook runs in a linear fashion, while scripts can be run in parallel\nAutomation: scripts can be used with other tools (e.g., GNU Make) to automate the entire workflow\nEase of use: the script can be run with a single command\nEase of debugging: modular code is easier to debug"
-  },
-  {
-    "objectID": "slides/slides/slides_05.html#read-eval-print-loop-repl-framework-vs-scripts",
-    "href": "slides/slides/slides_05.html#read-eval-print-loop-repl-framework-vs-scripts",
-    "title": "DSCI 522 Lecture 5",
-    "section": "Read-eval-print-loop (REPL) framework VS Scripts",
-    "text": "Read-eval-print-loop (REPL) framework VS Scripts\n\n\n\n\n\n\n\n\n\nAspect\nREPL (e.g., Jupyter Notebook)\nScripts\n\n\n\n\nExecution\nInteractive, line-by-line or cell-by-cell\nBatch mode, top to bottom\n\n\nBest for\nSolving small problems, developing code, exploratory analysis\nAutomation, production workflows, reproducible pipelines\n\n\nAdvantages\nImmediate feedback, easy for small problems and experiments\nEfficiency, automation, reusability, reproducibility\n\n\nExamples\nR/Python console, Jupyter Notebook cells\n.py, .R files run from command line\n\n\nComplexity\nCan become messy with large analyses\nBetter for complex, modular workflows\n\n\nDebugging\nHarder with non-linear execution\nEasier with linear, modular code"
+    "section": "Interactive (REPL) vs scripts",
+    "text": "Interactive (REPL) vs scripts\n\n\n\n\n\n\n\n\n\n\nInteractive (REPL)\nScripts\n\n\n\n\nWhat\nPython or R console, Jupyter Notebook cells\n.py, .R files run from the command line\n\n\nRuns\nline by line, cell by cell\nfrom top to bottom, with one command\n\n\nBest for\nexploring, small problems\nautomation, reproducible pipelines\n\n\n\n\n\nREPL: read, evaluate, print, loop. You type something, the computer runs it, prints the result, and waits for more.\nScripts are also reusable (same script, new input) and can be chained: lecture 7, Make."
   },
   {
     "objectID": "slides/slides/slides_05.html#lets-dive-into-a-python-script",
     "href": "slides/slides/slides_05.html#lets-dive-into-a-python-script",
     "title": "DSCI 522 Lecture 5",
     "section": "Let’s dive into a Python script",
-    "text": "Let’s dive into a Python script\n\nScan through validate_data.py and discuss the following questions with your neighbour:\n\nWhat is the structure of this script?\nWhere are the documentation comments?\nWhat is the structure and style of the documentation?\nWhere do the packages get imported?\nWhat is the purpose of @click.option()?\nWhy do we need if __name__ == \"__main__\": at the end?"
+    "text": "Let’s dive into a Python script\nOpen otter_greeting.py and discuss with your neighbour:\n\nWhere is the documentation?\nWhere do the packages get imported?\nWhat does @click.option() do?\nWhy do we need if __name__ == \"__main__\": at the end?\n\n\nGive them 2 minutes. Answers come on the next slides, so don’t explain everything here.\n\nThe docstring at the top (what it does, how to run it), and the one inside hello(), which becomes the --help text.\nAt the top, after the docstring.\nIt turns --count and --name into options you can type after the script name.\nSo that importing this file does not run it. Lecture 6 starts with a demo of this."
   },
   {
     "objectID": "slides/slides/slides_05.html#example-python-script-organization",
     "href": "slides/slides/slides_05.html#example-python-script-organization",
     "title": "DSCI 522 Lecture 5",
     "section": "Example Python script organization",
-    "text": "Example Python script organization\n\n# documentation comments\n\n# import libraries/packages\n\n# parse/define command line arguments here\n\n# code for other functions\n\n# define main function\ndef main():\n    # code for \"guts\" of script goes here\n\n# call main function\nif __name__ == \"__main__\":\n    main() # pass any command line args to main here"
-  },
-  {
-    "objectID": "slides/slides/slides_05.html#docstring-google-style",
-    "href": "slides/slides/slides_05.html#docstring-google-style",
-    "title": "DSCI 522 Lecture 5",
-    "section": "Docstring: Google Style",
-    "text": "Docstring: Google Style\n\ndef func(arg1, arg2):\n    \"\"\"Summary line.\n\n    Extended description of function.\n\n    Args:\n        arg1 (int): Description of arg1\n        arg2 (str): Description of arg2\n\n    Returns:\n        bool: Description of return value\n\n    Raises:\n        IOError: An error occurred accessing the file.\n    \"\"\"\n    return True\n\n\nSource"
+    "text": "Example Python script organization\n\n# documentation comments\n\n# import libraries/packages\n\n# parse/define command line arguments here\n\n# code for other functions\n\n# define main function\ndef main():\n    # code for \"guts\" of script goes here\n\n# call main function\nif __name__ == \"__main__\":\n    main() # pass any command line args to main here\n\n\nclick decorators go right above the main function."
   },
   {
     "objectID": "slides/slides/slides_05.html#docstring-numpy-style",
@@ -4169,13 +4099,6 @@
     "title": "DSCI 522 Lecture 5",
     "section": "Docstring: Numpy Style",
     "text": "Docstring: Numpy Style\n\ndef func(arg1, arg2):\n    \"\"\"Summary line.\n\n    Extended description of function.\n\n    Parameters\n    ----------\n    arg1 : int\n        Description of arg1\n    arg2 : str\n        Description of arg2\n\n    Returns\n    -------\n    bool\n        Description of return value\n\n    Raises\n    ------\n    KeyError\n        when a key error\n    \"\"\"\n    return True\n\n\nSource"
-  },
-  {
-    "objectID": "slides/slides/slides_05.html#why-does-docstring-style-matter",
-    "href": "slides/slides/slides_05.html#why-does-docstring-style-matter",
-    "title": "DSCI 522 Lecture 5",
-    "section": "Why does docstring style matter?",
-    "text": "Why does docstring style matter?\n\n\nReadability: your collaborators, future users, and future you will thank you for writing clear and concise docstrings.\nA good docstring should be both human-readable and machine-readable.\nPython Example:\n\nSource code for pandas.DataFrame.head\nAPI for pandas.DataFrame.head\n\nR roxygen2 Documentation Example:\n\nSource code for moo4feed package cluster_meals\nAPI for moo4feed package cluster_meals"
   },
   {
     "objectID": "slides/slides/slides_05.html#command-line-arguments-with-click-arguments",
@@ -4189,42 +4112,98 @@
     "href": "slides/slides/slides_05.html#command-line-arguments-with-click-options",
     "title": "DSCI 522 Lecture 5",
     "section": "Command line arguments with click: options",
-    "text": "Command line arguments with click: options\nscripts/otter_greeting.py:\nimport click\n\n\n@click.command()\n@click.option(\"--count\", type=int, default=1, help=\"Number of greetings.\")\n@click.option(\"--name\", type=str, prompt=\"Your name\", help=\"The person to greet.\")\ndef hello(count, name):\n    \"\"\"Simple program that greets NAME for a total of COUNT times.\"\"\"\n    for x in range(count):\n        click.echo(f\"Otter #{x + 1}: Nice to meet you, {name}!\")\n\nif __name__ == \"__main__\":\n    hello()\nuv run python scripts/otter_greeting.py --name \"Oyster\" --count 3\n\nOptions have names, so their order doesn’t matter, and they can have a default (--count is 1 unless you say otherwise) or ask you for a value (prompt). help is what --help prints.\nMilestone 3 asks for options for the input and output paths, like validate_data.py: --input and --output."
+    "text": "Command line arguments with click: options\nscripts/otter_greeting.py:\nimport click\n\n\n@click.command()\n@click.option(\"--count\", type=int, default=1, help=\"Number of greetings.\")\n@click.option(\"--name\", type=str, prompt=\"Your name\", help=\"The person to greet.\")\ndef hello(count, name):\n    \"\"\"Simple program that greets NAME for a total of COUNT times.\"\"\"\n    for x in range(count):\n        click.echo(f\"Otter #{x + 1}: Nice to meet you, {name}!\")\n\nif __name__ == \"__main__\":\n    hello()\nuv run python scripts/otter_greeting.py --name \"Oyster\" --count 3\n\nOptions have names, so their order doesn’t matter, and they can have a default (--count is 1 unless you say otherwise) or ask you for a value (prompt). help is what --help prints.\nMilestone 3 asks for options for the input and output paths, for example --input and --output."
   },
   {
     "objectID": "slides/slides/slides_05.html#demo-click-from-the-terminal",
     "href": "slides/slides/slides_05.html#demo-click-from-the-terminal",
     "title": "DSCI 522 Lecture 5",
     "section": "Demo: click from the terminal",
-    "text": "Demo: click from the terminal\n\nRun both greeting scripts, with and without their arguments\nSee the help text click writes for us\nTextbook: Non-interactive scripts\n\n\nTerminal, same folder as before, step by step:\n\nuv run python scripts/otter_greeting_arguments.py 3 \"Sky\" → three greetings.\nuv run python scripts/otter_greeting_arguments.py → Error: Missing argument 'COUNT'. Arguments are required.\nuv run python scripts/otter_greeting.py --name \"Oyster\" --count 3 → three greetings.\nuv run python scripts/otter_greeting.py --count 3 --name \"Oyster\" → the same: options can come in any order.\nuv run python scripts/otter_greeting.py → it asks Your name:. Type Sky, Enter → one greeting (the default count).\nuv run python scripts/otter_greeting.py --count three --name Sky → Error: Invalid value for '--count': 'three' is not a valid integer. click checked the type for us.\nuv run python scripts/otter_greeting.py --help → the docstring and the help text of each option.\nuv run python scripts/validate_data.py --help → the same for our validation script: --input and --output, both [required]. This is the documentation a teammate needs to run it."
+    "text": "Demo: click from the terminal\n\nRepository: skysheng7/dsci522-scripts-validation-demo\nRun both greeting scripts, with and without their arguments\nSee the help text click writes for us\nTextbook: Non-interactive scripts\n\n\nTerminal, in the folder where I cloned the repository before class, step by step (tested from a fresh clone):\n\nuv run python scripts/otter_greeting_arguments.py 3 \"Sky\" → three greetings.\nuv run python scripts/otter_greeting_arguments.py → Error: Missing argument 'COUNT'. Arguments are required.\nuv run python scripts/otter_greeting.py --name \"Oyster\" --count 3 → three greetings.\nuv run python scripts/otter_greeting.py --count 3 --name \"Oyster\" → the same: options can come in any order.\nuv run python scripts/otter_greeting.py → it asks Your name:. Type Sky, Enter → one greeting (the default count).\nuv run python scripts/otter_greeting.py --count three --name Sky → Error: Invalid value for '--count': 'three' is not a valid integer. click checked the type for us.\nuv run python scripts/otter_greeting.py --help → the docstring and the help text of each option. This is the documentation a teammate needs to run it."
   },
   {
     "objectID": "slides/slides/slides_05.html#commands-we-ran-in-class-click",
     "href": "slides/slides/slides_05.html#commands-we-ran-in-class-click",
     "title": "DSCI 522 Lecture 5",
     "section": "Commands we ran in class: click",
-    "text": "Commands we ran in class: click\n# 1. arguments: typed in order, all required\nuv run python scripts/otter_greeting_arguments.py 3 \"Sky\"\nuv run python scripts/otter_greeting_arguments.py\n\n# 2. options: named, any order, can have defaults or a prompt\nuv run python scripts/otter_greeting.py --name \"Oyster\" --count 3\nuv run python scripts/otter_greeting.py --count 3 --name \"Oyster\"\nuv run python scripts/otter_greeting.py\nuv run python scripts/otter_greeting.py --count three --name Sky\n\n# 3. the help text click writes from the docstring and the options\nuv run python scripts/otter_greeting.py --help\nuv run python scripts/validate_data.py --help"
+    "text": "Commands we ran in class: click\n# 1. get the repository and its environment\ngit clone https://github.com/skysheng7/dsci522-scripts-validation-demo.git\ncd dsci522-scripts-validation-demo\nuv sync\n\n# 2. arguments: typed in order, all required\nuv run python scripts/otter_greeting_arguments.py 3 \"Sky\"\nuv run python scripts/otter_greeting_arguments.py\n\n# 3. options: named, any order, can have defaults or a prompt\nuv run python scripts/otter_greeting.py --name \"Oyster\" --count 3\nuv run python scripts/otter_greeting.py --count 3 --name \"Oyster\"\nuv run python scripts/otter_greeting.py\nuv run python scripts/otter_greeting.py --count three --name Sky\n\n# 4. the help text click writes from the docstring and the options\nuv run python scripts/otter_greeting.py --help"
   },
   {
-    "objectID": "slides/slides/slides_05.html#greet-otters-using-click",
-    "href": "slides/slides/slides_05.html#greet-otters-using-click",
+    "objectID": "slides/slides/slides_05.html#bonus-slide-try-it-yourself-too-many-missing-values",
+    "href": "slides/slides/slides_05.html#bonus-slide-try-it-yourself-too-many-missing-values",
     "title": "DSCI 522 Lecture 5",
-    "section": "Greet otters using click!",
-    "text": "Greet otters using click!\n\n\"\"\"Otter Greeting Generator\n\nThis script allows you to greet otters with different levels of enthusiasm.\n\"\"\"\n\nimport click\n\n@click.command()\n@click.option('--count', default=1, help='Number of otter greetings.')\n@click.option('--name', prompt='Your name', help='The person to greet.')\n@click.option('--enthusiasm', type=click.Choice(['low', 'medium', 'high']),\n              default='medium', help='How enthusiastic should the otters be?')\ndef greet_otters(count, name, enthusiasm):\n    \"\"\" Otter greeting generator\n\n    Simple program that has adorable otters greet NAME for COUNT times. 🦦\n\n    Parameters\n    ----------\n    count : int\n        Number of otter greetings to display. Must be a positive integer.\n        Default is 1.\n    name : str\n        The name of the person to greet. Will be prompted if not provided\n        via command line.\n    enthusiasm : {'low', 'medium', 'high'}\n        The enthusiasm level of the otter greetings:\n        - 'low': Simple, calm greeting\n        - 'medium': Friendly greeting with some emojis\n        - 'high': Very excited greeting with lots of emojis and caps\n        Default is 'medium'.\n\n    Returns\n    -------\n    None\n        Outputs greetings directly to the console using click.echo().\n\n    Examples\n    --------\n    Run from command line:\n\n    &gt;&gt;&gt; python otter_greeting.py --name \"Oyster\" --count 3 --enthusiasm high\n\n    This will display 3 highly enthusiastic otter greetings for Oyster.\n    \"\"\"\n    # Different enthusiasm levels\n    emojis = {\n        'low': '🦦',\n        'medium': '🦦✨',\n        'high': '🦦🎉🌊'\n    }\n\n    messages = {\n        'low': f\"hello {name}.\",\n        'medium': f\"Hello {name}! 🌊\",\n        'high': f\"HELLO {name.upper()}!!! Who is that lovely, amazing, genius friend over there?? The otters are SO excited to see you! 🎊\"\n    }\n\n    click.echo(f\"\\n{emojis[enthusiasm]} Otter Greetings Incoming! {emojis[enthusiasm]}\\n\")\n\n    for i in range(count):\n        click.echo(f\"  Otter #{i+1}: {messages[enthusiasm]}\")\n\n    click.echo(f\"\\n🦦 You've been greeted by {count} friendly otter(s)! 🦦\\n\")\n\nif __name__ == '__main__':\n    greet_otters()"
+    "section": "(Bonus Slide) Try it yourself: too many missing values?",
+    "text": "(Bonus Slide) Try it yourself: too many missing values?\n\nChecklist: (4) missingness not beyond expected threshold\n\n\n\n\n\n\n\n\nnullable=True allows any number of missing values. This check, from the textbook, allows at most 5%.\n\nRun it → 20 of 569 missing (3.5%), All checks passed.\nChange :19 to :39 and run again → 40 of 569 (7%), Too many null values."
   },
   {
-    "objectID": "slides/slides/slides_05.html#tips-for-python-scripts",
-    "href": "slides/slides/slides_05.html#tips-for-python-scripts",
+    "objectID": "slides/slides/slides_05.html#bonus-slide-try-it-yourself-the-target-distribution",
+    "href": "slides/slides/slides_05.html#bonus-slide-try-it-yourself-the-target-distribution",
     "title": "DSCI 522 Lecture 5",
-    "section": "Tips for Python scripts",
-    "text": "Tips for Python scripts\n\n\n\n\n\n\nNote\n\n\n\nif __name__ == \"__main__\": lets you import the other functions in the script without running the main function.\nclick decorators need to be placed right above the main function.\n\n\n\n\n\nExample:\n# import libraries/packages\nimport click\n\n# parse/define command line arguments below\n# define main function\n@click.command()\n@click.argument('num1', type=int)\n@click.argument('num2', type=int)\ndef main(num1, num2):\n    \"\"\"Simple program that adds two numbers.\"\"\"\n    result = num1 + num2\n    click.echo(f\"The sum of {num1} and {num2} is {result}\")\n\n# call main function\nif __name__ == '__main__':\n    main()"
+    "section": "(Bonus Slide) Try it yourself: the target distribution",
+    "text": "(Bonus Slide) Try it yourself: the target distribution\n\nChecklist: (9) target/response variable follows expected distribution\n\n\n\n\n\n\n\n\nThe pandera chapter has no example for this item, so we write our own check, the same way as the empty row check.\n\nRun it → share of malignant cases 0.37, All checks passed.\nChange 0.6 to 0.3 and run again → Share of malignant cases is not as expected. Ask: where do 20% and 60% come from? Domain knowledge, what we expect from this hospital."
   },
   {
-    "objectID": "slides/slides/slides_05.html#saving-model-objects-in-python-pickle",
-    "href": "slides/slides/slides_05.html#saving-model-objects-in-python-pickle",
+    "objectID": "slides/slides/slides_05.html#bonus-slide-try-it-yourself-drop-the-invalid-rows",
+    "href": "slides/slides/slides_05.html#bonus-slide-try-it-yourself-drop-the-invalid-rows",
     "title": "DSCI 522 Lecture 5",
-    "section": "Saving model objects in Python: pickle",
-    "text": "Saving model objects in Python: pickle\nimport pickle\nwith open(\"knn_fit.pickle\", 'wb') as f:\n    pickle.dump(knn_fit, f)\n\nWhy this matters for scripts: one script fits the model and saves it, the next script loads it and evaluates it on the test data. The pickle file is how the model travels between scripts. R version in the bonus slides."
+    "section": "(Bonus Slide) Try it yourself: drop the invalid rows",
+    "text": "(Bonus Slide) Try it yourself: drop the invalid rows\n\n\n\n\n\n\n\n\nRun it → no error, and only row 0 is left. The duplicate, benign, -9999 and the empty row are all gone.\nTwo things make this work: drop_invalid_rows=True in the schema, and lazy=True in validate().\nAsk: who would notice that 4 of 5 rows disappeared? Nobody, unless we write a log. The textbook shows how (section “Writing data validation logs”)."
+  },
+  {
+    "objectID": "slides/slides/slides_05.html#bonus-slide-try-it-yourself-feature-vs-feature-warn",
+    "href": "slides/slides/slides_05.html#bonus-slide-try-it-yourself-feature-vs-feature-warn",
+    "title": "DSCI 522 Lecture 5",
+    "section": "(Bonus Slide) Try it yourself: feature vs feature (warn)",
+    "text": "(Bonus Slide) Try it yourself: feature vs feature (warn)\n\nChecklist: (11) no anomalous correlations between features/explanatory variables\n\n\n\n\n\n\n\n\n\nRun it → a warning with 4 pairs: perimeter vs radius 1.00, area vs radius 0.99, area vs perimeter 0.99, concave points vs concavity 0.93.\nAsk: why is perimeter vs radius 1.00? The perimeter of a circle is 2πr and its area is πr². Not bad data: three columns that say the same thing. That is why this check warns instead of stopping. What to do about it is a modelling decision.\nChange 0.9 to 0.8 and run again → more pairs. The threshold is your decision."
+  },
+  {
+    "objectID": "slides/slides/slides_05.html#bonus-slide-read-eval-print-loop-repl-framework-i.e.-interactive-mode",
+    "href": "slides/slides/slides_05.html#bonus-slide-read-eval-print-loop-repl-framework-i.e.-interactive-mode",
+    "title": "DSCI 522 Lecture 5",
+    "section": "(Bonus Slide) Read-eval-print-loop (REPL) framework (i.e., interactive mode)",
+    "text": "(Bonus Slide) Read-eval-print-loop (REPL) framework (i.e., interactive mode)\n\nRead-eval-print-loop (REPL) framework is when the machine reads the input, evaluates/executes it through functions, and prints out the result to the user.\nREPL example:\n\nRun code in the console for R & Python\nRun code in cells of a Jupyter Notebook"
+  },
+  {
+    "objectID": "slides/slides/slides_05.html#bonus-slide-what-are-the-benefits-of-using-scripts",
+    "href": "slides/slides/slides_05.html#bonus-slide-what-are-the-benefits-of-using-scripts",
+    "title": "DSCI 522 Lecture 5",
+    "section": "(Bonus Slide) What are the benefits of using scripts?",
+    "text": "(Bonus Slide) What are the benefits of using scripts?\n\n\nAbstraction: hide the complexity of the code from the user\nReusability: the same script runs on every new batch of data\n\ne.g., the same greeting script greets any name, any number of times, with no code changes\n\nEfficiency: a Jupyter Notebook runs in a linear fashion, while scripts can be run in parallel\nAutomation: scripts can be used with other tools (e.g., GNU Make) to automate the entire workflow\nEase of use: the script can be run with a single command\nEase of debugging: modular code is easier to debug"
+  },
+  {
+    "objectID": "slides/slides/slides_05.html#bonus-slide-docstring-google-style",
+    "href": "slides/slides/slides_05.html#bonus-slide-docstring-google-style",
+    "title": "DSCI 522 Lecture 5",
+    "section": "(Bonus Slide) Docstring: Google Style",
+    "text": "(Bonus Slide) Docstring: Google Style\n\ndef func(arg1, arg2):\n    \"\"\"Summary line.\n\n    Extended description of function.\n\n    Args:\n        arg1 (int): Description of arg1\n        arg2 (str): Description of arg2\n\n    Returns:\n        bool: Description of return value\n\n    Raises:\n        IOError: An error occurred accessing the file.\n    \"\"\"\n    return True\n\n\nSource"
+  },
+  {
+    "objectID": "slides/slides/slides_05.html#bonus-slide-why-does-docstring-style-matter",
+    "href": "slides/slides/slides_05.html#bonus-slide-why-does-docstring-style-matter",
+    "title": "DSCI 522 Lecture 5",
+    "section": "(Bonus Slide) Why does docstring style matter?",
+    "text": "(Bonus Slide) Why does docstring style matter?\n\n\nReadability: your collaborators, future users, and future you will thank you for writing clear and concise docstrings.\nA good docstring should be both human-readable and machine-readable.\nPython Example:\n\nSource code for pandas.DataFrame.head\nAPI for pandas.DataFrame.head\n\nR roxygen2 Documentation Example:\n\nSource code for moo4feed package cluster_meals\nAPI for moo4feed package cluster_meals"
+  },
+  {
+    "objectID": "slides/slides/slides_05.html#bonus-slide-greet-otters-using-click",
+    "href": "slides/slides/slides_05.html#bonus-slide-greet-otters-using-click",
+    "title": "DSCI 522 Lecture 5",
+    "section": "(Bonus Slide) Greet otters using click!",
+    "text": "(Bonus Slide) Greet otters using click!\n\n\"\"\"Otter Greeting Generator\n\nThis script allows you to greet otters with different levels of enthusiasm.\n\"\"\"\n\nimport click\n\n@click.command()\n@click.option('--count', default=1, help='Number of otter greetings.')\n@click.option('--name', prompt='Your name', help='The person to greet.')\n@click.option('--enthusiasm', type=click.Choice(['low', 'medium', 'high']),\n              default='medium', help='How enthusiastic should the otters be?')\ndef greet_otters(count, name, enthusiasm):\n    \"\"\" Otter greeting generator\n\n    Simple program that has adorable otters greet NAME for COUNT times. 🦦\n\n    Parameters\n    ----------\n    count : int\n        Number of otter greetings to display. Must be a positive integer.\n        Default is 1.\n    name : str\n        The name of the person to greet. Will be prompted if not provided\n        via command line.\n    enthusiasm : {'low', 'medium', 'high'}\n        The enthusiasm level of the otter greetings:\n        - 'low': Simple, calm greeting\n        - 'medium': Friendly greeting with some emojis\n        - 'high': Very excited greeting with lots of emojis and caps\n        Default is 'medium'.\n\n    Returns\n    -------\n    None\n        Outputs greetings directly to the console using click.echo().\n\n    Examples\n    --------\n    Run from command line:\n\n    &gt;&gt;&gt; python otter_greeting.py --name \"Oyster\" --count 3 --enthusiasm high\n\n    This will display 3 highly enthusiastic otter greetings for Oyster.\n    \"\"\"\n    # Different enthusiasm levels\n    emojis = {\n        'low': '🦦',\n        'medium': '🦦✨',\n        'high': '🦦🎉🌊'\n    }\n\n    messages = {\n        'low': f\"hello {name}.\",\n        'medium': f\"Hello {name}! 🌊\",\n        'high': f\"HELLO {name.upper()}!!! Who is that lovely, amazing, genius friend over there?? The otters are SO excited to see you! 🎊\"\n    }\n\n    click.echo(f\"\\n{emojis[enthusiasm]} Otter Greetings Incoming! {emojis[enthusiasm]}\\n\")\n\n    for i in range(count):\n        click.echo(f\"  Otter #{i+1}: {messages[enthusiasm]}\")\n\n    click.echo(f\"\\n🦦 You've been greeted by {count} friendly otter(s)! 🦦\\n\")\n\nif __name__ == '__main__':\n    greet_otters()"
+  },
+  {
+    "objectID": "slides/slides/slides_05.html#bonus-slide-tips-for-python-scripts",
+    "href": "slides/slides/slides_05.html#bonus-slide-tips-for-python-scripts",
+    "title": "DSCI 522 Lecture 5",
+    "section": "(Bonus Slide) Tips for Python scripts",
+    "text": "(Bonus Slide) Tips for Python scripts\n\n\n\n\n\n\nNote\n\n\n\nif __name__ == \"__main__\": lets you import the other functions in the script without running the main function.\nclick decorators need to be placed right above the main function.\n\n\n\n\n\nExample:\n# import libraries/packages\nimport click\n\n# parse/define command line arguments below\n# define main function\n@click.command()\n@click.argument('num1', type=int)\n@click.argument('num2', type=int)\ndef main(num1, num2):\n    \"\"\"Simple program that adds two numbers.\"\"\"\n    result = num1 + num2\n    click.echo(f\"The sum of {num1} and {num2} is {result}\")\n\n# call main function\nif __name__ == '__main__':\n    main()"
+  },
+  {
+    "objectID": "slides/slides/slides_05.html#bonus-slide-saving-model-objects-in-python-pickle",
+    "href": "slides/slides/slides_05.html#bonus-slide-saving-model-objects-in-python-pickle",
+    "title": "DSCI 522 Lecture 5",
+    "section": "(Bonus Slide) Saving model objects in Python: pickle",
+    "text": "(Bonus Slide) Saving model objects in Python: pickle\nimport pickle\nwith open(\"knn_fit.pickle\", 'wb') as f:\n    pickle.dump(knn_fit, f)\n\nWhy this matters for scripts: one script fits the model and saves it, the next script loads it and evaluates it on the test data. The pickle file is how the model travels between scripts."
   },
   {
     "objectID": "slides/slides/slides_04.html#recap-docker-image-on-docker-hub-then-what",
