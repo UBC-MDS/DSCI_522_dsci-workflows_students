@@ -84,7 +84,8 @@ and fills in numbers from your code, so you never update them by hand.
     4.7.  **Hide the code:** set `echo: false` so the rendered report shows figures and tables, but no code.
 
 5.  **Render** the report to HTML **and** PDF, made with [Typst]{.term tabindex="0" data-tip="Typst is a modern typesetting program that turns text into a PDF. Quarto comes with it, so you can make a PDF without installing LaTeX. In Quarto you ask for it with --to typst or a typst: format in the YAML header."} ([commands below](#commands-to-run)) and open both to check your edits.
-    Then commit and push.
+    Then commit and push everything, including the HTML, the PDF, `reports/qmd_example_files/` and `results/`.
+    Quarto may add lines to `.gitignore`: that's fine.
 
 6.  **Optional bonus: GitHub Pages.**
     Let GitHub Actions publish the report on the web every time you push ([steps below](#github-pages-bonus)).
@@ -127,7 +128,7 @@ To look at one, click it in RStudio's **Files** pane, then **View in Web Browser
 ```{.yaml}
 ---
 title: "Historical Horse Population in Canada"
-author: "Tiffany Timbers, Jordan Bourak, Sky (Kehan) Sheng""
+author: "Tiffany Timbers, Jordan Bourak, Sky (Kehan) Sheng"
 editor: source
 format:                        # 4.1: table of contents
   html:
@@ -186,6 +187,8 @@ Only references you cite show up in the reference list.
 Caption in the square brackets, label and width in the curly brackets.
 Delete the old "Figure 1: ..." line under the image.
 
+The label must start with `fig-` (a dash, not `fig_`). Use dashes in the rest of the name too.
+
 ```markdown
 ![Horse populations for all provinces in Canada from 1906 - 1972.](../results/horse_pops_plot.png){#fig-horse-pop width=80%}
 ```
@@ -196,6 +199,8 @@ Delete the old "Figure 1: ..." line under the image.
 
 Label and caption go in the first lines of the code cell that makes the table.
 Delete the old "Table 1. ..." line above it.
+
+The label must start with `tbl-` (a dash, not `tbl_`). Use dashes in the rest of the name too.
 
 ````markdown
 ```{{r}}
@@ -248,60 +253,75 @@ runs your script, renders the report and publishes it.
 
 1.  On GitHub, go to **Settings** \> **Pages**, and under **Source** pick **GitHub Actions**.
 2.  Create `.github/workflows/publish-report.yml` with the workflow below.
-    Change the `container:` line to the `image:` in your `docker-compose.yml`.
 3.  Commit and push. Open the **Actions** tab to watch it run (a few minutes).
 4.  When both jobs have a green tick, your report is live at `https://<username>.github.io/<repo>/`.
     Submit this URL.
 
 ```{.yaml filename=".github/workflows/publish-report.yml"}
+# Runs the script, renders the report and publishes it on GitHub Pages.
+
+# The name you see in the Actions tab
 name: Publish report
 
+# When the workflow runs
 on:
+  # on every push to the main branch
   push:
     branches: [main]
+  # by hand: Actions tab > Publish report > Run workflow
   workflow_dispatch:
 
+# What the workflow is allowed to do
 permissions:
-  contents: read
-  pages: write
-  id-token: write
+  contents: read     # read the files in your repository
+  pages: write       # publish to GitHub Pages
+  id-token: write    # prove to GitHub Pages that this workflow is the one publishing
 
 jobs:
+  # Job 1: make the report
   build:
+    # a fresh Linux computer at GitHub
     runs-on: ubuntu-latest
-    # the same image as in docker-compose.yml
-    container: skysheng7/dsci_522_dsci-individual-assignment-quarto-r:sha-0000000
+    # run the steps below inside this image, so GitHub has the packages you have
+    # (the same image as in docker-compose.yml)
+    container: skysheng7/dsci_522_dsci-individual-assignment-quarto-r:sha-512d931
     steps:
+      # copy your repository onto that computer
       - uses: actions/checkout@v7
+
+      # the same command you ran in RStudio
       - name: Make the figures and table
         run: |
           Rscript scripts/generate_figures.R \
             --input_dir="data/00030067-eng.csv" --out_dir="results"
+
+      # embed-resources:true packs figures and styling into the one HTML file.
+      # It is copied to _site/index.html, because GitHub Pages opens index.html first.
       - name: Render the report into one HTML file
         run: |
           quarto render reports/qmd_example.qmd --to html -M embed-resources:true
           mkdir -p _site
           cp reports/qmd_example.html _site/index.html
+
+      # save the _site folder, so job 2 (on another computer) can use it
       - uses: actions/upload-pages-artifact@v5
         with:
           path: _site
 
+  # Job 2: put the report online
   deploy:
+    # wait for job 1, and only run if it worked
     needs: build
     runs-on: ubuntu-latest
+    # show the link to your report on the run's page
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
+      # publish the folder saved by job 1; the id lets the url line above find the link
       - id: deployment
         uses: actions/deploy-pages@v5
 ```
-
-What the key lines do:
-
--   `container:` runs the steps inside the same image as RStudio, so GitHub has exactly the packages you have.
--   `-M embed-resources:true` packs the figures into the HTML file, so `index.html` works on its own.
--   `upload-pages-artifact` hands the `_site/` folder to GitHub, and the `deploy` job puts it online.
 :::
 
 ::: {.callout-tip collapse="true"}
@@ -310,8 +330,8 @@ What the key lines do:
 -   **A YAML error when you render:** indent with **2 spaces** (not 4, not a tab), and put a `:` after every setting name.
 -   **A setting seems ignored:** check it appears only once in the YAML header (e.g. no leftover `format: html`).
 -   **The reference list is empty:** you haven't cited anything yet. Add `[@key]` citations in the text.
--   **`@fig-...` or `@tbl-...` shows as "?@fig-...":** labels must start with `fig-` or `tbl-` and use `-`, not `_`
-    (`fig-horse-pop`, not `horse_pop`).
+-   **You see `(fig_horse_pop?)` in the HTML, or the PDF fails with "citation key ... is not present in the bibliography":**
+    labels must start with `fig-` or `tbl-` (a dash, not `_`). Otherwise Quarto thinks `@fig_horse_pop` is a citation.
 -   **The Actions run fails (bonus):** click the red run in the **Actions** tab and open the failed step to read the error.
     If `deploy` fails, check that **Settings** \> **Pages** \> **Source** is set to **GitHub Actions**.
 -   **The PDF fails but the HTML works:** read the error message for the line number, and check special characters in your captions.
@@ -320,7 +340,7 @@ What the key lines do:
 
 ## Submission instructions
 
-On Gradescope, enter (there is no PDF to make):
+On Gradescope, enter (no PDF to upload):
 
 1.  the URL of your GitHub.com repository for this assignment
 2.  optional bonus: the URL of your report on GitHub Pages (`https://<username>.github.io/<repo>/`)
