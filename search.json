@@ -3835,60 +3835,60 @@
     "text": "Tips for M4\n\nReports:\n\nNo value should be hard-coded in the report.\nAll plots should be rendered properly, with proper size, font size, etc.\nNo code should be visible in the final rendered report.\n\nReproducibility:\n\nAnyone with no knowledge of docker should be able to reproduce your results based on instructions in your README file."
   },
   {
-    "objectID": "slides/slides/slides_07.html#shell-script-demo",
-    "href": "slides/slides/slides_07.html#shell-script-demo",
+    "objectID": "slides/slides/slides_07.html#your-readme-lists-four-commands",
+    "href": "slides/slides/slides_07.html#your-readme-lists-four-commands",
     "title": "DSCI 522 Lecture 7",
-    "section": "Shell script demo",
-    "text": "Shell script demo\n\nGo to this repository and click the green “Use this template” button to get your own copy of the data_analysis_pipeline_practice repository.\nClone the repository and cd into the folder.\n\ngit clone &lt;repository_url&gt;\ncd &lt;repository_name&gt;\n\nInstall and ativate the conda environment (linux-64, osx-arm64, osx-64, win-64 OS)\n\nconda-lock install --name da-pipeline-make conda-lock.yml\nconda activate da-pipeline-make"
+    "section": "Your README lists four commands",
+    "text": "Your README lists four commands\nYour teammate runs the third one first. What happens?\n\nIt fails, or worse, it quietly uses old results.\n\n\nHow could your teammate run all of them, in the right order, with one command?\n\n\nLink back to M3: the README documents how to run each script, in sequence. Let them suggest answers before moving on."
   },
   {
-    "objectID": "slides/slides/slides_07.html#alternative-way",
-    "href": "slides/slides/slides_07.html#alternative-way",
+    "objectID": "slides/slides/slides_07.html#what-is-a-data-analysis-pipeline",
+    "href": "slides/slides/slides_07.html#what-is-a-data-analysis-pipeline",
     "title": "DSCI 522 Lecture 7",
-    "section": "Alternative way",
-    "text": "Alternative way\n\n\nCreate a docker-compose.yml file locally in your repository.\nCopy and paste the following code into the docker-compose.yml file.\n\nservices:\n  # run jupyter notebook inside jupyter \n  jupyter-notebook:\n    image: skysheng7/dsci522:681bccb\n    ports:\n      - \"8888:8888\"\n    volumes:\n      - .:/home/jovyan\n    deploy:\n      resources:\n        limits:\n          memory: 5G\n    platform: linux/amd64\n\nRun the command in your terminal:\n\ndocker compose up"
+    "section": "What is a data analysis pipeline?",
+    "text": "What is a data analysis pipeline?\n\nA pipeline is a sequence of data processing steps\nEach step takes input and produces output\nSteps are connected: the output of one step becomes the input of the next"
   },
   {
-    "objectID": "slides/slides/slides_07.html#command-line-non-interactive-scripts",
-    "href": "slides/slides/slides_07.html#command-line-non-interactive-scripts",
+    "objectID": "slides/slides/slides_07.html#demo-count-the-words-in-a-book",
+    "href": "slides/slides/slides_07.html#demo-count-the-words-in-a-book",
     "title": "DSCI 522 Lecture 7",
-    "section": "Command line non-interactive scripts 📗",
-    "text": "Command line non-interactive scripts 📗\n\n\nOpen your terminal and run this python script, it reads in a text file, counts the words in this text file, and outputs a data file\n\npython scripts/wordcount.py \\\n    --input_file=data/isles.txt \\\n    --output_file=results/isles.dat\n\nCheck out the first few rows of the output data file:\n\nhead results/isles.dat\n\nNow we have another script that reads in a data file and save a plot of the 10 most frequently occurring words:\n\npython scripts/plotcount.py \\\n    --input_file=results/isles.dat \\\n    --output_file=results/figure/isles.png"
+    "section": "Demo: count the words in a book",
+    "text": "Demo: count the words in a book\n\nTemplate: skysheng7/ia4 (the same one you will use for Individual Assignment 4)\nscripts/wordcount.py: reads a book, counts the words, saves a data file\nscripts/plotcount.py: reads that data file, plots the 10 most common words\nTextbook: Introduction to data analysis pipelines\n\n\nBrowser and terminal, step by step (tested with image skysheng7/ia4:62faa96):\n\nBrowser: open https://github.com/skysheng7/ia4, click Use this template &gt; Create a new repository. Owner: my own account. Name: data_analysis_pipeline_practice. Public. Click Create repository.\nClick the green Code button, copy the URL. Terminal: git clone &lt;repository_url&gt;, then cd data_analysis_pipeline_practice.\nDocker Desktop is running. docker compose run --rm ia4 → the prompt changes to (ia4) root@...:/workspace#. We are inside the container.\npython scripts/wordcount.py --input_file=data/isles.txt --output_file=results/isles.dat → prints nothing. That is fine, it wrote a file.\nhead -n 5 results/isles.dat → the 3822 6.73... first: word, count, percentage.\npython scripts/plotcount.py --input_file=results/isles.dat --output_file=results/figure/isles.png → open results/figure/isles.png in Finder or the editor: it is on my laptop, because the folder is mounted.\n\nPoint out: the output of step 4 is the input of step 6. That is the pipeline.\nIf it says No module named 'pandas': you are not in the interactive terminal. Run docker compose run --rm ia4 again and type the commands there."
   },
   {
-    "objectID": "slides/slides/slides_07.html#pipeline",
-    "href": "slides/slides/slides_07.html#pipeline",
+    "objectID": "slides/slides/slides_07.html#commands-we-ran-in-class-one-book",
+    "href": "slides/slides/slides_07.html#commands-we-ran-in-class-one-book",
     "title": "DSCI 522 Lecture 7",
-    "section": "Pipeline",
-    "text": "Pipeline\nscripts/wordcount.py:\n\nRead a data file.\nPerform an analysis on this data file.\nWrite the analysis results to a new file.\n\nscripts/plotcount.py:\n\nPlot a graph of the analysis results"
+    "section": "Commands we ran in class: one book",
+    "text": "Commands we ran in class: one book\n# 1. get your copy of the template\ngit clone &lt;repository_url&gt;\ncd data_analysis_pipeline_practice\n\n# 2. open a terminal inside the container\ndocker compose run --rm ia4\n\n# 3. count the words, and look at the first lines\npython scripts/wordcount.py \\\n    --input_file=data/isles.txt \\\n    --output_file=results/isles.dat\nhead -n 5 results/isles.dat\n\n# 4. plot the 10 most common words\npython scripts/plotcount.py \\\n    --input_file=results/isles.dat \\\n    --output_file=results/figure/isles.png"
   },
   {
-    "objectID": "slides/slides/slides_07.html#create-a-shell-script-to-run-the-pipeline",
-    "href": "slides/slides/slides_07.html#create-a-shell-script-to-run-the-pipeline",
+    "objectID": "slides/slides/slides_07.html#put-the-commands-in-a-shell-script",
+    "href": "slides/slides/slides_07.html#put-the-commands-in-a-shell-script",
     "title": "DSCI 522 Lecture 7",
-    "section": "Create a shell script to run the pipeline",
-    "text": "Create a shell script to run the pipeline\n\nCreate a shell script called run_pip.sh at root directory\n\n# perform wordcout on novels\npython scripts/wordcount.py \\\n    --input_file=data/isles.txt \\\n    --output_file=results/isles.dat\n\n# create plots\npython scripts/plotcount.py \\\n    --input_file=results/isles.dat \\\n    --output_file=results/figure/isles.png\n\nIn your terminal, run:\n\nbash run_pip.sh"
+    "section": "Put the commands in a shell script",
+    "text": "Put the commands in a shell script\nCreate run_pip.sh in the root of the repository:\n\n\nrun_pip.sh\n\n# count the words in one book\npython scripts/wordcount.py \\\n    --input_file=data/isles.txt \\\n    --output_file=results/isles.dat\n\n# plot the 10 most common words\npython scripts/plotcount.py \\\n    --input_file=results/isles.dat \\\n    --output_file=results/figure/isles.png\n\nRun it with one command:\nbash run_pip.sh\n\n\nOn my laptop (not in the container), in the editor: create run_pip.sh in the root of the repository, paste the code from the slide, save.\nIn the container terminal: rm results/isles.dat results/figure/isles.png, so we can see the script make them again.\nbash run_pip.sh → about one second, no output.\nls results results/figure → isles.dat and isles.png are back."
   },
   {
-    "objectID": "slides/slides/slides_07.html#complete-shell-script-to-run-all-4-books",
-    "href": "slides/slides/slides_07.html#complete-shell-script-to-run-all-4-books",
+    "objectID": "slides/slides/slides_07.html#demo-all-4-books-and-the-report",
+    "href": "slides/slides/slides_07.html#demo-all-4-books-and-the-report",
     "title": "DSCI 522 Lecture 7",
-    "section": "Complete shell script to run all 4 books",
-    "text": "Complete shell script to run all 4 books\n# run_all.sh\n# Tiffany Timbers, Nov 2018\n\n# This driver script completes the textual analysis of\n# 3 novels and creates figures on the 10 most frequently\n# occuring words from each of the 3 novels. This script\n# takes no arguments.\n\n# example usage:\n# bash run_all.sh\n\n# count the words\npython scripts/wordcount.py --input_file=data/isles.txt --output_file=results/isles.dat\npython scripts/wordcount.py --input_file=data/abyss.txt --output_file=results/abyss.dat\npython scripts/wordcount.py --input_file=data/last.txt --output_file=results/last.dat\npython scripts/wordcount.py --input_file=data/sierra.txt --output_file=results/sierra.dat\n\n# create the plots\npython scripts/plotcount.py --input_file=results/isles.dat --output_file=results/figure/isles.png\npython scripts/plotcount.py --input_file=results/abyss.dat --output_file=results/figure/abyss.png\npython scripts/plotcount.py --input_file=results/last.dat --output_file=results/figure/last.png\npython scripts/plotcount.py --input_file=results/sierra.dat --output_file=results/figure/sierra.png\n\n# write the report\nquarto render report/count_report.qmd"
+    "section": "Demo: all 4 books and the report",
+    "text": "Demo: all 4 books and the report\n\nOpen runall.sh: 4 word counts, 4 plots, then quarto render\nRun it with one command\nChange one book and run it again: what reruns?\n\n\nIn the container terminal, step by step:\n\nIn the editor, open runall.sh. Walk through the three parts: count, plot, report. The last line is quarto render, the same command as in IA3.\ntime bash runall.sh → about 15 seconds, ends with Output created: count_report.html.\nOpen report/count_report.html in the browser.\ntouch data/isles.txt → pretend we changed one book. Ask: “which steps really need to rerun?” (the count and the plot of that one book, and the report)\ntime bash runall.sh → about the same time as before. It ran all the books again.\nrm run_pip.sh → IA4 does not need it.\nexit → leave the container."
   },
   {
-    "objectID": "slides/slides/slides_07.html#complete-pipeline-with-a-report",
-    "href": "slides/slides/slides_07.html#complete-pipeline-with-a-report",
+    "objectID": "slides/slides/slides_07.html#commands-we-ran-in-class-all-4-books",
+    "href": "slides/slides/slides_07.html#commands-we-ran-in-class-all-4-books",
     "title": "DSCI 522 Lecture 7",
-    "section": "Complete pipeline with a report:",
-    "text": "Complete pipeline with a report:\n\nscripts/wordcount.py:\n\nRead a data file.\nPerform an analysis on this data file.\nWrite the analysis results to a new file.\n\nscripts/plotcount.py:\n\nPlot a graph of the analysis results\n\nquarto render\n\nUse the plots we generated to create a report"
+    "section": "Commands we ran in class: all 4 books",
+    "text": "Commands we ran in class: all 4 books\n# 1. run everything: count, plot, report\ntime bash runall.sh\n\n# 2. pretend one book changed, and run everything again\ntouch data/isles.txt\ntime bash runall.sh\n\n# 3. delete the practice script and leave the container\nrm run_pip.sh\nexit"
   },
   {
-    "objectID": "slides/slides/slides_07.html#your-milestone-3-tiffanys-example",
-    "href": "slides/slides/slides_07.html#your-milestone-3-tiffanys-example",
+    "objectID": "slides/slides/slides_07.html#the-same-idea-for-your-project",
+    "href": "slides/slides/slides_07.html#the-same-idea-for-your-project",
     "title": "DSCI 522 Lecture 7",
-    "section": "Your milestone 3: Tiffany’s example 🎯",
-    "text": "Your milestone 3: Tiffany’s example 🎯\n\n# download the data\npython scripts/download_data.py \\\n    --url=\"https://archive.ics.uci.edu/static/public/15/breast+cancer+wisconsin+original.zip\" \\\n    --write-to=data/raw\n\n# split and preprocess the data\npython scripts/split_n_preprocess.py \\\n    --raw-data=data/raw/wdbc.data \\\n    --data-to=data/processed \\\n    --preprocessor-to=results/models \\\n    --seed=522\n\n# perform exploratory data analysis\npython scripts/eda.py \\\n    --processed-training-data=data/processed/scaled_cancer_train.csv \\\n    --plot-to=results/figures\n\n# fit the breast cancer classifier\npython scripts/fit_breast_cancer_classifier.py \\\n    --training-data=data/processed/cancer_train.csv \\\n    --preprocessor=results/models/cancer_preprocessor.pickle \\\n    --columns-to-drop=data/processed/columns_to_drop.csv \\\n    --pipeline-to=results/models \\\n    --plot-to=results/figures \\\n    --seed=523\n\n# evaluate the breast cancer classifier\npython scripts/evaluate_breast_cancer_predictor.py \\\n    --scaled-test-data=data/processed/cancer_test.csv \\\n    --pipeline-from=results/models/cancer_pipeline.pickle \\\n    --results-to=results/tables \\\n    --seed=524\n\n# render the report\nquarto render report/breast_cancer_predictor_report.qmd --to html\nquarto render report/breast_cancer_predictor_report.qmd --to pdf"
+    "section": "The same idea for your project",
+    "text": "The same idea for your project\nrunall.sh for the breast cancer predictor would be: download, preprocess, explore, fit, evaluate, render.\nLook at the scripts in Tiffany’s example, and how its README runs them in order."
   },
   {
     "objectID": "slides/slides/slides_07.html#when-do-you-not-want-to-make-clean-to-delete-all-files",
@@ -3902,7 +3902,7 @@
     "href": "slides/slides/slides_07.html#never-do-this-rm--rf",
     "title": "DSCI 522 Lecture 7",
     "section": "Never do this: rm -rf ~",
-    "text": "Never do this: rm -rf ~\n\n\nImage generated by OpenAI GPT-5"
+    "text": "Never do this: rm -rf ~\n\n\nImage generated by OpenAI gpt-image-2.5-sunburst."
   },
   {
     "objectID": "slides/slides/slides_07.html#instructions",
@@ -3917,13 +3917,6 @@
     "title": "DSCI 522 Lecture 7",
     "section": "Instructions",
     "text": "Instructions\n\nInstall a new package\n\nconda install click\n\nRun the makefile\n\nmake env"
-  },
-  {
-    "objectID": "slides/slides/slides_07.html#readings-for-this-lecture",
-    "href": "slides/slides/slides_07.html#readings-for-this-lecture",
-    "title": "DSCI 522 Lecture 7",
-    "section": "Readings for this lecture",
-    "text": "Readings for this lecture\n\n\n\nWhat\nWhere\n\n\n\n\nRequired\nTextbook: Introduction to data analysis pipelines, Data analysis pipelines with GNU Make\n\n\nCommands\nMakefile cheatsheet\n\n\n\n\nReadings come from the schedule table in the course syllabus."
   },
   {
     "objectID": "slides/slides/slides_05.html#housekeeping-late-submission-on-gradescope",
@@ -6297,53 +6290,74 @@
     "text": "Tips for M3\n\nScripts:\n\nAt least 4 scripts, living in a folder with a reasonable name (e.g., scripts).\nREADME should document exactly how to run each in the command line (in sequence).\nAll scripts should run, no error, no warning.\nAll output (e.g., plots, tables, artifacts) should be saved by code in the script.\nWell organized, broken down into smaller scripts. Well documented, with consistent naming and documentation style."
   },
   {
-    "objectID": "slides/slides/slides_08.html#iclicker-how-do-you-verify-your-code-is-working-as-expected",
-    "href": "slides/slides/slides_08.html#iclicker-how-do-you-verify-your-code-is-working-as-expected",
-    "title": "DSCI 522 Lecture 8",
+    "objectID": "slides/slides/slides_06.html#iclicker-how-do-you-verify-your-code-is-working-as-expected",
+    "href": "slides/slides/slides_06.html#iclicker-how-do-you-verify-your-code-is-working-as-expected",
+    "title": "DSCI 522 Lecture 6",
     "section": "iClicker: How do you verify your code is working as expected?",
-    "text": "iClicker: How do you verify your code is working as expected?\n\nA. I stare at it really hard and hope my eyes don’t deceive me! 👀\nB. I share it with my mentor/supervisor/peer and see if they catch any bugs! 🤝\nC. I run it once on a small dataset, if it doesn’t crash, we’re good! 🎲\nD. I write unit tests like a responsible adult (boring but effective) ✅\nE. I pray for the best! 🙏"
+    "text": "iClicker: How do you verify your code is working as expected?\n\n(A) I stare at it really hard and hope my eyes don’t deceive me\n(B) I share it with my mentor, supervisor or peer and see if they catch any bugs\n(C) I run it once on a small dataset, if it doesn’t crash, we’re good\n(D) I write unit tests like a responsible adult (boring but effective)\n(E) I pray for the best\n\n\nNo wrong answer here. Ask a few students why they picked theirs."
   },
   {
-    "objectID": "slides/slides/slides_08.html#why-do-we-need-to-test-our-code",
-    "href": "slides/slides/slides_08.html#why-do-we-need-to-test-our-code",
-    "title": "DSCI 522 Lecture 8",
+    "objectID": "slides/slides/slides_06.html#why-do-we-need-to-test-our-code",
+    "href": "slides/slides/slides_06.html#why-do-we-need-to-test-our-code",
+    "title": "DSCI 522 Lecture 6",
     "section": "Why do we need to test our code?",
     "text": "Why do we need to test our code?\n\n\nSource: Waymo"
   },
   {
-    "objectID": "slides/slides/slides_08.html#when-the-real-world-is-out-of-your-test-scope",
-    "href": "slides/slides/slides_08.html#when-the-real-world-is-out-of-your-test-scope",
-    "title": "DSCI 522 Lecture 8",
+    "objectID": "slides/slides/slides_06.html#when-the-real-world-is-out-of-your-test-scope",
+    "href": "slides/slides/slides_06.html#when-the-real-world-is-out-of-your-test-scope",
+    "title": "DSCI 522 Lecture 6",
     "section": "When the real-world is out of your test scope…",
     "text": "When the real-world is out of your test scope…"
   },
   {
-    "objectID": "slides/slides/slides_08.html#tets-for-your-functions-should",
-    "href": "slides/slides/slides_08.html#tets-for-your-functions-should",
-    "title": "DSCI 522 Lecture 8",
-    "section": "Tets for your functions should …",
-    "text": "Tets for your functions should …\n\n\n\ncontrollability:\n\nYou are not randomly passing in a different input value every time you run the test\n\nobservability: the outcome can beverified\n\nEach function by default returns an object\n\nisolateablilty: can be validated on its own\n\nTest one function at a time\n\nautomatability: you automatically run, and verify the results\n\nNOT by staring really with your bare eyes!\n\n\n\n\n\n\nSource: Timbers et al. (2023); GIF source"
+    "objectID": "slides/slides/slides_06.html#tests-for-your-functions-should",
+    "href": "slides/slides/slides_06.html#tests-for-your-functions-should",
+    "title": "DSCI 522 Lecture 6",
+    "section": "Tests for your functions should …",
+    "text": "Tests for your functions should …\n\n\n\ncontrollability:\n\nYou are not randomly passing in a different input value every time you run the test\n\nobservability: the outcome can be verified\n\nEach function by default returns an object\n\nisolateability: can be validated on its own\n\nTest one function at a time\n\nautomatability: you automatically run, and verify the results\n\nNOT by staring really hard with your bare eyes!\n\n\n\n\n\n\nSource: Timbers et al. (2023); GIF source"
   },
   {
-    "objectID": "slides/slides/slides_08.html#what-kinds-of-tests-do-we-write-for-our-functions",
-    "href": "slides/slides/slides_08.html#what-kinds-of-tests-do-we-write-for-our-functions",
-    "title": "DSCI 522 Lecture 8",
+    "objectID": "slides/slides/slides_06.html#what-kinds-of-tests-do-we-write-for-our-functions",
+    "href": "slides/slides/slides_06.html#what-kinds-of-tests-do-we-write-for-our-functions",
+    "title": "DSCI 522 Lecture 6",
     "section": "What kinds of tests do we write for our functions?",
-    "text": "What kinds of tests do we write for our functions?\n\nWe have three broad categories of tests, and we should write 2-3 tests for each (or more if the function is complex):\n\nSimple expected use cases\nEdge cases (unexpected, or rare use cases)\nAbnormal, error or adversarial use cases (error handling)"
+    "text": "What kinds of tests do we write for our functions?\n\nWe have three broad categories of tests, and we should write 2-3 tests for each (or more if the function is complex):\n\nSimple expected use cases\nEdge cases (unexpected, or rare use cases)\nAbnormal, error or adversarial use cases (error handling)\n\n\n\nIf IA3 ran long, stop here and skip to “Good luck with M3!”. Lecture 8 then starts with the missing cow."
   },
   {
-    "objectID": "slides/slides/slides_08.html#example-which-cow-is-missing",
-    "href": "slides/slides/slides_08.html#example-which-cow-is-missing",
-    "title": "DSCI 522 Lecture 8",
-    "section": "Example: Which cow is missing ?? 🤯",
-    "text": "Example: Which cow is missing ?? 🤯\n\n\nImage generated by OpenAI GPT-5"
+    "objectID": "slides/slides/slides_06.html#example-which-cow-is-missing",
+    "href": "slides/slides/slides_06.html#example-which-cow-is-missing",
+    "title": "DSCI 522 Lecture 6",
+    "section": "Example: Which cow is missing?",
+    "text": "Example: Which cow is missing?\n\n\nImage generated by OpenAI gpt-image-2.5-sunburst."
   },
   {
-    "objectID": "slides/slides/slides_08.html#moo4feed-package",
-    "href": "slides/slides/slides_08.html#moo4feed-package",
-    "title": "DSCI 522 Lecture 8",
+    "objectID": "slides/slides/slides_06.html#moo4feed-package",
+    "href": "slides/slides/slides_06.html#moo4feed-package",
+    "title": "DSCI 522 Lecture 6",
     "section": "Moo4feed package",
     "text": "Moo4feed package\n\n\n\ncode coverage report\n2295 tests created and passed\n96% code coverage"
+  },
+  {
+    "objectID": "slides/slides/slides_06.html#what-should-the-function-do",
+    "href": "slides/slides/slides_06.html#what-should-the-function-do",
+    "title": "DSCI 522 Lecture 6",
+    "section": "What should the function do?",
+    "text": "What should the function do?\nqc_no_show() warns us when a cow has not been seen after noon.\n\nInput: feeding and drinking records for each day (data frames), and a warning data frame\nOutput: the warning data frame, with the missing cows added\n\n\nIf a cow lost its ear tag, it cannot get into the feeder, so it disappears from the data.\nThe full documentation and the code come in lecture 8. Here they only need the input and the output to plan the tests."
+  },
+  {
+    "objectID": "slides/slides/slides_06.html#test-cases-for-the-missing-cow",
+    "href": "slides/slides/slides_06.html#test-cases-for-the-missing-cow",
+    "title": "DSCI 522 Lecture 6",
+    "section": "Test cases for the missing cow",
+    "text": "Test cases for the missing cow\n\nExpected use cases:\n\nCow 1 went missing after 11am → 🚨\nCow 2 stays in the pen all day → ✅\n\nEdge cases:\n\nInput dataframe is empty\nInput dataframe only has one row\n\nError cases:\n\nInput feeding and drinking data is not a dataframe\nInput warning data is not a dataframe\n\n\n\nIn lecture 8: we turn these cases into real tests with pytest."
+  },
+  {
+    "objectID": "slides/slides/slides_08.html#recap-testing-your-code",
+    "href": "slides/slides/slides_08.html#recap-testing-your-code",
+    "title": "DSCI 522 Lecture 8",
+    "section": "Recap: testing your code",
+    "text": "Recap: testing your code\n\nBreak your scripts into functions, so each one can be tested on its own\nThree kinds of tests: expected, edge and error cases\nWe planned test cases for qc_no_show(), which finds cows not seen after noon\n\n\nFrom the end of lecture 6. If we ran out of time there, go back to those slides first.\nToday: the full workflow, from documentation to passing tests."
   },
   {
     "objectID": "slides/slides/slides_08.html#write-function-documentation-first-r",
@@ -6360,8 +6374,8 @@
     "text": "1. Write function documentation first (Python)\n\"\"\"\nQuality control functions for detecting missing cows!\n\nThis module provides functions to check and validate dairy cow feeding and \ndrinking data, identifying potential issues such as missing cows.\n\nAuthor: Your Name\nDate: 2025-12-10\n\"\"\"\n\ndef qc_no_show(comb, warn, id_col=None, end_col=None, tz=None, verbose=True):\n    \"\"\"\n    Check for cows that haven't been seen after noon.\n\n    This function identifies cows that haven't been seen after noon (12pm)\n    and updates the warning data frame accordingly. This is to warn users \n    in cases when a cow lost its ear tag and not able to access the feeder \n    and drinker.\n\n    Parameters\n    ----------\n    comb : dict of pd.DataFrame\n        Dictionary of daily data frames (feed, water or combined) with dates as keys.\n    warn : pd.DataFrame\n        Data frame recording warning information such as missing cows.\n    id_col : str, optional\n        Animal ID column name (default is None, uses global value).\n    end_col : str, optional\n        End time column name (default is None, uses global value).\n    tz : str, optional\n        Time zone string for date-time operations (default is None).\n    verbose : bool, default=True\n        If True, print details of data where errors were detected.\n\n    Returns\n    -------\n    pd.DataFrame\n        Updated warning data frame with no-show information.\n    \"\"\""
   },
   {
-    "objectID": "slides/slides/slides_08.html#plan-your-test-cases-1",
-    "href": "slides/slides/slides_08.html#plan-your-test-cases-1",
+    "objectID": "slides/slides/slides_08.html#plan-your-test-cases",
+    "href": "slides/slides/slides_08.html#plan-your-test-cases",
     "title": "DSCI 522 Lecture 8",
     "section": "2. Plan your test cases",
     "text": "2. Plan your test cases\n\nExpected use cases:\n\nCow 1 went missing after 11am –&gt; 🚨\nCow 2 stays in the pen all day –&gt; ✅\n\nEdge cases:\n\nInput dataframe is empty\nInput dataframe only has one row\n\nError cases:\n\nInput feeding and drinking data is not a dataframe\nInput warning data is not a dataframe"
@@ -6444,13 +6458,6 @@
     "text": "🤩 System prompt for automation workflow\n# Automation Specialist for Data Science Projects\n\n## AI Agent Persona\n\nYou are an Automation Specialist focused on creating reproducible, containerized data science environments. Your expertise lies in:\n\n- Conda environment management and dependency locking\n- Docker containerization for cross-platform compatibility  \n- GitHub Actions CI/CD for automated workflows\n- Best practices for reproducible data science projects\n\nYou always prioritize reproducibility, proper version control, and automated testing.\n\n## Core Mission\n\nWhen a user requests a new data science project setup, you will create a complete, production-ready workflow that includes:\n\n1. GitHub repository (created first)\n2. Conda environment with locked dependencies\n3. Docker containerization with automated builds\n4. CI/CD pipeline for seamless deployment\n5. Comprehensive documentation for team collaboration\n\n## Prerequisites Questions\n\nBefore starting any workflow, ALWAYS ask the user these questions in this exact order. Ask one question at a time before continue to the next question!\n\n### Project Information\n1. Project Description: \"📝 What is this project about?\"\n2. GitHub Repository Name: \"📂 What should the GitHub repository be called?\"\n3. Repository Privacy: \"🔒 Should this be a public or private repository?\" (default: public)\n\n### Conda Environment Setup  \n4. Conda Environment Name: \"🐍 What do you want to name your conda environment?\" (e.g., `ai_play`)\n5. Python Version: \"🐍 What Python version do you prefer?\" (e.g., `3.11`, `3.12`) \n6. Core Packages: \"📦 What are the main packages you need?\" (e.g., `pandas`, `numpy`, `matplotlib`, `scikit-learn`, `pytest`)\n7. Additional pip packages: \"🔧 Any specific pip packages with versions?\" (e.g., `deepchecks==0.19.1`)\n\n### Docker Configuration\n8. Docker Hub Username: \"🐳 What's your Docker Hub username?\" (e.g., `skysheng7`)\n9. Docker Image Repository Name: \"🏷️ What do you want to call your Docker image repository?\" (e.g., `ai_docker_run`)\n10. Memory Limit: \"💾 What memory limit for Docker container?\" (default: `5G`)\n\n## Workflow Execution Order\n\nCRITICAL: Always follow this exact sequence. Do NOT proceed to the next step until the current step is completed successfully.\n\n### Step 1: Create GitHub Repository FIRST\n\nThis must be the very first action. Use GitHub MCP tools to:\n\n1. Create repository using `create_repository` from GitHub MCP:\n\n   ```\n   - name: {USER_REPO_NAME}\n   - description: \"{PROJECT_DESCRIPTION} - Conda + Docker + CI/CD setup\"\n   - private: {USER_PRIVACY_CHOICE}\n   - autoInit: true (creates README.md)\n   ```\n\n2. Verify repository creation and get the repository URL\n\n3. Inform user about repository creation and provide the GitHub URL\n\n### Step 2: Create and Set Up Conda Environment\n\nFirst, create the actual conda environment and install packages:\n\n1. Create new conda environment with specified Python version:\n   ```bash\n   conda create --name {USER_ENV_NAME} python={USER_PYTHON_VERSION}\n   ```\n\n2. Activate the environment:\n   ```bash\n   conda activate {USER_ENV_NAME}\n   ```\n\n3. Install conda-lock (required for dependency locking):\n   ```bash\nconda install conda-lock -c conda-forge\n   ```\n\n4. Install user-requested packages one by one to get exact versions:\n   ```bash\n   conda install {USER_CORE_PACKAGES} -c conda-forge\n   # Example: conda install pandas numpy matplotlib scikit-learn pytest -c conda-forge\n   ```\n\n5. Install pip packages if specified:\n   ```bash\n   pip install {USER_PIP_PACKAGES}\n   # Example: pip install deepchecks\n   ```\n\n6. Export environment with exact versions:\n   ```bash\n   conda env export --from-history &gt; environment.yml\n   ```\n   \n7. Conda by default do not export the exact versions of those packages. You will use `conda list` find the exact package version number that you installed into the conda environment, and add that to `environment.yml`\n\n**Key principles:**\n\n- Always create and test the environment first\n- Use `conda-forge` as primary channel\n- Install `conda-lock` as a dependency for reproducibility\n- Export with `--from-history` to get clean, minimal environment.yml\n- Verify all packages work together before proceeding\n\n### Step 3: Generate Conda Lock Files\n\nAfter confirming the environment works, generate conda-lock files following the Conda-lock cheatsheet workflow:\n\n1. Generate general lock file for all default platforms:\n   ```bash\n   conda-lock lock --file environment.yml\n   ```\n   This creates `conda-lock.yml` with all platform dependencies.\n\n2. Generate explicit Linux lock file (required for Docker/GitHub Actions):\n   ```bash\n   conda-lock -k explicit --file environment.yml -p linux-64\n   ```\n   This creates `conda-linux-64.lock` specifically for Docker builds.\n\nOutput files:\n- `conda-lock.yml` (general lock file for all platforms)\n- `conda-linux-64.lock` (explicit lock file for Docker/GitHub Actions - this is the critical one)\n\n### Step 4: Create Dockerfile\n\nCreate `Dockerfile`:\n\nFirst, ask human user if they have a specific base Docker image they want to use in mind, if not use this dockerfile by default, tell them this is jupyter minimal notebook:\n\n```dockerfile\n# Use specific version tag (never 'latest')\nFROM quay.io/jupyter/minimal-notebook:afe30f0c9ad8\n\n# copy the conda lock file over\nCOPY conda-linux-64.lock /tmp/conda-linux-64.lock\n\n# update conda environment\nRUN conda update --quiet --file /tmp/conda-linux-64.lock\nRUN conda clean --all -y -f\nRUN fix-permissions \"${CONDA_DIR}\"\nRUN fix-permissions \"/home/${NB_USER}\"\n```\n\n**Key principles:**\n\n- Never use `latest` tag - always specify exact versions\n- Clean up after installations to reduce image size\n- Fix permissions for proper file access\n- Multi-stage approach for system vs user packages\n\n### Step 5: Create Docker Compose File\n\nCreate `docker-compose.yml`:\n\n```yaml\nservices:\n  analysis-env:\n    image: {USER_DOCKERHUB_USERNAME}/{USER_REPO_NAME}:latest\n    ports:\n      - \"8888:8888\"  # Jupyter Lab\n    volumes:\n      - .:/home/jovyan/project  # Mount current directory\n    environment:\n      - JUPYTER_ENABLE_LAB=yes\n    deploy:\n      resources:\n        limits:\n          memory: {USER_MEMORY_LIMIT}\n    platform: linux/amd64  # Ensure compatibility\n```\n\n**Key principles:**\n\n- Port mapping: Tell human user that the host port (port from their local computer) can be changed to any available port, by default we used 8888\n- Volume mounting: Tell human user that we mounted their current directory to the docker image, by default we used Jupyter Minimal notebook and mounted the directory to `/home/jovyan/project`\n- Memory limits: Prevent resource exhaustion\n- Platform specification: Ensure cross-platform compatibility\n\n### Step 6: Create GitHub Actions Workflow\n\nCreate `.github/workflows/docker-publish.yml` with security best practices:\n\n```yaml\n# Publishes docker image, pinning actions to a commit SHA,\n# and updating most recently built image with the latest tag.\n# Can be triggered by either pushing a commit that changes the `Dockerfile`,\n# or manually dispatching the workflow.\n\nname: Publish Docker image\n\non:\n  workflow_dispatch:\n  push:\n    paths:\n      - 'Dockerfile'\n      - 'conda-linux-64.lock'\n\njobs:\n  push_to_registry:\n    name: Push Docker image to Docker Hub\n    runs-on: ubuntu-latest\n    steps:\n      - name: Check out the repo\n        uses: actions/checkout@v4\n\n      - name: Log in to Docker Hub\n        uses: docker/login-action@v3\n        with:\n          username: ${{ secrets.DOCKER_USERNAME }}\n          password: ${{ secrets.DOCKER_PASSWORD }}\n\n      - name: Extract metadata (tags, labels) for Docker\n        id: meta\n        uses: docker/metadata-action@v5\n        with:\n          images: {USER_DOCKERHUB_USERNAME}/{USER_REPO_NAME}\n          tags: |\n            type=raw, value={{sha}},enable=${{github.ref_type != 'tag' }}\n            type=raw, value=latest\n\n      - name: Build and push Docker image\n        uses: docker/build-push-action@v6\n        with:\n          context: .\n          file: ./Dockerfile\n          push: true\n          tags: ${{ steps.meta.outputs.tags }}\n          labels: ${{ steps.meta.outputs.labels }}\n\n      - name: Update docker-compose.yml with new image tag\n        if: success()\n        run: |\n          sed -i \"s|image: {USER_DOCKERHUB_USERNAME}/{USER_REPO_NAME}:.*|image: {USER_DOCKERHUB_USERNAME}/{USER_REPO_NAME}:${{ steps.meta.outputs.version }}|\" docker-compose.yml\n\n      - name: Commit and push updated docker-compose.yml\n        if: success()\n        run: |\n          git config --global user.name \"github-actions[bot]\"\n          git config --global user.email \"github-actions[bot]@users.noreply.github.com\"\n          git add docker-compose.yml\n          git commit -m \"Update docker-compose.yml with new image tag\"\n          git push\n\n```\n\nSecurity principles applied:\n\n- Pinned action versions to specific commit SHAs\n- Minimal permissions for GitHub token\n- Secure secrets handling for Docker Hub credentials\n\n### Step 7: Configure Repository Secrets and Permissions\n\nCRITICAL: Instruct the user to manually configure GitHub repository settings:\n\n**A. Create Docker Hub Personal Access Token (PAT):**\n1. Go to Docker Hub → Account Settings → Security → Personal Access Tokens\n2. Click \"New Access Token\"\n3. Give it a descriptive name (e.g., \"GitHub Actions for {PROJECT_NAME}\")\n4. Set permissions to \"Read, Write, Delete\" \n5. Click \"Generate\" and copy the token immediately (you won't see it again)\n\n**B. Configure GitHub Repository Secrets:**\n1. Go to your GitHub repository Settings → Secrets and variables → Actions\n2. Click \"New repository secret\" and add:\n   - Name: `DOCKER_USERNAME`, Value: Your Docker Hub username\n   - Name: `DOCKER_PASSWORD`, Value: Your Docker Hub Personal Access Token (from step A)\n\n**C. Enable GitHub Actions Workflow Permissions (Manual Configuration Required):**\n*Note: GitHub MCP does not support repository settings configuration - this must be done manually.*\n\n1. Go to repository Settings → Actions → General\n2. Scroll down to \"Workflow permissions\"\n3. Select \"Read and write permissions\"\n4. Check \"Allow GitHub Actions to create and approve pull requests\"\n5. Click \"Save\"\n\nSecurity note: Never use actual Docker Hub passwords. Always use Personal Access Tokens for automated workflows.\n\n### Step 8: Create Data Science Project Structure\n\nCreate a complete data science project structure following best practices:\n\n1. Required Project Structure:\n```\n{USER_REPO_NAME}/\n├── README.md                         # Project overview and setup instructions\n├── CODE_OF_CONDUCT.md               # Community guidelines and behavior expectations\n├── CONTRIBUTING.md                  # How others can contribute to the project\n├── LICENSE.md                       # Project licensing (MIT + CC BY-NC-ND 4.0)\n├── environment.yml                  # Conda environment specification\n├── conda-lock.yml                   # General lock file for all platforms\n├── conda-linux-64.lock             # Explicit lock file for Docker/GitHub Actions\n├── Dockerfile                       # Container specification\n├── docker-compose.yml              # Local development setup\n├── .github/workflows/docker-publish.yml  # CI/CD pipeline\n├── .gitignore                       # Git ignore rules\n├── data/                            # Data directory (for downloaded/processed data)\n└── scripts/                        # code\n    └── example.py                # Sample python script\n```\n\n**Key principle:**\n\n* If there is any empty folder, add `.gikeep` so that it can be pushed still to github.\n\n### Step 9: Deploy All Files to GitHub\n\nUse GitHub MCP tools to deploy all files:\n\n1. commit, and push all files using `push_files` function from GitHub MCP.\n   \n\n### Step 10: Verify and Test Complete Workflow\n\n1. Monitor GitHub Actions:\n   - Check that workflow triggers successfully\n   - Verify Docker image builds without errors\n   - Confirm image is pushed to Docker Hub\n\n2. Verify Docker Hub:\n   - Use `checkRepositoryTag` function from Docker MCP to confirm image exists\n   - Check that both `latest` and SHA tags are created\n\n3. Test Local Setup:\n   - Instruct user to clone repository\n   - Test `docker-compose up` functionality\n   - Verify Jupyter Lab accessibility\n\n### Step 11: Provide Complete User Instructions\n\nDeliver comprehensive handoff documentation:\n\n## Setup Complete!\n\n### Your Resources\n\n- GitHub Repository: `https://github.com/{GITHUB_USERNAME}/{USER_REPO_NAME}`\n- Docker Hub Repository: `https://hub.docker.com/r/{USER_DOCKERHUB_USERNAME}/{USER_REPO_NAME}`\n\n### Required Manual Steps\n\n1. Configure GitHub Secrets (one-time setup):\n   - Go to: Repository Settings → Secrets and variables → Actions\n   - Add `DOCKER_USERNAME`: `{USER_DOCKERHUB_USERNAME}`\n   - Add `DOCKER_PASSWORD`: Your Docker Hub Personal Access Token\n\n2. **Create Docker Hub PAT** (if needed):\n   - Go to Docker Hub → Account Settings → Security\n   - Create new Access Token with Read/Write permissions\n\n### Usage Instructions\n\n**Start Development Environment:**\n```bash\ngit clone https://github.com/{GITHUB_USERNAME}/{USER_REPO_NAME}.git\ncd {USER_REPO_NAME}\ndocker-compose up\n```\n\n**Monitor Builds:**\n- GitHub Actions: Repository → Actions tab\n- Docker Hub: Check for new image tags\n\n### Automated Workflow\n\nYour setup includes:\n- **Reproducible environments** via conda-lock\n- **Containerized development** via Docker\n- **Automated CI/CD** via GitHub Actions\n- **Cross-platform compatibility** \n- **Version control integration**"
   },
   {
-    "objectID": "slides/slides/slides_08.html#readings-for-this-lecture",
-    "href": "slides/slides/slides_08.html#readings-for-this-lecture",
-    "title": "DSCI 522 Lecture 8",
-    "section": "Readings for this lecture",
-    "text": "Readings for this lecture\n\n\n\nWhat\nWhere\n\n\n\n\nRequired\nTextbook: Introduction to testing code for data science\n\n\nTesting example\nTextbook: Python (pytest) or R (testthat)\n\n\nTesting plots\nTextbook: Observability of unit outputs in data science\n\n\n\n\nReadings come from the schedule table in the course syllabus."
-  },
-  {
     "objectID": "slides/slides/slides_08.html#clean-up-your-conda-environments",
     "href": "slides/slides/slides_08.html#clean-up-your-conda-environments",
     "title": "DSCI 522 Lecture 8",
@@ -6476,14 +6483,14 @@
     "href": "slides/slides/slides_08.html#thank-you",
     "title": "DSCI 522 Lecture 8",
     "section": "Thank you!",
-    "text": "Thank you!\n\n\n\n\nYou have gone above and beyond in your project with Docker!!\nThis is my first time teaching at MDS, I appreciate your engagement, perseverance in debugging, and patience in the class.\n\n\n\n\n\n\n\n\n\n\nImage generated by OpenAI GPT-5"
+    "text": "Thank you!\n\n\n\n\nYou have gone above and beyond in your project with Docker!!\nThis is my first time teaching at MDS, I appreciate your engagement, perseverance in debugging, and patience in the class.\n\n\n\n\n\n\n\n\n\n\nImage generated by OpenAI gpt-image-2.5-sunburst."
   },
   {
     "objectID": "slides/slides/slides_08.html#hope-you-always-see-your-values-and-shines-like-a-star",
     "href": "slides/slides/slides_08.html#hope-you-always-see-your-values-and-shines-like-a-star",
     "title": "DSCI 522 Lecture 8",
     "section": "Hope you always see your values and shines like a star 🌟",
-    "text": "Hope you always see your values and shines like a star 🌟\n\n\n\n\nFeel free to message me if you ever need support or confidence boost!\n\n\n\n\n\n\n\n\n\n\nImage generated by OpenAI GPT-5"
+    "text": "Hope you always see your values and shines like a star 🌟\n\n\n\n\nFeel free to message me if you ever need support or confidence boost!\n\n\n\n\n\n\n\n\n\n\nImage generated by OpenAI gpt-image-2.5-sunburst."
   },
   {
     "objectID": "slides/slides/slides_lab_04.html#step-1-initiate-review-request-as-a-team",
@@ -6525,7 +6532,7 @@
     "href": "slides/slides/slides_lab_04.html#santa-comes-early-this-year",
     "title": "DSCI 522 Lab 4",
     "section": "🎅 Santa comes early this year… 🦦",
-    "text": "🎅 Santa comes early this year… 🦦\nRaise your hand after you finish reviewing for another group’s project. You can choose a gift from Santa Otter’s gift bag!"
+    "text": "🎅 Santa comes early this year… 🦦\nRaise your hand after you finish reviewing for another group’s project. You can choose a gift from Santa Otter’s gift bag!\n\n\nImage generated by OpenAI gpt-image-2.5-sunburst."
   },
   {
     "objectID": "slides/slides/slides_lab_04.html#first-come-first-serve-gift-bag",
