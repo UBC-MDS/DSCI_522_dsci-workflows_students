@@ -4,6 +4,7 @@ Two functions:
 
     generate_image(prompt, filename)   one image
     generate_from_csv(csv_path)        every row of a CSV with filename/prompt columns
+                                       (and an optional size column)
 
 By default both attach the lecture 1 otter images as style references, so the new
 image keeps the same character and watercolour style. Pass `refs=None` to skip that
@@ -117,7 +118,8 @@ def generate_from_csv(csv_path, refs=STYLE_REFS, overwrite=False, transparent=Tr
             print(f"· {filename} exists, skipping")
             continue
         print(f"→ {filename}")
-        made.append(generate_image(prompt, filename, refs=refs, transparent=transparent))
+        size = row.get("size") or "1536x1024"  # optional column, e.g. 1024x1024
+        made.append(generate_image(prompt, filename, refs=refs, size=size, transparent=transparent))
     return made
 
 
