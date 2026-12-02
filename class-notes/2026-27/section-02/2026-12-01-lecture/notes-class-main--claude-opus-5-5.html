@@ -1,0 +1,2026 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.11.9">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>notes-class-main--claude-opus-5-5 – DSCI 522: Data Science Workflows</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+</style>
+
+
+<script src="../../../../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../../../../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../../../../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../../../../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../../../../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../../../../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../../../../">
+<script src="../../../../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../../../../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../../../../site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
+<script src="../../../../site_libs/quarto-html/popper.min.js"></script>
+<script src="../../../../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../../../../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../../../../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../../../../site_libs/quarto-html/quarto-syntax-highlighting-5a8ea6506bd74de719dafad1d662b7b4.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
+<link href="../../../../site_libs/quarto-html/quarto-syntax-highlighting-dark-31f71cfee8fb6cb433a9ce015cec3520.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
+<link href="../../../../site_libs/quarto-html/quarto-syntax-highlighting-5a8ea6506bd74de719dafad1d662b7b4.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
+<script src="../../../../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../../../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../../../../site_libs/bootstrap/bootstrap-86abfff4ea397ce80fca2e08295ab694.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../../../../site_libs/bootstrap/bootstrap-dark-5de2174b4b58a5f5dfb3c6166fd0d0b7.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="light">
+<link href="../../../../site_libs/bootstrap/bootstrap-86abfff4ea397ce80fca2e08295ab694.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+
+
+<link rel="stylesheet" href="../../../../styles.css">
+</head>
+
+<body class="nav-sidebar floating nav-fixed quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark" aria-label="Site">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a class="navbar-brand" href="../../../../index.html">
+    <span class="navbar-title">DSCI 522: Data Science Workflows</span>
+    </a>
+  </div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll me-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="../../../../index.html"> 
+<span class="menu-text">Home</span></a>
+  </li>  
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-cheatsheets" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">Cheatsheets</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-cheatsheets">    
+        <li>
+    <a class="dropdown-item" href="../../../../cheatsheets/command_line.html">
+ <span class="dropdown-text">Command Line</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../../../cheatsheets/git.html">
+ <span class="dropdown-text">Git</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../../../cheatsheets/docker.html">
+ <span class="dropdown-text">Docker &amp; Docker Compose</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../../../cheatsheets/uv.html">
+ <span class="dropdown-text">uv</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../../../cheatsheets/quarto.html">
+ <span class="dropdown-text">Quarto</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../../../cheatsheets/makefile.html">
+ <span class="dropdown-text">Makefile</span></a>
+  </li>  
+    </ul>
+  </li>
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-section-1-slides" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">Section 1 Slides</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-section-1-slides">    
+        <li>
+    <a class="dropdown-item" href="../../../../slides/lecture.html">
+ <span class="dropdown-text">Lectures</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../../../slides/lab.html">
+ <span class="dropdown-text">Labs</span></a>
+  </li>  
+    </ul>
+  </li>
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-class-notes" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">Class Notes</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-class-notes">    
+        <li>
+    <a class="dropdown-item" href="../../../../class-notes/index.html">
+ <span class="dropdown-text">Lectures</span></a>
+  </li>  
+        <li class="dropdown-header">Section 1</li>
+        <li>
+    <a class="dropdown-item" href="../../../../class-notes/2026-27/section-01/2026-11-25-lecture/notes-class-main--claude-opus-5-5.html">
+ <span class="dropdown-text">Nov 25 · Docker Compose and Data Validation with pointblank</span></a>
+  </li>  
+        <li class="dropdown-header">Section 2</li>
+        <li>
+    <a class="dropdown-item" href="../../../../class-notes/2026-27/section-02/2026-12-01-lecture/notes-class-main--claude-opus-5-5.html">
+ <span class="dropdown-text">Dec 1 · Non-Interactive Python Scripts with <code>click</code></span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../../../class-notes/2026-27/section-02/2026-11-24-lecture/notes-class-main--claude-opus-5-5.html">
+ <span class="dropdown-text">Nov 24 · Building a Python analysis image with uv, volume mounts and Docker Compose</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../../../class-notes/2026-27/section-02/2026-11-19-lecture/notes-class-main--claude-opus-5-5.html">
+ <span class="dropdown-text">Nov 19 · Git issues and pull requests, then an introduction to Docker containers</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../../../class-notes/2026-27/section-02/2026-11-17-lecture/notes-class-main--claude-opus-5-5.html">
+ <span class="dropdown-text">Nov 17 · Git Branches, Pull Requests, Code Review and Rebasing to Fix Conflicts</span></a>
+  </li>  
+    </ul>
+  </li>
+</ul>
+            <ul class="navbar-nav navbar-nav-scroll ms-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="https://ubc-dsci.github.io/reproducible-and-trustworthy-workflows-for-data-science/"> 
+<span class="menu-text">Textbook</span></a>
+  </li>  
+  <li class="nav-item compact">
+    <a class="nav-link" href="https://github.com/UBC-MDS/DSCI_522_dsci-workflows_students"> <i class="bi bi-github" role="img" aria-label="Course GitHub repository">
+</i> 
+<span class="menu-text"></span></a>
+  </li>  
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+</div>
+            <div id="quarto-search" class="" title="Search"></div>
+      </div> <!-- /container-fluid -->
+    </nav>
+  <nav class="quarto-secondary-nav" aria-label="Toolbar">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item">Section 2</li><li class="breadcrumb-item"><a href="../../../../class-notes/2026-27/section-02/2026-12-01-lecture/notes-class-main--claude-opus-5-5.html">Dec 1 · Non-Interactive Python Scripts with <code>click</code></a></li><li class="breadcrumb-item"><a href="../../../../class-notes/2026-27/section-02/2026-12-01-lecture/notes-class-main--claude-opus-5-5.html">Notes (claude-opus-5-5)</a></li></ol></nav>
+        <a class="flex-grow-1" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto" aria-label="Section">
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="Search"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../../class-notes/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Lectures</span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" aria-controls="quarto-sidebar-section-1" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-1-label">Section 1</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-1" aria-labelledby="quarto-sidebar-section-1-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" aria-controls="quarto-sidebar-section-2" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-2-label">Nov 25 · Docker Compose and Data Validation with pointblank</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-2" aria-labelledby="quarto-sidebar-section-2-label" class="collapse list-unstyled sidebar-section depth2 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../../class-notes/2026-27/section-01/2026-11-25-lecture/notes-class-main--claude-opus-5-5.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Notes (claude-opus-5-5)</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../../class-notes/2026-27/section-01/2026-11-25-lecture/notes-class-main--qwen3.6-35b-a3b.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Notes (qwen3.6-35b-a3b)</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../../class-notes/2026-27/section-01/2026-11-25-lecture/notes-class-main--qwen3.8-27b-sglang.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Notes (qwen3.8-27b-sglang)</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="https://github.com/chendaniely/2026-11-25-docker-validate" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Class repository</span></a>
+  </div>
+</li>
+          <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" aria-controls="quarto-sidebar-section-3" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-3-label">Review questions (claude-opus-5-5)</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-3" aria-labelledby="quarto-sidebar-section-3-label" class="collapse list-unstyled sidebar-section depth3 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../../class-notes/2026-27/section-01/2026-11-25-lecture/review-questions/notes-class-recall-1-remember--claude-opus-5-5.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">1 Remember</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../../class-notes/2026-27/section-01/2026-11-25-lecture/review-questions/notes-class-recall-2-understand--claude-opus-5-5.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">2 Understand</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../../class-notes/2026-27/section-01/2026-11-25-lecture/review-questions/notes-class-recall-3-apply--claude-opus-5-5.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">3 Apply</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../../class-notes/2026-27/section-01/2026-11-25-lecture/review-questions/notes-class-recall-4-analyze--claude-opus-5-5.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">4 Analyze</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../../class-notes/2026-27/section-01/2026-11-25-lecture/review-questions/notes-class-recall-5-evaluate--claude-opus-5-5.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">5 Evaluate</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+          <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" aria-controls="quarto-sidebar-section-4" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-4-label">Review questions (qwen3.6-35b-a3b)</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-4" aria-labelledby="quarto-sidebar-section-4-label" class="collapse list-unstyled sidebar-section depth3 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../../class-notes/2026-27/section-01/2026-11-25-lecture/review-questions/notes-class-recall-1-remember--qwen3.6-35b-a3b.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">1 Remember</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../../class-notes/2026-27/section-01/2026-11-25-lecture/review-questions/notes-class-recall-2-understand--qwen3.6-35b-a3b.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">2 Understand</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../../class-notes/2026-27/section-01/2026-11-25-lecture/review-questions/notes-class-recall-3-apply--qwen3.6-35b-a3b.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">3 Apply</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../../class-notes/2026-27/section-01/2026-11-25-lecture/review-questions/notes-class-recall-4-analyze--qwen3.6-35b-a3b.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">4 Analyze</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../../class-notes/2026-27/section-01/2026-11-25-lecture/review-questions/notes-class-recall-5-evaluate--qwen3.6-35b-a3b.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">5 Evaluate</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+          <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" aria-controls="quarto-sidebar-section-5" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-5-label">Review questions (qwen3.8-27b-sglang)</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-5" aria-labelledby="quarto-sidebar-section-5-label" class="collapse list-unstyled sidebar-section depth3 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../../class-notes/2026-27/section-01/2026-11-25-lecture/review-questions/notes-class-recall-1-remember--qwen3.8-27b-sglang.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">1 Remember</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../../class-notes/2026-27/section-01/2026-11-25-lecture/review-questions/notes-class-recall-2-understand--qwen3.8-27b-sglang.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">2 Understand</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../../class-notes/2026-27/section-01/2026-11-25-lecture/review-questions/notes-class-recall-3-apply--qwen3.8-27b-sglang.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">3 Apply</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../../class-notes/2026-27/section-01/2026-11-25-lecture/review-questions/notes-class-recall-4-analyze--qwen3.8-27b-sglang.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">4 Analyze</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../../class-notes/2026-27/section-01/2026-11-25-lecture/review-questions/notes-class-recall-5-evaluate--qwen3.8-27b-sglang.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">5 Evaluate</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../../class-notes/2026-27/section-01/2026-11-25-lecture/materials.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Readings</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../../class-notes/2026-27/section-01/2026-11-25-lecture/materials-next-class.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Readings for next class</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../../class-notes/2026-27/section-01/2026-11-25-lecture/terminal.txt" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Commands and output (terminal.txt)</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../../class-notes/2026-27/section-01/2026-11-25-lecture/notes-plaud.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Plaud’s summary</span></a>
+  </div>
+</li>
+          <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" aria-controls="quarto-sidebar-section-6" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-6-label">Older prompt’s notes</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-6" aria-labelledby="quarto-sidebar-section-6-label" class="collapse list-unstyled sidebar-section depth3 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../../class-notes/2026-27/section-01/2026-11-25-lecture/comparison/notes-class-original--claude-opus-5-5.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">claude-opus-5-5</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../../class-notes/2026-27/section-01/2026-11-25-lecture/comparison/notes-class-original--qwen3.6-35b-a3b.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">qwen3.6-35b-a3b</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../../class-notes/2026-27/section-01/2026-11-25-lecture/comparison/notes-class-original--qwen3.8-27b-sglang.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">qwen3.8-27b-sglang</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+      </ul>
+  </li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-7" aria-controls="quarto-sidebar-section-7" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-7-label">Section 2</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-7" aria-labelledby="quarto-sidebar-section-7-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-8" aria-controls="quarto-sidebar-section-8" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-8-label">Dec 1 · Non-Interactive Python Scripts with <code>click</code></span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-8" aria-labelledby="quarto-sidebar-section-8-label" class="collapse list-unstyled sidebar-section depth2 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../../class-notes/2026-27/section-02/2026-12-01-lecture/notes-class-main--claude-opus-5-5.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text">Notes (claude-opus-5-5)</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="https://github.com/chendaniely/2026-12-01-scripts" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Class repository</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../../class-notes/2026-27/section-02/2026-12-01-lecture/materials.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Readings</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../../class-notes/2026-27/section-02/2026-12-01-lecture/terminal.txt" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Commands and output (terminal.txt)</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../../class-notes/2026-27/section-02/2026-12-01-lecture/notes-plaud.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Plaud’s summary</span></a>
+  </div>
+</li>
+          <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-9" aria-controls="quarto-sidebar-section-9" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-9-label">Older prompt’s notes</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-9" aria-labelledby="quarto-sidebar-section-9-label" class="collapse list-unstyled sidebar-section depth3 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../../class-notes/2026-27/section-02/2026-12-01-lecture/comparison/notes-class-original--claude-opus-5-5.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">claude-opus-5-5</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+      </ul>
+  </li>
+          <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-10" aria-controls="quarto-sidebar-section-10" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-10-label">Nov 24 · Building a Python analysis image with uv, volume mounts and Docker Compose</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-10" aria-labelledby="quarto-sidebar-section-10-label" class="collapse list-unstyled sidebar-section depth2 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../../class-notes/2026-27/section-02/2026-11-24-lecture/notes-class-main--claude-opus-5-5.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Notes (claude-opus-5-5)</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../../class-notes/2026-27/section-02/2026-11-24-lecture/notes-class-main--qwen3.6-35b-a3b.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Notes (qwen3.6-35b-a3b)</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../../class-notes/2026-27/section-02/2026-11-24-lecture/notes-class-main--qwen3.8-27b-sglang.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Notes (qwen3.8-27b-sglang)</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="https://github.com/chendaniely/2026-11-24-docker" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Class repository</span></a>
+  </div>
+</li>
+          <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-11" aria-controls="quarto-sidebar-section-11" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-11-label">Review questions (claude-opus-5-5)</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-11" aria-labelledby="quarto-sidebar-section-11-label" class="collapse list-unstyled sidebar-section depth3 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../../class-notes/2026-27/section-02/2026-11-24-lecture/review-questions/notes-class-recall-1-remember--claude-opus-5-5.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">1 Remember</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../../class-notes/2026-27/section-02/2026-11-24-lecture/review-questions/notes-class-recall-2-understand--claude-opus-5-5.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">2 Understand</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../../class-notes/2026-27/section-02/2026-11-24-lecture/review-questions/notes-class-recall-3-apply--claude-opus-5-5.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">3 Apply</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../../class-notes/2026-27/section-02/2026-11-24-lecture/review-questions/notes-class-recall-4-analyze--claude-opus-5-5.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">4 Analyze</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../../class-notes/2026-27/section-02/2026-11-24-lecture/review-questions/notes-class-recall-5-evaluate--claude-opus-5-5.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">5 Evaluate</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+          <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-12" aria-controls="quarto-sidebar-section-12" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-12-label">Review questions (qwen3.6-35b-a3b)</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-12" aria-labelledby="quarto-sidebar-section-12-label" class="collapse list-unstyled sidebar-section depth3 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../../class-notes/2026-27/section-02/2026-11-24-lecture/review-questions/notes-class-recall-1-remember--qwen3.6-35b-a3b.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">1 Remember</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../../class-notes/2026-27/section-02/2026-11-24-lecture/review-questions/notes-class-recall-2-understand--qwen3.6-35b-a3b.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">2 Understand</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../../class-notes/2026-27/section-02/2026-11-24-lecture/review-questions/notes-class-recall-3-apply--qwen3.6-35b-a3b.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">3 Apply</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../../class-notes/2026-27/section-02/2026-11-24-lecture/review-questions/notes-class-recall-4-analyze--qwen3.6-35b-a3b.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">4 Analyze</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../../class-notes/2026-27/section-02/2026-11-24-lecture/review-questions/notes-class-recall-5-evaluate--qwen3.6-35b-a3b.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">5 Evaluate</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+          <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-13" aria-controls="quarto-sidebar-section-13" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-13-label">Review questions (qwen3.8-27b-sglang)</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-13" aria-labelledby="quarto-sidebar-section-13-label" class="collapse list-unstyled sidebar-section depth3 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../../class-notes/2026-27/section-02/2026-11-24-lecture/review-questions/notes-class-recall-1-remember--qwen3.8-27b-sglang.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">1 Remember</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../../class-notes/2026-27/section-02/2026-11-24-lecture/review-questions/notes-class-recall-2-understand--qwen3.8-27b-sglang.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">2 Understand</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../../class-notes/2026-27/section-02/2026-11-24-lecture/review-questions/notes-class-recall-3-apply--qwen3.8-27b-sglang.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">3 Apply</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../../class-notes/2026-27/section-02/2026-11-24-lecture/review-questions/notes-class-recall-4-analyze--qwen3.8-27b-sglang.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">4 Analyze</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../../class-notes/2026-27/section-02/2026-11-24-lecture/review-questions/notes-class-recall-5-evaluate--qwen3.8-27b-sglang.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">5 Evaluate</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../../class-notes/2026-27/section-02/2026-11-24-lecture/materials.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Readings</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../../class-notes/2026-27/section-02/2026-11-24-lecture/terminal.txt" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Commands and output (terminal.txt)</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../../class-notes/2026-27/section-02/2026-11-24-lecture/notes-plaud.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Plaud’s summary</span></a>
+  </div>
+</li>
+          <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-14" aria-controls="quarto-sidebar-section-14" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-14-label">Older prompt’s notes</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-14" aria-labelledby="quarto-sidebar-section-14-label" class="collapse list-unstyled sidebar-section depth3 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../../class-notes/2026-27/section-02/2026-11-24-lecture/comparison/notes-class-original--claude-opus-5-5.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">claude-opus-5-5</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../../class-notes/2026-27/section-02/2026-11-24-lecture/comparison/notes-class-original--qwen3.6-35b-a3b.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">qwen3.6-35b-a3b</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../../class-notes/2026-27/section-02/2026-11-24-lecture/comparison/notes-class-original--qwen3.8-27b-sglang.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">qwen3.8-27b-sglang</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+      </ul>
+  </li>
+          <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-15" aria-controls="quarto-sidebar-section-15" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-15-label">Nov 19 · Git issues and pull requests, then an introduction to Docker containers</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-15" aria-labelledby="quarto-sidebar-section-15-label" class="collapse list-unstyled sidebar-section depth2 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../../class-notes/2026-27/section-02/2026-11-19-lecture/notes-class-main--claude-opus-5-5.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Notes (claude-opus-5-5)</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../../class-notes/2026-27/section-02/2026-11-19-lecture/notes-class-main--qwen3.6-35b-a3b.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Notes (qwen3.6-35b-a3b)</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../../class-notes/2026-27/section-02/2026-11-19-lecture/notes-class-main--qwen3.8-27b-sglang.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Notes (qwen3.8-27b-sglang)</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="https://github.com/chendaniely/2026-11-19-docker" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Class repository</span></a>
+  </div>
+</li>
+          <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-16" aria-controls="quarto-sidebar-section-16" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-16-label">Review questions (claude-opus-5-5)</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-16" aria-labelledby="quarto-sidebar-section-16-label" class="collapse list-unstyled sidebar-section depth3 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../../class-notes/2026-27/section-02/2026-11-19-lecture/review-questions/notes-class-recall-1-remember--claude-opus-5-5.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">1 Remember</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../../class-notes/2026-27/section-02/2026-11-19-lecture/review-questions/notes-class-recall-2-understand--claude-opus-5-5.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">2 Understand</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../../class-notes/2026-27/section-02/2026-11-19-lecture/review-questions/notes-class-recall-3-apply--claude-opus-5-5.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">3 Apply</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../../class-notes/2026-27/section-02/2026-11-19-lecture/review-questions/notes-class-recall-4-analyze--claude-opus-5-5.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">4 Analyze</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../../class-notes/2026-27/section-02/2026-11-19-lecture/review-questions/notes-class-recall-5-evaluate--claude-opus-5-5.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">5 Evaluate</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+          <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-17" aria-controls="quarto-sidebar-section-17" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-17-label">Review questions (qwen3.6-35b-a3b)</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-17" aria-labelledby="quarto-sidebar-section-17-label" class="collapse list-unstyled sidebar-section depth3 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../../class-notes/2026-27/section-02/2026-11-19-lecture/review-questions/notes-class-recall-1-remember--qwen3.6-35b-a3b.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">1 Remember</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../../class-notes/2026-27/section-02/2026-11-19-lecture/review-questions/notes-class-recall-2-understand--qwen3.6-35b-a3b.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">2 Understand</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../../class-notes/2026-27/section-02/2026-11-19-lecture/review-questions/notes-class-recall-3-apply--qwen3.6-35b-a3b.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">3 Apply</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../../class-notes/2026-27/section-02/2026-11-19-lecture/review-questions/notes-class-recall-4-analyze--qwen3.6-35b-a3b.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">4 Analyze</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../../class-notes/2026-27/section-02/2026-11-19-lecture/review-questions/notes-class-recall-5-evaluate--qwen3.6-35b-a3b.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">5 Evaluate</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+          <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-18" aria-controls="quarto-sidebar-section-18" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-18-label">Review questions (qwen3.8-27b-sglang)</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-18" aria-labelledby="quarto-sidebar-section-18-label" class="collapse list-unstyled sidebar-section depth3 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../../class-notes/2026-27/section-02/2026-11-19-lecture/review-questions/notes-class-recall-1-remember--qwen3.8-27b-sglang.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">1 Remember</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../../class-notes/2026-27/section-02/2026-11-19-lecture/review-questions/notes-class-recall-2-understand--qwen3.8-27b-sglang.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">2 Understand</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../../class-notes/2026-27/section-02/2026-11-19-lecture/review-questions/notes-class-recall-3-apply--qwen3.8-27b-sglang.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">3 Apply</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../../class-notes/2026-27/section-02/2026-11-19-lecture/review-questions/notes-class-recall-4-analyze--qwen3.8-27b-sglang.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">4 Analyze</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../../class-notes/2026-27/section-02/2026-11-19-lecture/review-questions/notes-class-recall-5-evaluate--qwen3.8-27b-sglang.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">5 Evaluate</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../../class-notes/2026-27/section-02/2026-11-19-lecture/materials.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Readings</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../../class-notes/2026-27/section-02/2026-11-19-lecture/materials-next-class.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Readings for next class</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../../class-notes/2026-27/section-02/2026-11-19-lecture/history.txt" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Commands typed (history.txt)</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../../class-notes/2026-27/section-02/2026-11-19-lecture/terminal.txt" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Commands and output (terminal.txt)</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../../class-notes/2026-27/section-02/2026-11-19-lecture/notes-plaud.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Plaud’s summary</span></a>
+  </div>
+</li>
+          <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-19" aria-controls="quarto-sidebar-section-19" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-19-label">Older prompt’s notes</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-19" aria-labelledby="quarto-sidebar-section-19-label" class="collapse list-unstyled sidebar-section depth3 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../../class-notes/2026-27/section-02/2026-11-19-lecture/comparison/notes-class-original--claude-opus-5-5.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">claude-opus-5-5</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../../class-notes/2026-27/section-02/2026-11-19-lecture/comparison/notes-class-original--qwen3.6-35b-a3b.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">qwen3.6-35b-a3b</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../../class-notes/2026-27/section-02/2026-11-19-lecture/comparison/notes-class-original--qwen3.8-27b-sglang.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">qwen3.8-27b-sglang</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+      </ul>
+  </li>
+          <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-20" aria-controls="quarto-sidebar-section-20" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-20-label">Nov 17 · Git Branches, Pull Requests, Code Review and Rebasing to Fix Conflicts</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-20" aria-labelledby="quarto-sidebar-section-20-label" class="collapse list-unstyled sidebar-section depth2 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../../class-notes/2026-27/section-02/2026-11-17-lecture/notes-class-main--claude-opus-5-5.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Notes (claude-opus-5-5)</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../../class-notes/2026-27/section-02/2026-11-17-lecture/notes-class-main--qwen3.6-35b-a3b.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Notes (qwen3.6-35b-a3b)</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../../class-notes/2026-27/section-02/2026-11-17-lecture/notes-class-main--qwen3.8-27b-sglang.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Notes (qwen3.8-27b-sglang)</span></a>
+  </div>
+</li>
+          <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-21" aria-controls="quarto-sidebar-section-21" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-21-label">Review questions (claude-opus-5-5)</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-21" aria-labelledby="quarto-sidebar-section-21-label" class="collapse list-unstyled sidebar-section depth3 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../../class-notes/2026-27/section-02/2026-11-17-lecture/review-questions/notes-class-recall-1-remember--claude-opus-5-5.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">1 Remember</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../../class-notes/2026-27/section-02/2026-11-17-lecture/review-questions/notes-class-recall-2-understand--claude-opus-5-5.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">2 Understand</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../../class-notes/2026-27/section-02/2026-11-17-lecture/review-questions/notes-class-recall-3-apply--claude-opus-5-5.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">3 Apply</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../../class-notes/2026-27/section-02/2026-11-17-lecture/review-questions/notes-class-recall-4-analyze--claude-opus-5-5.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">4 Analyze</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../../class-notes/2026-27/section-02/2026-11-17-lecture/review-questions/notes-class-recall-5-evaluate--claude-opus-5-5.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">5 Evaluate</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+          <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-22" aria-controls="quarto-sidebar-section-22" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-22-label">Review questions (qwen3.6-35b-a3b)</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-22" aria-labelledby="quarto-sidebar-section-22-label" class="collapse list-unstyled sidebar-section depth3 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../../class-notes/2026-27/section-02/2026-11-17-lecture/review-questions/notes-class-recall-1-remember--qwen3.6-35b-a3b.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">1 Remember</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../../class-notes/2026-27/section-02/2026-11-17-lecture/review-questions/notes-class-recall-2-understand--qwen3.6-35b-a3b.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">2 Understand</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../../class-notes/2026-27/section-02/2026-11-17-lecture/review-questions/notes-class-recall-3-apply--qwen3.6-35b-a3b.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">3 Apply</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../../class-notes/2026-27/section-02/2026-11-17-lecture/review-questions/notes-class-recall-4-analyze--qwen3.6-35b-a3b.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">4 Analyze</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../../class-notes/2026-27/section-02/2026-11-17-lecture/review-questions/notes-class-recall-5-evaluate--qwen3.6-35b-a3b.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">5 Evaluate</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+          <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-23" aria-controls="quarto-sidebar-section-23" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-23-label">Review questions (qwen3.8-27b-sglang)</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-23" aria-labelledby="quarto-sidebar-section-23-label" class="collapse list-unstyled sidebar-section depth3 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../../class-notes/2026-27/section-02/2026-11-17-lecture/review-questions/notes-class-recall-1-remember--qwen3.8-27b-sglang.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">1 Remember</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../../class-notes/2026-27/section-02/2026-11-17-lecture/review-questions/notes-class-recall-2-understand--qwen3.8-27b-sglang.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">2 Understand</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../../class-notes/2026-27/section-02/2026-11-17-lecture/review-questions/notes-class-recall-3-apply--qwen3.8-27b-sglang.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">3 Apply</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../../class-notes/2026-27/section-02/2026-11-17-lecture/review-questions/notes-class-recall-4-analyze--qwen3.8-27b-sglang.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">4 Analyze</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../../class-notes/2026-27/section-02/2026-11-17-lecture/review-questions/notes-class-recall-5-evaluate--qwen3.8-27b-sglang.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">5 Evaluate</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../../class-notes/2026-27/section-02/2026-11-17-lecture/materials.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Readings</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../../class-notes/2026-27/section-02/2026-11-17-lecture/terminal.txt" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Commands and output (terminal.txt)</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../../class-notes/2026-27/section-02/2026-11-17-lecture/git1.png" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Drawing: git1.png</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../../class-notes/2026-27/section-02/2026-11-17-lecture/git2.png" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Drawing: git2.png</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../../class-notes/2026-27/section-02/2026-11-17-lecture/notes-plaud.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Plaud’s summary</span></a>
+  </div>
+</li>
+          <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-24" aria-controls="quarto-sidebar-section-24" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-24-label">Older prompt’s notes</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-24" aria-labelledby="quarto-sidebar-section-24-label" class="collapse list-unstyled sidebar-section depth3 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../../class-notes/2026-27/section-02/2026-11-17-lecture/comparison/notes-class-original--claude-opus-5-5.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">claude-opus-5-5</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../../class-notes/2026-27/section-02/2026-11-17-lecture/comparison/notes-class-original--qwen3.6-35b-a3b.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">qwen3.6-35b-a3b</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../../class-notes/2026-27/section-02/2026-11-17-lecture/comparison/notes-class-original--qwen3.8-27b-sglang.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">qwen3.8-27b-sglang</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+      </ul>
+  </li>
+      </ul>
+  </li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
+    <h2 id="toc-title">On this page</h2>
+   
+  <ul>
+  <li><a href="#summary" id="toc-summary" class="nav-link active" data-scroll-target="#summary">Summary</a></li>
+  <li><a href="#key-takeaways" id="toc-key-takeaways" class="nav-link" data-scroll-target="#key-takeaways">Key takeaways</a></li>
+  <li><a href="#knowledge-points" id="toc-knowledge-points" class="nav-link" data-scroll-target="#knowledge-points">Knowledge Points</a>
+  <ul class="collapse">
+  <li><a href="#warm-up-a-new-repository-with-click-and-sum.py" id="toc-warm-up-a-new-repository-with-click-and-sum.py" class="nav-link" data-scroll-target="#warm-up-a-new-repository-with-click-and-sum.py">1. Warm-up: a new repository with <code>click</code> and <code>sum.py</code></a></li>
+  <li><a href="#review-creating-the-environment-with-uv" id="toc-review-creating-the-environment-with-uv" class="nav-link" data-scroll-target="#review-creating-the-environment-with-uv">2. Review: creating the environment with <code>uv</code></a></li>
+  <li><a href="#checking-the-active-environment-and-writing-sum.py" id="toc-checking-the-active-environment-and-writing-sum.py" class="nav-link" data-scroll-target="#checking-the-active-environment-and-writing-sum.py">3. Checking the active environment, and writing <code>sum.py</code></a></li>
+  <li><a href="#why-pull-code-out-of-the-quarto-report-42.2-what-is-a-script" id="toc-why-pull-code-out-of-the-quarto-report-42.2-what-is-a-script" class="nav-link" data-scroll-target="#why-pull-code-out-of-the-quarto-report-42.2-what-is-a-script">4. Why pull code out of the Quarto report (42.2 What is a script?)</a></li>
+  <li><a href="#repl-versus-scripts-42.1-read-eval-print-loop-repl-framework-versus-scripts" id="toc-repl-versus-scripts-42.1-read-eval-print-loop-repl-framework-versus-scripts" class="nav-link" data-scroll-target="#repl-versus-scripts-42.1-read-eval-print-loop-repl-framework-versus-scripts">5. REPL versus scripts (42.1 Read-eval-print-loop (REPL) framework versus scripts)</a></li>
+  <li><a href="#where-scripts-meet-this-weeks-data-validation" id="toc-where-scripts-meet-this-weeks-data-validation" class="nav-link" data-scroll-target="#where-scripts-meet-this-weeks-data-validation">6. Where scripts meet this week’s data validation</a></li>
+  <li><a href="#scripts-that-take-inputs-and-the-link-to-dsci-524" id="toc-scripts-that-take-inputs-and-the-link-to-dsci-524" class="nav-link" data-scroll-target="#scripts-that-take-inputs-and-the-link-to-dsci-524">7. Scripts that take inputs, and the link to DSCI 524</a></li>
+  <li><a href="#anatomy-of-a-python-script-44.1-example-python-script-organization" id="toc-anatomy-of-a-python-script-44.1-example-python-script-organization" class="nav-link" data-scroll-target="#anatomy-of-a-python-script-44.1-example-python-script-organization">8. Anatomy of a Python script (44.1 Example Python script organization)</a></li>
+  <li><a href="#command-line-arguments-and-modules" id="toc-command-line-arguments-and-modules" class="nav-link" data-scroll-target="#command-line-arguments-and-modules">9. Command-line arguments and modules</a></li>
+  <li><a href="#the-if-__name__-__main__-guard-44.1-example-python-script-organization" id="toc-the-if-__name__-__main__-guard-44.1-example-python-script-organization" class="nav-link" data-scroll-target="#the-if-__name__-__main__-guard-44.1-example-python-script-organization">10. The <code>if __name__ == "__main__":</code> guard (44.1 Example Python script organization)</a></li>
+  <li><a href="#click-and-python-decorators-44.2-using-command-line-arguments-in-python" id="toc-click-and-python-decorators-44.2-using-command-line-arguments-in-python" class="nav-link" data-scroll-target="#click-and-python-decorators-44.2-using-command-line-arguments-in-python">11. <code>click</code> and Python decorators (44.2 Using command-line arguments in Python)</a></li>
+  <li><a href="#positional-arguments-with-click.argument" id="toc-positional-arguments-with-click.argument" class="nav-link" data-scroll-target="#positional-arguments-with-click.argument">12. Positional arguments with <code>@click.argument</code></a></li>
+  <li><a href="#named-options-and-multi-line-commands-44.3-positional-arguments-vs-options-in-python" id="toc-named-options-and-multi-line-commands-44.3-positional-arguments-vs-options-in-python" class="nav-link" data-scroll-target="#named-options-and-multi-line-commands-44.3-positional-arguments-vs-options-in-python">13. Named options and multi-line commands (44.3 Positional arguments vs options in Python)</a></li>
+  <li><a href="#how-to-split-up-the-data-validation-checks" id="toc-how-to-split-up-the-data-validation-checks" class="nav-link" data-scroll-target="#how-to-split-up-the-data-validation-checks">14. How to split up the data validation checks</a></li>
+  <li><a href="#saving-intermediate-objects-44.4-saving-model-objects" id="toc-saving-intermediate-objects-44.4-saving-model-objects" class="nav-link" data-scroll-target="#saving-intermediate-objects-44.4-saving-model-objects">15. Saving intermediate objects (44.4 Saving model objects)</a></li>
+  <li><a href="#one-script-per-figure-or-table-and-choosing-file-formats-42.3-saving-objects-from-scripts" id="toc-one-script-per-figure-or-table-and-choosing-file-formats-42.3-saving-objects-from-scripts" class="nav-link" data-scroll-target="#one-script-per-figure-or-table-and-choosing-file-formats-42.3-saving-objects-from-scripts">16. One script per figure or table, and choosing file formats (42.3 Saving objects from scripts)</a></li>
+  <li><a href="#configuration-files-42.4-configuration-files" id="toc-configuration-files-42.4-configuration-files" class="nav-link" data-scroll-target="#configuration-files-42.4-configuration-files">17. Configuration files (42.4 Configuration files)</a></li>
+  <li><a href="#the-report-should-only-read-saved-outputs" id="toc-the-report-should-only-read-saved-outputs" class="nav-link" data-scroll-target="#the-report-should-only-read-saved-outputs">18. The report should only read saved outputs</a></li>
+  <li><a href="#table-packages-and-updating-the-readme" id="toc-table-packages-and-updating-the-readme" class="nav-link" data-scroll-target="#table-packages-and-updating-the-readme">19. Table packages and updating the README</a></li>
+  </ul></li>
+  <li><a href="#commands-from-class" id="toc-commands-from-class" class="nav-link" data-scroll-target="#commands-from-class">Commands from class</a>
+  <ul class="collapse">
+  <li><a href="#cloning-the-demo-repository-and-building-the-environment" id="toc-cloning-the-demo-repository-and-building-the-environment" class="nav-link" data-scroll-target="#cloning-the-demo-repository-and-building-the-environment">Cloning the demo repository and building the environment</a></li>
+  <li><a href="#running-sum.py-as-a-script" id="toc-running-sum.py-as-a-script" class="nav-link" data-scroll-target="#running-sum.py-as-a-script">Running <code>sum.py</code> as a script</a></li>
+  <li><a href="#positional-arguments-with-click.argument-1" id="toc-positional-arguments-with-click.argument-1" class="nav-link" data-scroll-target="#positional-arguments-with-click.argument-1">Positional arguments with <code>click.argument</code></a></li>
+  <li><a href="#named-options-with-click.option-over-several-lines" id="toc-named-options-with-click.option-over-several-lines" class="nav-link" data-scroll-target="#named-options-with-click.option-over-several-lines">Named options with <code>click.option</code>, over several lines</a></li>
+  <li><a href="#what-went-wrong-live" id="toc-what-went-wrong-live" class="nav-link" data-scroll-target="#what-went-wrong-live">What went wrong live</a></li>
+  </ul></li>
+  <li><a href="#questions" id="toc-questions" class="nav-link" data-scroll-target="#questions">Questions</a></li>
+  <li><a href="#assignments" id="toc-assignments" class="nav-link" data-scroll-target="#assignments">Assignments</a></li>
+  </ul>
+<div class="toc-actions"><ul><li><a href="https://github.com/UBC-MDS/DSCI_522_dsci-workflows_students/edit/main/class-notes/2026-27/section-02/2026-12-01-lecture/notes-class-main--claude-opus-5-5.md" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li></ul></div></nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content" tabindex="-1">
+
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item">Section 2</li><li class="breadcrumb-item"><a href="../../../../class-notes/2026-27/section-02/2026-12-01-lecture/notes-class-main--claude-opus-5-5.html">Dec 1 · Non-Interactive Python Scripts with <code>click</code></a></li><li class="breadcrumb-item"><a href="../../../../class-notes/2026-27/section-02/2026-12-01-lecture/notes-class-main--claude-opus-5-5.html">Notes (claude-opus-5-5)</a></li></ol></nav>
+<div class="quarto-title">
+<h1 class="title">Non-Interactive Python Scripts with <code>click</code></h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<p>Date: 2026-12-01</p>
+<p>Instructor: Daniel Chen</p>
+<p>Demo repository: <a href="https://github.com/chendaniely/2026-12-01-scripts">2026-12-01-scripts</a></p>
+<section id="summary" class="level1">
+<h1>Summary</h1>
+<p>This session started with a short warm-up that also served as review. Students made a new repository, set up a <code>uv</code> virtual environment with the <code>click</code> package, and wrote a tiny Python module, <code>sum.py</code>, with one <code>sum</code> function. Daniel used the warm-up to review <code>uv init --bare</code>, <code>uv add</code>, <code>uv sync</code> and <code>uv.lock</code>, and to stress checking that Positron is using the project’s environment. He then explained this week’s project work. The code currently inside one large Quarto report gets pulled out into separate scripts. The report shrinks to text plus the figures and tables those scripts save. Each group also writes ten data validation checks.</p>
+<p>Most of the session built <code>sum.py</code> into a proper command-line script. Daniel covered the conventional layout of a Python script, including the PEP 8 order for imports and why unused imports confuse readers. He explained the <code>if __name__ == "__main__":</code> guard, which lets a file be imported for its functions without running its analysis. He then introduced <code>click</code>. Decorators such as <code>@click.command()</code>, <code>@click.argument()</code> and <code>@click.option()</code> turn command-line input into arguments of <code>main</code>. The live demo hit several errors along the way: <code>NameError</code>, <code>TypeError</code>, and “unexpected extra arguments”. Each one showed how arguments and options must line up with the function signature. Daniel also showed how a backslash splits a long command over several lines in a README.</p>
+<p>After the break, Daniel answered questions on refactoring and on how many files the data checks should use. He then explained why scripts should save intermediate artifacts: cleaned CSVs, pickled or <code>joblib</code> models, R <code>.RDS</code> files, figures and tables. Saving them means an expensive step never has to be rerun just to fix a typo. He covered file-format tradeoffs (CSV pitfalls, parquet, Excel for messy text), YAML configuration files, and the rule that the Quarto report should mostly just read saved outputs. He closed with table packages (<code>great_tables</code>, <code>gt</code>) and a reminder: the README’s run instructions must now list every script in order. The rendered report should come out the same as before.</p>
+</section>
+<section id="key-takeaways" class="level1">
+<h1>Key takeaways</h1>
+<ul>
+<li>A script runs top to bottom from the command line (<code>uv run sum.py ...</code>), and output appears only if you explicitly <code>print</code> it.</li>
+<li>The <code>if __name__ == "__main__":</code> guard lets a file be imported for its functions without running its analysis code.</li>
+<li>A <code>click</code> decorator is a function that takes a function and returns a modified one. <code>@click.command()</code> plus <code>@click.argument</code>/<code>@click.option</code> pass command-line values into <code>main</code>, whose signature must accept them.</li>
+<li>Positional arguments (<code>uv run sum.py 1 10</code>) and named options (<code>uv run sum.py --num1=1 --num2=10</code>) are not interchangeable. Options are more self-documenting, especially in a README.</li>
+<li>After any expensive milestone step, save its output (CSV, parquet, pickle/<code>joblib</code>, <code>.RDS</code>, PNG) so later steps, and the report, only read results.</li>
+<li>In a Python session, re-importing an edited module does not pick up changes, so restart the interpreter.</li>
+<li>This week the report should render identically, but the README must now list every script command in order. Test it from a fresh clone.</li>
+</ul>
+</section>
+<section id="knowledge-points" class="level1">
+<h1>Knowledge Points</h1>
+<section id="warm-up-a-new-repository-with-click-and-sum.py" class="level2">
+<h2 class="anchored" data-anchor-id="warm-up-a-new-repository-with-click-and-sum.py">1. Warm-up: a new repository with <code>click</code> and <code>sum.py</code></h2>
+<p><em>00:02:30–00:06:45</em></p>
+<ul>
+<li><strong>The task</strong>: Students had a few minutes to create a repository called <code>2026-12-01-scripts</code>. In it they created a Python virtual environment with the <code>click</code> package installed, and wrote a file <code>sum.py</code> containing a simple <code>sum</code> function.</li>
+<li><strong>Purpose</strong>: The warm-up reviewed skills students should already have. The tiny file then became the running example for the rest of the class.</li>
+<li><strong>Python module</strong>: Daniel noted that the technical term for a single <code>.py</code> file holding functions is a <em>Python module</em>.</li>
+<li><strong>Starting point</strong>: He cloned the new repository into his <code>git</code> folder with <code>git clone</code> and moved into it with <code>cd</code> before building the environment.</li>
+</ul>
+</section>
+<section id="review-creating-the-environment-with-uv" class="level2">
+<h2 class="anchored" data-anchor-id="review-creating-the-environment-with-uv">2. Review: creating the environment with <code>uv</code></h2>
+<p><em>00:06:45–00:09:57</em></p>
+<ul>
+<li><strong><code>uv init --bare</code></strong>: This is the 521 way to start a project. The <code>--bare</code> flag creates fewer files; here it created only <code>pyproject.toml</code>. Daniel said you probably don’t need <code>--bare</code> in general.</li>
+<li><strong>Adding a dependency by editing <code>pyproject.toml</code></strong>: You can type <code>click</code> directly into the <code>dependencies</code> list.
+<ul>
+<li>Daniel admitted he was taking a shortcut. You <em>could and should</em> pin the actual version. Without a version, you get whatever is latest at the moment you install.</li>
+<li>The bracketed sections in <code>pyproject.toml</code> are called <strong>tables</strong>. A setting in the <code>[tool.uv]</code> table can make <code>uv</code> record explicit versions by default.</li>
+</ul></li>
+<li><strong><code>uv add click</code></strong>: This edits <code>pyproject.toml</code> for you and looks up the current version. It wrote <code>click&gt;=8.5.1</code>. With the <code>[tool.uv]</code> setting, it would have written <code>==</code> instead of <code>&gt;=</code>.</li>
+<li><strong><code>uv add</code> also creates the environment</strong>: The output showed <code>Creating virtual environment at: .venv</code>. Steps don’t have to happen in a fixed order, but you should do them in a consistent order.</li>
+<li><strong><code>uv sync</code></strong>: This is the command to document in your README for starting from scratch. It creates <code>uv.lock</code> and makes sure everything is installed and loaded properly.</li>
+</ul>
+</section>
+<section id="checking-the-active-environment-and-writing-sum.py" class="level2">
+<h2 class="anchored" data-anchor-id="checking-the-active-environment-and-writing-sum.py">3. Checking the active environment, and writing <code>sum.py</code></h2>
+<p><em>00:09:57–00:12:05</em></p>
+<ul>
+<li><strong>Positron doesn’t always pick the environment</strong>: Daniel opened the fresh repository with <code>positron .</code>, and no interpreter was turned on by default.</li>
+<li><strong>Visual check</strong>: Make sure the interpreter path Positron shows points at the project’s environment. If it doesn’t, the Python you run is not running where you think it is.</li>
+<li><strong>Prefix commands with <code>uv</code></strong>: In the terminal, every Python command starts with <code>uv</code> (<code>uv run ...</code>) so it always uses the project environment.</li>
+<li><strong>R projects</strong>: For the two groups using R, the <code>.Rprofile</code> file auto-activates the environment when R starts. Every language has <em>some</em> virtual-environment system, each slightly different. Whatever you use, make sure the environment you created is the one that loads.</li>
+<li><strong><code>sum.py</code></strong>: The file defines <code>sum(x, y)</code>, which returns <code>x + y</code>.</li>
+</ul>
+</section>
+<section id="why-pull-code-out-of-the-quarto-report-42.2-what-is-a-script" class="level2">
+<h2 class="anchored" data-anchor-id="why-pull-code-out-of-the-quarto-report-42.2-what-is-a-script">4. Why pull code out of the Quarto report (<a href="https://ubc-dsci.github.io/reproducible-and-trustworthy-workflows-for-data-science/lectures/scripts.html#what-is-a-script">42.2 What is a script?</a>)</h2>
+<p><em>00:12:09–00:14:55</em></p>
+<ul>
+<li><strong>This week’s refactor</strong>: Right now each group has one large Quarto document with prose and code mixed together. This week you rip all the code out into separate scripts.
+<ul>
+<li>Daniel reminded the class they had been told to keep the code simple because of this refactor. If your code is complicated, the refactor during exam week is harder.</li>
+</ul></li>
+<li><strong>Smaller report</strong>: The report probably has as much code (and comments) as prose, yet it only needs about one table and one figure. Without the code, the document is shorter and easier to work in.</li>
+<li><strong>Easier fixes</strong>: If a single figure or table needs adjusting, you go straight to the code that makes it.</li>
+<li><strong>Fewer merge conflicts</strong>: Even with a verbal agreement (“I do the code, you do the words”), people in one file still collide. Someone adds a newline, a comment or a typo fix. Separate files mean you don’t even look at parts you don’t need to touch.</li>
+</ul>
+</section>
+<section id="repl-versus-scripts-42.1-read-eval-print-loop-repl-framework-versus-scripts" class="level2">
+<h2 class="anchored" data-anchor-id="repl-versus-scripts-42.1-read-eval-print-loop-repl-framework-versus-scripts">5. REPL versus scripts (<a href="https://ubc-dsci.github.io/reproducible-and-trustworthy-workflows-for-data-science/lectures/scripts.html#read-eval-print-loop-repl-framework-i.e.-interactive-mode-versus-scripts">42.1 Read-eval-print-loop (REPL) framework versus scripts</a>)</h2>
+<p><em>00:14:55–00:19:26</em></p>
+<ul>
+<li><strong>REPL (read-eval-print loop)</strong>: This is how you have been exploring. You send a line with Shift/Ctrl/Cmd+Enter, the interpreter responds, and you repeat.</li>
+<li><strong>Scripts</strong>: You <em>can</em> step through a script interactively. Normally, though, you call the whole script and it runs top to bottom, like <code>uv run quarto render</code> does for the report.</li>
+<li><strong>Demo</strong>: In the REPL, <code>sum(1, 2)</code> returned <code>3</code>, the same way students call functions in their PrairieLearn exams. Running <code>uv run sum.py</code> in the terminal printed nothing until Daniel wrapped the call in <code>print()</code>. After that it printed <code>11</code> for <code>sum(1, 10)</code>.</li>
+<li><strong>The goal</strong>: Every piece of report code becomes callable from the command line, either alongside other steps or off to the side. Each piece outputs just the table or image the report reads in.</li>
+<li><strong>Reusability</strong>: Next week the code becomes functions. Project code is tied to your dataset’s column names, but functions can gradually be made more general.
+<ul>
+<li>Example: code that downloads a Kaggle dataset into the raw folder, maybe unzipping it, could become a function another group with an API key could reuse.</li>
+</ul></li>
+</ul>
+</section>
+<section id="where-scripts-meet-this-weeks-data-validation" class="level2">
+<h2 class="anchored" data-anchor-id="where-scripts-meet-this-weeks-data-validation">6. Where scripts meet this week’s data validation</h2>
+<p><em>00:19:26–00:21:51</em></p>
+<ul>
+<li><strong>This week’s work</strong>: Pull the code out of Quarto <em>and</em> write ten data checks. Daniel has updated all the Python examples for data validation.</li>
+<li><strong>One file per check is possible</strong>: Checks happen at many points in an analysis: after loading, after cleaning, before and after model fitting. They don’t all happen at once.</li>
+<li><strong>Separate scripts give entry points</strong>: You can run them in any order, in parallel, or at the point in the pipeline where each belongs.</li>
+<li><strong>Collaboration</strong>: Teammates can own different checks without colliding over who is responsible for what.</li>
+<li><strong>Reloading data is fine</strong>: Loading the same raw dataset in three different scripts (one checking the row count, one checking column names, and so on) is perfectly acceptable.</li>
+</ul>
+</section>
+<section id="scripts-that-take-inputs-and-the-link-to-dsci-524" class="level2">
+<h2 class="anchored" data-anchor-id="scripts-that-take-inputs-and-the-link-to-dsci-524">7. Scripts that take inputs, and the link to DSCI 524</h2>
+<p><em>00:21:51–00:23:23</em></p>
+<ul>
+<li><strong>Target</strong>: A Python script you call directly from the command line and pass real inputs to.</li>
+<li><strong>Honest caveat</strong>: Daniel’s own analyses are often so dataset-specific that he just runs everything top to bottom. Some of today’s material may not match how you’d work on every real project. The skill itself is still very useful.</li>
+<li><strong>Bridge to 524</strong>: The functions you refactor out of your report could in principle become a Python package. 524 (Python packaging) starts a fresh package rather than reusing this project, but the skills carry over.</li>
+</ul>
+</section>
+<section id="anatomy-of-a-python-script-44.1-example-python-script-organization" class="level2">
+<h2 class="anchored" data-anchor-id="anatomy-of-a-python-script-44.1-example-python-script-organization">8. Anatomy of a Python script (<a href="https://ubc-dsci.github.io/reproducible-and-trustworthy-workflows-for-data-science/lectures/scripts-python.html#example-python-script-organization">44.1 Example Python script organization</a>)</h2>
+<p><em>00:23:23–00:27:26</em></p>
+<ul>
+<li><strong>Layout</strong>: General documentation comes first, then imports, then custom functions, then command-line argument handling. The <code>sum.py</code> skeleton has comment headers <code># docs</code>, <code># libraries</code>, <code># custom functions</code>, <code># command line arguments</code>.
+<ul>
+<li>Daniel likes his functions at the very top. The textbook’s ordering of these parts doesn’t matter much.</li>
+</ul></li>
+<li><strong>Import order (PEP 8)</strong>: Built-in standard-library modules come first, then installed third-party packages, then your own project modules. You don’t <em>have</em> to follow it. When you do, a reader can tell at a glance what needs installing and what lives only in the project.</li>
+<li><strong>Keep imports minimal</strong>: An unused import misleads readers. If both <code>pandas</code> and <code>polars</code> are imported but only <code>pandas</code> is used, a reader starts hunting for why <code>polars</code> is there and wonders if they’re misreading the code.</li>
+<li><strong>Linters flag unused imports</strong>: Daniel added <code>import json</code> to show this. The IDE underlined it as “imported but unused”. That is why VS Code’s Problems pane fills up. Static analysis tools check things like “is <code>pd.</code> used anywhere?” Treat the squiggle as a cue to delete the import.</li>
+</ul>
+</section>
+<section id="command-line-arguments-and-modules" class="level2">
+<h2 class="anchored" data-anchor-id="command-line-arguments-and-modules">9. Command-line arguments and modules</h2>
+<p><em>00:27:26–00:29:17</em></p>
+<ul>
+<li><strong>Familiar idea</strong>: In <code>cd something</code>, <code>something</code> is a parameter passed to the shell command <code>cd</code>. You can now write Python files that take arbitrary inputs the same way.</li>
+<li><strong>Personal tooling example</strong>: Daniel keeps a file-renamer script that takes a folder of GoPro footage, splits each name on the dash and swaps the pieces so files sort properly.</li>
+<li><strong>A scripts repository</strong>: You can keep a repository of small personal tools on your computer and run them with <code>uv run</code> plus whatever inputs they take. This is useful outside the course too.</li>
+<li><strong>Module vs package</strong>: A module is like a package that is a single <code>.py</code> file. A package is the bigger thing you install. Daniel wasn’t sure of the library/package distinction and didn’t commit to it.</li>
+</ul>
+</section>
+<section id="the-if-__name__-__main__-guard-44.1-example-python-script-organization" class="level2">
+<h2 class="anchored" data-anchor-id="the-if-__name__-__main__-guard-44.1-example-python-script-organization">10. The <code>if __name__ == "__main__":</code> guard (<a href="https://ubc-dsci.github.io/reproducible-and-trustworthy-workflows-for-data-science/lectures/scripts-python.html#example-python-script-organization">44.1 Example Python script organization</a>)</h2>
+<p><em>00:29:17–00:35:44</em></p>
+<ul>
+<li><strong>The pattern</strong>: Cleaned-up Python and command-line tools end with <code>if __name__ == "__main__":</code> calling a function named <code>main()</code>, so the file also needs a <code>def main():</code>.</li>
+<li><strong>Why it exists</strong>: A <code>.py</code> file can be both a script you run and a module of functions you import. Daniel made <a href="https://github.com/chendaniely/2026-12-01-scripts/blob/main/test.py"><code>test.py</code></a> containing <code>import sum</code>. Before the guard, importing it printed <code>11</code>. It would be bizarre if <code>import pandas as pd</code> started doing work.</li>
+<li><strong>What the guard does</strong>: It separates “run as a script” (<code>uv run sum.py</code>, top to bottom) from “imported”. Code under the guard runs only when the file is run directly. On import you just get the functions, and you can still call <code>sum.main()</code> explicitly.</li>
+<li><strong>Dual-purpose files</strong>: One file can offer functions for import <em>and</em> run an analysis when called directly.</li>
+<li><strong>Restarting Python</strong>: After an edit, re-running <code>import</code> in the same session does <strong>not</strong> load the new code. Use Positron’s or VS Code’s restart button to turn the interpreter off and on.
+<ul>
+<li>A built-in module can force a reimport, but it leaves temporary code in your script. Clicking restart is easier.</li>
+</ul></li>
+</ul>
+<blockquote class="blockquote">
+<p>[!WARNING]</p>
+<p>Once a module is imported in a Python session, importing it again does not pick up your edits. Your bug fix appears not to work, and even a new <code>print</code> won’t show. Restart the interpreter. You will hit this a lot in DSCI 524.</p>
+</blockquote>
+</section>
+<section id="click-and-python-decorators-44.2-using-command-line-arguments-in-python" class="level2">
+<h2 class="anchored" data-anchor-id="click-and-python-decorators-44.2-using-command-line-arguments-in-python">11. <code>click</code> and Python decorators (<a href="https://ubc-dsci.github.io/reproducible-and-trustworthy-workflows-for-data-science/lectures/scripts-python.html#using-command-line-arguments-in-python">44.2 Using command-line arguments in Python</a>)</h2>
+<p><em>00:35:44–00:41:52</em></p>
+<ul>
+<li><strong>Goal</strong>: Run <code>uv run sum.py 1 10</code> and get <code>11</code>. In the project, the inputs will be things like a data path, a column name or an output location.</li>
+<li><strong><code>click</code></strong>: This is the package for parsing command-line arguments. There are many alternatives, but the course has settled on <a href="https://click.palletsprojects.com/">click</a>. It’s imported with <code>import click</code>, which works because it’s in the environment.</li>
+<li><strong>Why <code>main</code></strong>: <code>main</code> is what runs when the file is called from the terminal, so it receives the inputs instead of hardcoded values. The <code>sum</code> function stays importable and reusable. The name <code>main</code> is a convention from C.</li>
+<li><strong>Decorator (<code>@</code>)</strong>: <code>@click.command()</code> is a decorator. A decorator is an ordinary Python function (technically a callable) that takes a function as input and returns a modified version of it.
+<ul>
+<li>Writing <code>@click.command()</code> above <code>def main</code> is equivalent to <code>new_main = click.command()(main)</code>.</li>
+<li>You don’t need to know <em>how</em> it modifies <code>main</code>. Someone has already written the command-line parsing for you.</li>
+<li>Memoization works the same way: a decorator wraps a function so it caches inputs and outputs, and looks up repeat calls instead of recomputing.</li>
+</ul></li>
+<li><strong>Reading order</strong>: Stacked decorators read top (outermost) to bottom. As with R’s pipe versus nested calls, you don’t have to read inside out.</li>
+</ul>
+</section>
+<section id="positional-arguments-with-click.argument" class="level2">
+<h2 class="anchored" data-anchor-id="positional-arguments-with-click.argument">12. Positional arguments with <code>@click.argument</code></h2>
+<p><em>00:41:52–00:45:19</em></p>
+<ul>
+<li><strong>Declaring inputs</strong>: Under <code>@click.command()</code>, add <code>@click.argument('num1', type=int)</code> and <code>@click.argument('num2', type=int)</code>. Each one maps a user input to an internal variable name.</li>
+<li><strong><code>type=int</code></strong>: This tells <code>click</code> to expect an integer.</li>
+<li><strong>Position matters</strong>: The first value on the command line becomes <code>num1</code> and the second <code>num2</code>, like indexing <code>[0]</code> and <code>[1]</code> into the argument list.</li>
+<li><strong>The function must take the parameters</strong>: The demo failed with <code>TypeError: main() got an unexpected keyword argument 'num1'</code> until <code>def main(num1, num2):</code> accepted them. After that, <code>uv run sum.py 1 10</code> printed <code>11</code>.</li>
+<li><strong>Project application</strong>: One script might download the data from a fixed URL. The next might take the path to the raw file and clean it.</li>
+<li><strong>Granularity</strong>: You don’t need one tiny function per operation. A block of 50 lines of cleaning code can be one function in this class. Just make each block one function. You aren’t writing a package here.</li>
+</ul>
+</section>
+<section id="named-options-and-multi-line-commands-44.3-positional-arguments-vs-options-in-python" class="level2">
+<h2 class="anchored" data-anchor-id="named-options-and-multi-line-commands-44.3-positional-arguments-vs-options-in-python">13. Named options and multi-line commands (<a href="https://ubc-dsci.github.io/reproducible-and-trustworthy-workflows-for-data-science/lectures/scripts-python.html#positional-arguments-vs-options-in-python">44.3 Positional arguments vs options in Python</a>)</h2>
+<p><em>00:45:19–00:50:26</em></p>
+<ul>
+<li><strong>Options are like kwargs</strong>: Some people write every Python call with keyword arguments for clarity. Daniel does this himself, and prefers named command-line options for his own scripts.</li>
+<li><strong>Switching</strong>: Replace <code>click.argument</code> with <code>click.option</code> and add a <code>--</code> prefix: <code>@click.option('--num1', type=int)</code>. Everything else stays the same. See the final <a href="https://github.com/chendaniely/2026-12-01-scripts/blob/main/sum.py"><code>sum.py</code></a>.</li>
+<li><strong>Calling it</strong>: <code>uv run sum.py --num1=1 --num2=10</code> returns <code>11</code>. The old positional call now fails with “Got unexpected extra arguments”.</li>
+<li><strong>Why labels help</strong>: With several paths, <code>--input=...</code> and <code>--output=...</code> tell a teammate (or you, a day later) what each value is. Named commands are easy to paste into a README.</li>
+<li><strong>Backslash line continuation</strong>: Normally Bash runs a command at each newline. A trailing <code>\</code> says the command continues on the next line. This is common in READMEs and long <code>docker run</code> commands, with one parameter per line so long paths stay readable. Python has no equivalent.</li>
+<li><strong>This week’s bulk</strong>: Using <code>click.argument</code>/<code>click.option</code> is the main part of this week’s work.</li>
+</ul>
+</section>
+<section id="how-to-split-up-the-data-validation-checks" class="level2">
+<h2 class="anchored" data-anchor-id="how-to-split-up-the-data-validation-checks">14. How to split up the data validation checks</h2>
+<p><em>00:51:31–00:55:09</em></p>
+<ul>
+<li><strong>Functions now</strong>: You may turn your scripts into functions this week. Next week asks for that anyway.</li>
+<li><strong>A spectrum</strong>: Options range from one validation script doing everything (as in the given example), to a few scripts, to one file per check. All are valid.</li>
+<li><strong>What changes is when checks can run</strong>: Suppose you know there are duplicates and you drop them during cleaning. A single all-in-one script must run after the whole analysis. Separate files let you run each check right after the step it checks.</li>
+<li><strong>Fail fast</strong>: If an analysis takes a day (a neural net, say), you don’t want to discover at the end that duplicates weren’t dropped, or that the toy example dataset was loaded. You’ll appreciate this in capstone.</li>
+<li><strong>Middle ground</strong>: Two files, one before cleaning and one after, works. One file is easiest, but harder to collaborate on. One file per person per check splits the work cleanly.</li>
+</ul>
+</section>
+<section id="saving-intermediate-objects-44.4-saving-model-objects" class="level2">
+<h2 class="anchored" data-anchor-id="saving-intermediate-objects-44.4-saving-model-objects">15. Saving intermediate objects (<a href="https://ubc-dsci.github.io/reproducible-and-trustworthy-workflows-for-data-science/lectures/scripts-python.html#saving-model-objects">44.4 Saving model objects</a>)</h2>
+<p><em>00:55:09–01:01:24</em></p>
+<ul>
+<li><strong>Save after each milestone step</strong>: Here “milestone” means a step in the analysis, not a course milestone. Save the result, and have the next step read it back in. If a model takes an hour to fit, you don’t want to refit it to fix a typo in a figure.</li>
+<li><strong>Model objects</strong>: Save scikit-learn models with <code>pickle</code>, or with <code>joblib</code> (documented by scikit-learn). In R, use <code>.RDS</code> files with <code>saveRDS</code>/<code>readRDS</code>. These are language-specific object formats.</li>
+<li><strong>Tabular data</strong>: In this class you’ll likely read a CSV, clean it, write a clean CSV, and read that back before fitting. CSV is the most flexible format for tables. Pickle is faster in Python. Parquet is fast and works across languages.</li>
+<li><strong>Cross-language workflows</strong>: Daniel thinks in <code>ggplot2</code>. He often cleans data in one language, saves it as CSV, a database or parquet, and loads it in R just for plotting.</li>
+<li><strong>Folder structure</strong>: This is why milestone 1 asked for <code>data/raw</code> (or original) and final folders. Add an intermediate folder if needed.</li>
+<li><strong>Rerunning overwrites</strong>: Rerunning a script rewrites its output file. If that’s a problem, check whether the file exists first, or add a date to the name. Intermediate files should usually be git-ignored so they stay on your computer.</li>
+<li><strong>Parallel work</strong>: Separate outputs let separate scripts run at the same time, for example a <code>glm.py</code> and a <code>tree.py</code> in two terminals reading the data each model needs.</li>
+</ul>
+</section>
+<section id="one-script-per-figure-or-table-and-choosing-file-formats-42.3-saving-objects-from-scripts" class="level2">
+<h2 class="anchored" data-anchor-id="one-script-per-figure-or-table-and-choosing-file-formats-42.3-saving-objects-from-scripts">16. One script per figure or table, and choosing file formats (<a href="https://ubc-dsci.github.io/reproducible-and-trustworthy-workflows-for-data-science/lectures/scripts.html#saving-objects-from-scripts">42.3 Saving objects from scripts</a>)</h2>
+<p><em>01:01:24–01:05:22</em></p>
+<ul>
+<li><strong>Self-contained artifact scripts</strong>: Daniel gives each big figure or table its own script. That script first loads the saved data it needs, then builds the artifact.</li>
+<li><strong>Easy edits</strong>: A font that’s too small or a title that must change after new findings is fixed in one file, without rerunning the analysis (assuming the data hasn’t changed).</li>
+<li><strong>Parallel teamwork</strong>: Someone can polish a figure to match a colour or brand guideline without touching other code. Table theming code, such as <code>great_tables</code>, can easily run to hundreds of lines.</li>
+<li><strong>CSV pitfalls</strong>: Text containing commas can be misread as extra fields, so Daniel has used tab-separated files. User-generated text with newlines breaks CSVs, because each line is supposed to be a row. CSV parsing is hard, which is why <code>read_csv</code> has so many options.</li>
+<li><strong>Excel as a workaround</strong>: Daniel has saved messy human text to Excel files he never opens in Excel, because Excel keeps contents inside a cell. Choose the format to suit the data.</li>
+</ul>
+<blockquote class="blockquote">
+<p>[!WARNING]</p>
+<p>CSV is common but fragile. Embedded commas or newline characters in text can split rows and cause read problems. Consider tab-separated, Excel or other formats for user-generated text.</p>
+</blockquote>
+</section>
+<section id="configuration-files-42.4-configuration-files" class="level2">
+<h2 class="anchored" data-anchor-id="configuration-files-42.4-configuration-files">17. Configuration files (<a href="https://ubc-dsci.github.io/reproducible-and-trustworthy-workflows-for-data-science/lectures/scripts.html#configuration-files">42.4 Configuration files</a>)</h2>
+<p><em>01:05:22–01:07:58</em></p>
+<ul>
+<li><strong>Idea</strong>: Put a project’s settings in your own <code>config.yml</code> and read them in with a YAML package. See also <a href="https://ubc-dsci.github.io/reproducible-and-trustworthy-workflows-for-data-science/lectures/scripts-python.html#reading-configuration-files-in-python">44.5 Reading configuration files in Python</a>.</li>
+<li><strong>Typical use</strong>: Model hyperparameters, such as setting max iterations to 50.</li>
+<li><strong>The cue</strong>: If you find yourself editing a script just to tweak numbers, you probably want a configuration file. It makes values easy to change and easy for others to see, much like settings in a Quarto YAML file.</li>
+<li><strong>Daniel’s example</strong>: He has used a config file to list the models to fit, for example a <code>tree</code> entry with tree parameters and a <code>glm</code> entry with GLM parameters. The code handles the rest. A colleague reads the config instead of thousands of lines of fitting code.</li>
+<li><strong>Optional</strong>: Daniel hasn’t seen a group use one in recent years. It’s available if it suits your project, not required.</li>
+</ul>
+</section>
+<section id="the-report-should-only-read-saved-outputs" class="level2">
+<h2 class="anchored" data-anchor-id="the-report-should-only-read-saved-outputs">18. The report should only read saved outputs</h2>
+<p><em>01:07:58–01:11:48</em></p>
+<ul>
+<li><strong>Review</strong>: In 521 you added figures and inline code to Quarto. Code chunks may use <code>fig-cap</code> for captions and a <code>label</code> for cross-references. Cross-references come next class.</li>
+<li><strong>After refactoring</strong>: Your scripts save every figure and table. The report includes images with Markdown, HTML or Quarto image syntax, and contains no analysis code.</li>
+<li><strong>Fast re-renders</strong>: Fixing a typo should take seconds to re-render because little or no code runs. If the analysis took an hour, you wouldn’t want to wait an hour for a typo. Disk space is cheap, so save things.</li>
+<li><strong>Allowed exceptions</strong>: Loading a dataset for an inline calculation is fine. Writing table-prettifying code such as <code>great_tables</code> in the report is fine. Refitting a model to get a confusion matrix is not.</li>
+<li><strong>Presentations too</strong>: Separate heavy computation from slides, or keep the computation in them fast.</li>
+</ul>
+</section>
+<section id="table-packages-and-updating-the-readme" class="level2">
+<h2 class="anchored" data-anchor-id="table-packages-and-updating-the-readme">19. Table packages and updating the README</h2>
+<p><em>01:11:48–01:16:24</em></p>
+<ul>
+<li><strong>Table packages</strong>: In Python, <code>great_tables</code> (installed as <code>great-tables</code>). In R, <code>gt</code> or <code>kable</code>. They turn a data frame into a polished static table. Daniel noted the textbook’s table material is out of date.
+<ul>
+<li>Aside: Rich, who wrote <code>gt</code>, topped Hacker News when Great Tables for Python came out, thanks to a long essay on the history and philosophy of tables.</li>
+</ul></li>
+<li><strong>This week’s checklist</strong>: Do the data validation work from last week’s lecture. Pandera, Pointblank or any mix of packages is fine, as long as all the checks are covered, in one file or many.</li>
+<li><strong>README must change</strong>: A single <code>uv run quarto render ...</code> will no longer work, because the code that produced the report’s inputs has moved. Instructions become a sequence: <code>uv run get_data.py</code>, <code>uv run clean_data.py</code>, <code>uv run analyze_data.py</code>, then <code>uv run quarto render</code> on the report.</li>
+<li><strong>How to test it</strong>: Make a fresh clone, copy and paste the README commands, and confirm the report still renders.</li>
+<li><strong>The output shouldn’t change</strong>: The report should be essentially the same as before, perhaps prettier. You’re only refactoring, for collaboration, smaller fixes and reproducibility.</li>
+</ul>
+<blockquote class="blockquote">
+<p>[!WARNING]</p>
+<p>Once your code moves out of the report, <code>uv run quarto render</code> on its own will fail. Keep the README’s run instructions current, and verify them from a fresh clone.</p>
+</blockquote>
+</section>
+</section>
+<section id="commands-from-class" class="level1">
+<h1>Commands from class</h1>
+<section id="cloning-the-demo-repository-and-building-the-environment" class="level2">
+<h2 class="anchored" data-anchor-id="cloning-the-demo-repository-and-building-the-environment">Cloning the demo repository and building the environment</h2>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> clone git@github.com:chendaniely/2026-12-01-scripts.git</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> 2026-12-01-scripts</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="ex">uv</span> init <span class="at">--bare</span>        <span class="co"># creates only pyproject.toml</span></span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="fu">ls</span>                    <span class="co"># LICENSE  pyproject.toml  README.md</span></span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a><span class="ex">positron</span> .            <span class="co"># open the project in Positron</span></span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a><span class="ex">uv</span> add click          <span class="co"># adds click to pyproject.toml, creates .venv</span></span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a><span class="ex">uv</span> sync               <span class="co"># sync the environment; writes uv.lock</span></span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a><span class="fu">ls</span>                    <span class="co"># now also uv.lock</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p><code>uv add click</code> reported <code>Creating virtual environment at: .venv</code> and <code>+ click==8.5.1</code>, and wrote <code>click&gt;=8.5.1</code> into <a href="https://github.com/chendaniely/2026-12-01-scripts/blob/main/pyproject.toml"><code>pyproject.toml</code></a>.</p>
+</section>
+<section id="running-sum.py-as-a-script" class="level2">
+<h2 class="anchored" data-anchor-id="running-sum.py-as-a-script">Running <code>sum.py</code> as a script</h2>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="ex">uv</span> run sum.py         <span class="co"># no output: the result wasn't printed</span></span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="ex">uv</span> run sum.py         <span class="co"># 11, after wrapping the call in print()</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</section>
+<section id="positional-arguments-with-click.argument-1" class="level2">
+<h2 class="anchored" data-anchor-id="positional-arguments-with-click.argument-1">Positional arguments with <code>click.argument</code></h2>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="ex">uv</span> run sum.py 1 10    <span class="co"># 11, once main(num1, num2) took the parameters</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</section>
+<section id="named-options-with-click.option-over-several-lines" class="level2">
+<h2 class="anchored" data-anchor-id="named-options-with-click.option-over-several-lines">Named options with <code>click.option</code>, over several lines</h2>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="ex">uv</span> run sum.py <span class="at">--num1</span><span class="op">=</span>1 <span class="at">--num2</span><span class="op">=</span>10</span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a><span class="ex">uv</span> run sum.py <span class="dt">\</span></span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a>    <span class="at">--num1</span><span class="op">=</span>1 <span class="dt">\</span></span>
+<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a>    <span class="at">--num2</span><span class="op">=</span>10         <span class="co"># same command split with backslashes; prints 11</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>The final code is in <a href="https://github.com/chendaniely/2026-12-01-scripts/blob/main/sum.py"><code>sum.py</code></a>, committed as “code from class” (<a href="https://github.com/chendaniely/2026-12-01-scripts/commits/main">commits</a>).</p>
+</section>
+<section id="what-went-wrong-live" class="level2">
+<h2 class="anchored" data-anchor-id="what-went-wrong-live">What went wrong live</h2>
+<ul>
+<li><p><strong>Nothing printed</strong>: The first <code>uv run sum.py</code> produced no output because a script only shows what it explicitly prints. Wrapping the call in <code>print()</code> gave <code>11</code>.</p></li>
+<li><p><strong><code>NameError</code> before <code>click</code> was wired up</strong>: <code>main</code> used <code>num1</code> before anything defined it, both with and without command-line values:</p>
+<pre><code>    print(sum(num1, num2))
+              ^^^^
+NameError: name 'num1' is not defined</code></pre>
+<p>Adding the <code>click</code> decorators addressed where the values come from.</p></li>
+<li><p><strong><code>TypeError</code> from <code>click</code></strong>: With the decorators in place but <code>main</code> still taking no parameters, <code>click</code> couldn’t pass the values in:</p>
+<pre><code>TypeError: main() got an unexpected keyword argument 'num1'</code></pre>
+<p>Changing the definition to <code>def main(num1, num2):</code> fixed it, and <code>uv run sum.py 1 10</code> printed <code>11</code>.</p></li>
+<li><p><strong>Positional call after switching to options</strong>: Once the arguments became <code>--num1</code>/<code>--num2</code> options, the old call failed:</p>
+<pre><code>Usage: sum.py [OPTIONS]
+Try 'sum.py --help' for help.
+
+Error: Got unexpected extra arguments (1 10)</code></pre>
+<p>Options must be named on the command line: <code>uv run sum.py --num1=1 --num2=10</code>.</p></li>
+<li><p><strong>Stray backslash</strong>: The first attempt at a multi-line command came out as <code>uv run sum.py \--num1=1 --num2=10</code> on one line. It still printed <code>11</code>, and the next attempt put each option on its own line.</p></li>
+</ul>
+</section>
+</section>
+<section id="questions" class="level1">
+<h1>Questions</h1>
+<ul>
+<li><strong>Q:</strong> While refactoring the report code into scripts this week, can we already turn it into functions? <strong>A:</strong> Yes. That’s what next week asks for anyway, so doing it now makes your life easier.</li>
+<li><strong>Q:</strong> For data validation, should every check be in its own file, as suggested last lecture, when the example puts everything in one script? <strong>A:</strong> Anything on the spectrum is fine. The difference is when checks can run. One script must run after all the cleaning. Separate files let you run a check right after the step it checks, so failures show up fast. Two files (before and after cleaning) are a reasonable middle. One file per check per person makes collaboration easier.</li>
+<li><strong>Q:</strong> Should our script save the final model as a pickle file and load it later? <strong>A:</strong> Yes. Save a scikit-learn model with <code>pickle</code> or <code>joblib</code> (<code>.RDS</code> in R) after any expensive step, so a later figure or table script can load it instead of refitting.</li>
+<li><strong>Q:</strong> (question inaudible) What happens to a saved file when the script is rerun? <strong>A:</strong> It gets overwritten. If that’s a problem, check whether the file exists before writing, or put a date in the filename.</li>
+<li><strong>Q:</strong> (question inaudible) Is it a problem if scripts generate lots of intermediate files? <strong>A:</strong> No, that’s what you want. Git-ignore them so they stay local. Separate intermediate datasets, such as one for k-nearest neighbours and one for logistic regression, let scripts run in parallel and stay small.</li>
+</ul>
+</section>
+<section id="assignments" class="level1">
+<h1>Assignments</h1>
+<ul class="task-list">
+<li><label><input type="checkbox">This week’s project work (see the <a href="https://github.com/UBC-MDS/DSCI_522_dsci-workflows_students">student repository</a>): refactor all code out of the Quarto report into scripts that take command-line arguments or options with <code>click</code>, and save their figures and tables for the report to read.</label></li>
+<li><label><input type="checkbox">Write ten data validation checks (Pandera, Pointblank or any mix), in one file or several.</label></li>
+<li><label><input type="checkbox">Update the README with every command, in order, needed to run the scripts and render the report, and check it from a fresh clone.</label></li>
+</ul>
+<hr>
+<ul>
+<li>prompt: prompt-notes.md @ 420acc6</li>
+<li>prompt-hash: 7e4c2b128a1b</li>
+<li>model: claude-opus-5-5 (requested: opus)</li>
+<li>backend: claude</li>
+<li>inputs: transcript-plaud.md, terminal.txt, materials.md</li>
+<li>generated: 2026-12-02</li>
+</ul>
+
+
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp("https:\/\/UBC-MDS\.github\.io\/DSCI_522_dsci-workflows_students\/");
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+          if (!link.classList.contains('no-external-icon')) {
+          }
+        }
+      }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
+          if (lineIds.length > 0) {
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            placeBand(gutterDiv, el, lastEl);
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
+  </script>
+</div> <!-- /content -->
+<footer class="footer"><div class="nav-footer"><div class="nav-footer-center"><div class="toc-actions d-sm-block d-md-none"><ul><li><a href="https://github.com/UBC-MDS/DSCI_522_dsci-workflows_students/edit/main/class-notes/2026-27/section-02/2026-12-01-lecture/notes-class-main--claude-opus-5-5.md" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li></ul></div></div></div></footer><script type="module">
+import mermaid from "https://cdn.jsdelivr.net/npm/mermaid@11.4.1/dist/mermaid.esm.min.mjs";
+mermaid.run({ querySelector: "pre.mermaid" });
+</script>
+
+
+
+
+</body></html>

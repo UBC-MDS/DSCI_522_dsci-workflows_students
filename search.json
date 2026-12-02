@@ -1,5 +1,161 @@
 [
   {
+    "objectID": "class-notes/2026-27/section-02/2026-12-01-lecture/notes-plaud.html",
+    "href": "class-notes/2026-27/section-02/2026-12-01-lecture/notes-plaud.html",
+    "title": "Python environment and starter module — set up sum.py",
+    "section": "",
+    "text": "A programming-class lecture by Daniel Chen, with student questions covered Python modules, command-line tools, data validation, and how scripts connect to Quarto reports. The week’s work applies those skills to students’ existing analyses.\n\nPython environment and starter module — set up sum.py\nThe opening example used a small Python module to review virtual environments and package installation.\n\nRepository setup: Clone the repository and open its folder. The first task was to create a Python virtual environment, install Click, and make a sum.py file with a function that returns x + y.\nProject initialization: uv init --bare creates fewer files and, in this example, only creates pyproject.toml. The --bare flag is not needed in every project.\nAdding Click: Click can be added by editing pyproject.toml or by running uv add click. The command edits the file, finds the current package version, and creates the virtual environment. Leaving a package version blank can select the latest version when the command runs; specifying a version gives more control.\nLocking dependencies: uv sync is the documented way to start from the beginning. It also creates a uv.lock file, helping ensure the project’s dependencies are loaded consistently.\nEnvironment selection: Check that Positron is using the project’s environment. Opening an empty repository does not necessarily activate it; if the displayed path is wrong, Python code may run in a different environment than expected. The demonstrated terminal commands begin with uv.\nDifferent languages: R can use its .Rprofile file to activate an environment automatically. Languages handle virtual environments differently, so check which environment is active.\n\n\n\nQuarto refactor — separate analysis code from the report\nThe weekly assignment is to move code out of the single Quarto document and into scripts. The report should remain essentially the same; the code is being reorganized into smaller pieces.\n\nWhy reduce the report: A quarterly report may contain nearly as much code and code comments as prose, even if its requested output is only a table and a figure. Removing code makes the document easier to navigate when readers only need the report text.\nEasier maintenance: Separate the code that generates a table or figure from the report. If that output needs a change, its code is easier to find and adjust without searching through the whole document.\nFewer collaboration collisions: Keeping code and prose in separate files makes it easier for multiple people to work on different parts. Even an informal division of work can lead to merge conflicts if someone adds a line, comment, or typo fix in the same document.\nREPL and scripts: In a REPL, code is sent to the interpreter a piece at a time, such as with Shift-Enter or Control-Enter. A script usually runs from top to bottom when called, much like rendering a report runs its code from top to bottom.\nReusable functions: Code written for one group’s dataset may depend on that dataset’s column names and may not work on another dataset. Turning a block of work into a function makes it possible to generalize it by supplying inputs. For example, a function could download a Kaggle dataset into a raw-data folder, with an API key supplied separately; the download may also require unzipping a file.\nKeep the scope practical: Scripts can be called from the command line and can take inputs such as a dataframe name, column name, or dataset path. Daniel noted that he often runs a specific analysis from top to bottom instead, but described scripting as a useful skill and preparation for Python packaging in class 524. Students do not have to use the same project in that class.\n\n\n\nPython modules and imports — separate reusable code from execution\nA module is a single .py file that can be imported into another script. A file can also run as a script, so the code that should execute on a direct run needs to be separated from its reusable functions.\n\nModule layout: General documentation can come first, followed by imports. The PEP 8 convention is to list Python built-ins first, installed packages next, and project-specific modules last. Following that order helps readers see which dependencies are built in, installed, or local to the project.\nUnused imports: Keep the import list minimal. An unused import can make readers wonder whether code is missing; IDE linters can flag imports that are not used, such as a package name that never appears in the file.\nmain and the guard: A main function can hold the code to run when the file is invoked directly. A guard distinguishes that direct run from an import: importing the file exposes its functions without automatically running the analysis. The same file can therefore serve as both an importable module and a script.\nImport behavior: In a running Python session, importing a file again does not necessarily load edits made to it. Restart the Python session in Positron or VS Code before importing the updated code. Daniel advised using the restart button rather than relying on a built-in reimport mechanism that can leave temporary code in the script.\nSmall command-line tools: A scripts repository can hold useful tools for a computer. Daniel described a file-renaming script for GoPro footage that rearranges parts of filenames so they sort properly; such a tool can be called with uv run python script and the required inputs.\n\n\n\nClick command-line inputs — pass values to main\nClick provides a way to parse command-line arguments and pass them into a Python function. The lesson’s sum.py example showed how the same function could be used from a REPL, imported by another file, or run from the terminal.\nFrom REPL to command line. The sum(x, y) function can be called interactively, such as with 1 and 2. To run it from the terminal, the script must print the result. The eventual goal is to call the report’s analysis code separately and have it write the table or image that the report then reads in.\n\nClick decorator: @click.command modifies a function so Click can handle command-line inputs. Daniel described a decorator as a regular function that takes a function as input and returns a modified function. Decorators are read from the outside in; Python uses them to apply behavior without requiring users to write their own callable.\nArguments and types: For the sum example, Click needs two integer inputs, mapped to variables such as num_one and num_two. The function itself must accept those parameters. Click passes the first command-line value to the first variable and the second value to the second variable.\nAssignment examples: A script might accept a path to raw data, or a first script might download a dataset from a fixed URL and a later one might accept the path to that downloaded file. A cleaning function may contain a substantial block of code; for this class, each block should be one function, but it does not need to be split into one tiny function per operation.\nNamed options: Click options make inputs explicit in a command, which can help users understand commands with multiple file paths. For example, labeling an input path and an output path can make a command easier to read later or for a teammate to understand.\nDocumenting long commands: A backslash at the end of a Bash line tells the shell that the command continues on the next line. This can make long commands easier to read in a README, especially when paths are long. The same convention is useful in lengthy commands such as docker run.\nThis week’s Click work: Click’s argument and option patterns make up most of the command-line work for the week. Students can turn scripts into functions during the refactor, which will also prepare them for next week’s work.\n\n\n\nData validation — choose when checks run\nStudents will write ten data checks this week. The checks can live in one script or several; the number of files determines how much control there is over when and where the checks run.\nOne file or several. A student asked during the break whether to use one file per check or put everything in one validation script. Daniel said both approaches are acceptable. One file is simpler, while separate scripts can make it easier to run a check immediately after the step it tests.\n\nOne validation script: With all checks in one file, the whole script may need to run at the end of the analysis. This can mean cleaning or filtering the data before running checks for duplicates.\nMultiple scripts: Separate checks allow a team to run a check at a specific point, such as immediately after cleaning. A split could have checks before and after cleaning, or another grouping that fits the analysis.\nWhy check early: If an analysis takes a long time, checking only at the end can waste that time. A check run soon after a relevant step can expose problems quickly, such as failing to drop duplicates or loading a toy dataset with the wrong number of rows and columns.\nTeam division: Separate files can help multiple people share the work. Writing five functions in one file may also be difficult to coordinate, so teammates can divide checks by file if that works for them.\nRepeated data loading: The same raw dataset can be loaded in several scripts. For example, separate scripts can check the number of rows and whether the columns match a list; loading the same data more than once is acceptable.\nValidation packages: Students may use Pandera, Point Blank, or a mix of packages, provided their work covers the required checks.\n\n\n\nIntermediate files and analysis outputs — save costly steps\nA student asked whether a script should save a final model as a pickle file and load it later. Daniel said saving intermediate objects can avoid repeating expensive work, and the appropriate format depends on the object and the project.\n\nModel objects: Pickle and joblib can save scikit-learn objects; joblib is also documented in scikit-learn’s documentation. Saving a model is useful when fitting it takes a long time and a later change only affects a figure.\nData between steps: A typical class workflow may read a CSV, clean it, save the clean data as another CSV, and read that file before fitting a model. This avoids repeating time-consuming cleaning when only a later step needs to be rerun.\nFormats: CSV is flexible and common for tables. Pickle can be faster for Python to read and write; Parquet can store tabular data across languages. R objects can be saved as RDS files using saveRDS and loaded with readRDS.\nCSV limitations: CSV parsing has many options because it can be complicated. Commas in text can cause trouble, and newlines in user-generated text can break row handling. A tab-separated file may help when text contains commas; Excel can be useful when human-entered text contains newlines.\nIntermediate files: The project’s raw/original and final data folders provide places for data at different stages. A project may also have intermediate files that are temporary products of the analysis. Daniel said those files can be ignored by version control so they remain local to a user’s computer.\nAvoid accidental overwrites: A script may overwrite an output file. An if statement can prevent rewriting an existing file, or a date can be added to the filename.\nParallel work: Saving different intermediate datasets can support separate analyses, such as data prepared for k-nearest neighbors and logistic regression. Tree-based and GLM analyses can also use separate scripts and run in separate Python terminals, with either different or shared input datasets.\nSeparate figure and table scripts: A script for a particular figure or table should load the relevant dataset and contain the code needed to create that output. Then a change to a title, font size, findings, or styling can be made without rerunning unrelated analysis, assuming the data has not changed.\nTable rendering: Tables can be styled with code in a report, but styling alone can require hundreds of lines. Python has Great Tables; R has GT and kable. The packages turn a dataframe into a formatted table.\n\n\n\nConfiguration files — keep changeable settings visible\nA YAML configuration file can hold project settings that code reads through a YAML package. Daniel presented this as an available approach, not a class requirement.\n\nModel settings: A configuration file can list model names and parameters, such as a tree model and a GLM, so readers can see which models are being fit without searching through a large Python script.\nWhen it helps: If someone repeatedly edits a script just to change values, a configuration file may make those values easier to adjust and understand. It can also help keep high-level settings organized, as with settings in a Quarto YAML file.\nOptional tool: Daniel said he had not seen students use configuration files in recent years, but noted they are available for projects that benefit from them.\n\n\n\nQuarto reports and README — render saved outputs\nOnce analysis code is outside the report, the report should read saved images and tables rather than rerun costly processing. Students also need to update the instructions for running the project.\n\nReport outputs: Analysis scripts should save figures and tables, and the report should read them in through Markdown, HTML, or Quarto image syntax. A report may still load data for an inline calculation or build a table, but it should minimize data processing.\nFaster rerendering: If a report change is only a typo, rendering should take seconds rather than rerunning an analysis that could take an hour. Save expensive results and load only what the report needs.\nPresentations: The same separation can apply to presentations: keep expensive computation separate from the presentation, unless the computation runs quickly.\nREADME commands: Update the README because rendering the report alone will no longer run all the analysis. The instructions may first run scripts to get, clean, and analyze data, then render the report with uv run quarto render and the report path.\nCheck from a fresh clone: Clone the repository into a fresh location, follow the README commands, and check that the report renders. At the end of the week, the report’s content should be essentially unchanged, though students may improve its appearance. The refactor is intended to make collaboration easier and leave the output reproducible.\n\n\n\nAction Items\n@students (students)\n\nMove the Quarto document’s code into scripts, with each code block organized as a function , this week.\nWrite ten data checks and organize them in one or more scripts , this week.\nUpdate the README with the commands needed to run the scripts and render the report, this week.\nTest the README instructions from a fresh repository clone and check that the report renders, this week.",
+    "crumbs": [
+      "Section 2",
+      "Dec 1 · Non-Interactive Python Scripts with `click`",
+      "Plaud's summary"
+    ]
+  },
+  {
+    "objectID": "class-notes/2026-27/section-02/2026-12-01-lecture/materials.html",
+    "href": "class-notes/2026-27/section-02/2026-12-01-lecture/materials.html",
+    "title": "Course materials: 2026-12-01 lecture",
+    "section": "",
+    "text": "Demo repository: https://github.com/chendaniely/2026-12-01-scripts\n\nsum.py\ntest.py\npyproject.toml and uv.lock\nCommits\n\nclick, the Python package for command-line arguments: https://click.palletsprojects.com/\nTextbook, Reproducible and Trustworthy Workflows for Data Science: https://ubc-dsci.github.io/reproducible-and-trustworthy-workflows-for-data-science/\n\n42 Non-interactive scripts\n\n42.1 Read-eval-print-loop (REPL) framework versus scripts\n42.2 What is a script?\n42.3 Saving objects from scripts\n42.4 Configuration files\n\n44 Non-interactive scripts: Python\n\n44.1 Example Python script organization\n44.2 Using command-line arguments in Python\n44.3 Positional arguments vs options in Python\n44.4 Saving model objects\n44.5 Reading configuration files in Python",
+    "crumbs": [
+      "Section 2",
+      "Dec 1 · Non-Interactive Python Scripts with `click`",
+      "Readings"
+    ]
+  },
+  {
+    "objectID": "class-notes/2026-27/section-02/2026-12-01-lecture/materials.html#learning-objectives",
+    "href": "class-notes/2026-27/section-02/2026-12-01-lecture/materials.html#learning-objectives",
+    "title": "Course materials: 2026-12-01 lecture",
+    "section": "Learning Objectives",
+    "text": "Learning Objectives\n\nExplain when it is optimal to work in a read-eval-print-loop (REPL) framework and when it is optimal to shift to using non-interactive scripts.\nBe able to create simple scripts in R that can take input and be executed from the command line.\nDecide when to move from using command-line arguments to pass variables into a script to passing variables in via a configuration file, and create scripts that can read configuration files.",
+    "crumbs": [
+      "Section 2",
+      "Dec 1 · Non-Interactive Python Scripts with `click`",
+      "Readings"
+    ]
+  },
+  {
+    "objectID": "class-notes/2026-27/section-02/2026-12-01-lecture/materials.html#read-eval-print-loop-repl-framework-i.e.-interactive-mode-versus-scripts",
+    "href": "class-notes/2026-27/section-02/2026-12-01-lecture/materials.html#read-eval-print-loop-repl-framework-i.e.-interactive-mode-versus-scripts",
+    "title": "Course materials: 2026-12-01 lecture",
+    "section": "42.1 Read-eval-print-loop (REPL) framework (i.e., interactive mode) versus scripts",
+    "text": "42.1 Read-eval-print-loop (REPL) framework (i.e., interactive mode) versus scripts\n\nUp until now, we have primarily been using R and Python in a read-eval-print-loop (REPL) framework (i.e., interactive mode)\nA read-eval-print-loop (REPL) framework (i.e., interactive mode) is when we run our code in the console in R/Python, or in cells/chunks in the RStudio/Jupyter notebooks\nA read-eval-print-loop (REPL) framework (i.e., interactive mode) is very useful for:\n\nsolving small problems\ndeveloping code that will be knit to an analytic report\ndeveloping code that will be run as a script (i.e., in “batch” mode)",
+    "crumbs": [
+      "Section 2",
+      "Dec 1 · Non-Interactive Python Scripts with `click`",
+      "Readings"
+    ]
+  },
+  {
+    "objectID": "class-notes/2026-27/section-02/2026-12-01-lecture/materials.html#what-is-a-script",
+    "href": "class-notes/2026-27/section-02/2026-12-01-lecture/materials.html#what-is-a-script",
+    "title": "Course materials: 2026-12-01 lecture",
+    "section": "42.2 What is a script?",
+    "text": "42.2 What is a script?\nAn R/Python script is simply a plain-text file containing (almost) the same commands that you would enter into R/Python’s console or in cells/chunks in the RStudio/Jupyter notebooks. We often run these from top to bottom from the command line/Unix shell.\n\n42.2.1 Why write scripts?\n\nEfficiency!\nAutomation!\nReusable!\nRecord of what you have done!\n\nIt also makes your report files a lot cleaner!!!\nYou can find the code repository for this lesson here: https://github.com/DSCI-310/2024-02-13-scripts\n\n\n42.2.2 A couple notes about scripts\n\nIf you want something to be output to the command line/terminal/Git Bash, you should explicitly ask for it to be printed. This is not an absolute requirement in R, but it is in Python!\nSimilarly, figures need to be saved! You will never see a figure created in a script unless you write it to a file.\nFrom a reproducibility perspective, if we want input from the user, usually we will design the scripts to take command-line arguments, and not use keyboard/user prompts.",
+    "crumbs": [
+      "Section 2",
+      "Dec 1 · Non-Interactive Python Scripts with `click`",
+      "Readings"
+    ]
+  },
+  {
+    "objectID": "class-notes/2026-27/section-02/2026-12-01-lecture/materials.html#saving-objects-from-scripts",
+    "href": "class-notes/2026-27/section-02/2026-12-01-lecture/materials.html#saving-objects-from-scripts",
+    "title": "Course materials: 2026-12-01 lecture",
+    "section": "42.3 Saving objects from scripts",
+    "text": "42.3 Saving objects from scripts\nAs mentioned already, it is important you save results from your scripts so that you can import them into your reports (or other data products).\n\n42.3.1 Tables\nFor data frame objects that will be presented as tables, writing the objects to a .csv file through readr (in R) or pandas (in Python) is great.\n\n\n42.3.2 Figures\nFor figures, saving images as .png is also a good choice, although the downstream usage of the figure can sometimes change this recommendation. For a brief but more thorough discussion of this topic, see the “Saving the visualization” section from Data Science: A First Introduction by Timbers, Campbell & Lee (2022).\n\n\n42.3.3 Model objects\nModel objects that are trained/fit in one script and then need to be used again later in another script can and should be saved as binary files. In R, the format is .RDS, and we use the functions saveRDS() and readRDS() to do this. In Python, the format is .pickle, and we use the functions pickle.dump() and pickle.load() from the pickle module.",
+    "crumbs": [
+      "Section 2",
+      "Dec 1 · Non-Interactive Python Scripts with `click`",
+      "Readings"
+    ]
+  },
+  {
+    "objectID": "class-notes/2026-27/section-02/2026-12-01-lecture/materials.html#configuration-files",
+    "href": "class-notes/2026-27/section-02/2026-12-01-lecture/materials.html#configuration-files",
+    "title": "Course materials: 2026-12-01 lecture",
+    "section": "42.4 Configuration files",
+    "text": "42.4 Configuration files\nAs your analysis grows in complexity, you may find that the number of command-line arguments you need to pass to your scripts increases. If you are passing 5, 10, or even more arguments (e.g., hyperparameters for a machine learning model, multiple file paths, specific variable names), your command-line calls can become extremely long, messy, and prone to typing errors.\nFurthermore, from a reproducibility standpoint, it is difficult to track exactly which parameters were used for a specific analysis run if they were just typed into a terminal session that has since been closed.\nThis is where configuration files come in. Instead of passing many individual arguments, we pass a single configuration file containing all the necessary parameters.\n\n42.4.1 When to use configuration files?\n\n\n\n\n\n\n\n\nProperty\nCommand-Line Arguments\nConfiguration Files\n\n\n\n\nComplexity\nBest for simple scripts with few inputs (1-3)\nBest for complex pipelines with many parameters\n\n\nFrequency of Change\nGood for values that change every time you run the script\nGood for values that remain static across many runs\n\n\nReproducibility\nHarder to document exactly what was run later\nThe file serves as a record of settings\n\n\nData Types\nMostly limited to strings and numbers\nCan handle lists, nested structures, and key-value pairs\n\n\n\n\n\n42.4.2 The YAML format\nA common format for configuration files in data science is YAML (.yaml or .yml). It is human-readable and works well with both R and Python.\nHere is an example of what a config.yaml file might look like for a script that cleans data and fits a model:\ninput_data: \"data/raw/titanic.csv\"\noutput_data: \"data/processed/titanic_clean.csv\"\nmodel_settings:\n  type: \"random_forest\"\n  n_estimators: 100\n  max_depth: 5\nkeep_cols:\n  - \"fare\"\n  - \"age\"\n  - \"pclass\"\nTip for reproducibility\nWhen using configuration files, it is a great practice to associate a config.yaml file with the result it generated, such as by copying it into your results directory alongside your output figures and tables. This way, you have a permanent snapshot of exactly which parameters generated those specific results!",
+    "crumbs": [
+      "Section 2",
+      "Dec 1 · Non-Interactive Python Scripts with `click`",
+      "Readings"
+    ]
+  },
+  {
+    "objectID": "class-notes/2026-27/section-02/2026-12-01-lecture/materials.html#scripts-in-r-and-python",
+    "href": "class-notes/2026-27/section-02/2026-12-01-lecture/materials.html#scripts-in-r-and-python",
+    "title": "Course materials: 2026-12-01 lecture",
+    "section": "42.5 Scripts in R and Python",
+    "text": "42.5 Scripts in R and Python\nThe next two chapters put these ideas into practice, one for each language. Read the one for the language your project uses:\n\nNon-interactive scripts: R\nNon-interactive scripts: Python",
+    "crumbs": [
+      "Section 2",
+      "Dec 1 · Non-Interactive Python Scripts with `click`",
+      "Readings"
+    ]
+  },
+  {
+    "objectID": "class-notes/2026-27/section-02/2026-12-01-lecture/materials.html#example-python-script-organization",
+    "href": "class-notes/2026-27/section-02/2026-12-01-lecture/materials.html#example-python-script-organization",
+    "title": "Course materials: 2026-12-01 lecture",
+    "section": "44.1 Example Python script organization",
+    "text": "44.1 Example Python script organization\n# documentation comments\n\n# import libraries/packages\n\n# parse/define command line arguments here\n\n# code for other functions\n\n# define main function\ndef main():\n    # code for \"guts\" of script goes here\n\n# call main function\nif __name__ == \"__main__\":\n    main() # pass any command line args to main here\nNote\nYou can see that R and Python scripts should have roughly the same style. There is the difference of if __name__ == \"__main__\": in Python scripts, and R does not really have an equivalent. The benefit of some control flow around main, as is done in Python, is so that you could import or source the other functions in the script without running the main function.\nAnother important note is that if you are using the click package for parsing command-line arguments in Python, this package uses decorators on the main function to do this. As a consequence, these decorators need to be positioned directly above the main function definition. So, in this case, the organization rules for “# parse/define command line arguments here” above are a little different.\nTip\nIt is still worthwhile, however, to have a main function in your R scripts, as it helps with organization and readability.",
+    "crumbs": [
+      "Section 2",
+      "Dec 1 · Non-Interactive Python Scripts with `click`",
+      "Readings"
+    ]
+  },
+  {
+    "objectID": "class-notes/2026-27/section-02/2026-12-01-lecture/materials.html#using-command-line-arguments-in-python",
+    "href": "class-notes/2026-27/section-02/2026-12-01-lecture/materials.html#using-command-line-arguments-in-python",
+    "title": "Course materials: 2026-12-01 lecture",
+    "section": "44.2 Using command-line arguments in Python",
+    "text": "44.2 Using command-line arguments in Python\nAlthough docopt for Python exists, it is not currently being supported by an active development community. Thus, we will use the click Python package instead. It is widely used, has a healthy and active development community, and has excellent functionality.\nBelow is an example of using click for a simple Python script:\nimport click\n\n@click.command()\n@click.argument('num1', type=int)\n@click.argument('num2', type=int)\ndef main(num1, num2):\n    \"\"\"Simple program that adds two numbers.\"\"\"\n    result = num1 + num2\n    click.echo(f\"The sum of {num1} and {num2} is {result}\")\n\nif __name__ == '__main__':\n    main()\nRunning this script via:\nTerminal\npython sum.py 5 7\nwould result in:\nTerminal\nThe sum of 5 and 7 is 12\nNote\nWe do not need to pass the variables into main(). The click decorators take care of that for us! How nice!!!",
+    "crumbs": [
+      "Section 2",
+      "Dec 1 · Non-Interactive Python Scripts with `click`",
+      "Readings"
+    ]
+  },
+  {
+    "objectID": "class-notes/2026-27/section-02/2026-12-01-lecture/materials.html#positional-arguments-vs-options-in-python",
+    "href": "class-notes/2026-27/section-02/2026-12-01-lecture/materials.html#positional-arguments-vs-options-in-python",
+    "title": "Course materials: 2026-12-01 lecture",
+    "section": "44.3 Positional arguments vs options in Python",
+    "text": "44.3 Positional arguments vs options in Python\nIf we instead wanted to use options in the script above, we swap the argument method for the option method and add -- to the prefix of our options:\nimport click\n\n@click.command()\n@click.option('--num1', type=int)\n@click.option('--num2', type=int)\ndef main(num1, num2):\n    \"\"\"Simple program that adds two numbers.\"\"\"\n    result = num1 + num2\n    click.echo(f\"The sum of {num1} and {num2} is {result}\")\n\nif __name__ == '__main__':\n    main()\nRunning this script, we now add the names of the options as shown below via:\nTerminal\npython sum.py --num1=5 --num2=7\nwould result in:\nTerminal\nThe sum of 5 and 7 is 12",
+    "crumbs": [
+      "Section 2",
+      "Dec 1 · Non-Interactive Python Scripts with `click`",
+      "Readings"
+    ]
+  },
+  {
+    "objectID": "class-notes/2026-27/section-02/2026-12-01-lecture/materials.html#saving-model-objects",
+    "href": "class-notes/2026-27/section-02/2026-12-01-lecture/materials.html#saving-model-objects",
+    "title": "Course materials: 2026-12-01 lecture",
+    "section": "44.4 Saving model objects",
+    "text": "44.4 Saving model objects\nIn Python, we save model objects to .pickle files with pickle.dump() and load them again with pickle.load() (see Model objects in the introduction to scripts).\n\n44.4.1 Example of saving a model using pickle.dump()\nHow we call pickle.dump() depends on how complex the object is.\n\nFor very simple objects (like preprocessor)\nimport pickle\npickle.dump(knn_preprocessor, open(\"knn_preprocessor.pickle\", \"wb\"))\n\n\nFor more complex objects (like a fit model)\nimport pickle\nwith open(\"knn_fit.pickle\", 'wb') as f:\n    pickle.dump(knn_fit, f)\n\n\n\n44.4.2 Example of loading a saved model using pickle.load()\nWe load each kind of object the same way we saved it.\n\nFor very simple objects (like preprocessor)\nimport pickle\nknn_preprocessor = pickle.load(open(\"knn_preprocessor.pickle\", \"rb\"))\n\n\nFor more complex objects (like a fit model)\nimport pickle\nwith open(\"knn_fit.pickle\", 'rb') as f:\n        knn_fit = pickle.load(f)",
+    "crumbs": [
+      "Section 2",
+      "Dec 1 · Non-Interactive Python Scripts with `click`",
+      "Readings"
+    ]
+  },
+  {
+    "objectID": "class-notes/2026-27/section-02/2026-12-01-lecture/materials.html#reading-configuration-files-in-python",
+    "href": "class-notes/2026-27/section-02/2026-12-01-lecture/materials.html#reading-configuration-files-in-python",
+    "title": "Course materials: 2026-12-01 lecture",
+    "section": "44.5 Reading configuration files in Python",
+    "text": "44.5 Reading configuration files in Python\nIn Python, we use the PyYAML package (imported as yaml). We typically use yaml.safe_load() to read the file into a Python dictionary.\nHere is how you would structure the Python equivalent using click:\nimport click\nimport yaml\nimport pandas as pd\n\n@click.command()\n@click.option('--config', type=click.Path(exists=True))\ndef main(config):\n    \"\"\"\n    Main function that loads config and runs analysis.\n    \"\"\"\n    # Load the config file\n    with open(config, \"r\") as f:\n        config_dict = yaml.safe_load(f)\n\n    # Access values from the dictionary\n    input_path = config_dict['input_data']\n    cols_to_keep = config_dict['keep_cols']\n\n    # Read data\n    raw_data = pd.read_csv(input_path)\n    \n    # Example usage of config variables\n    clean_data = raw_data[cols_to_keep]\n    \n    print(f\"Data loaded from {input_path}\")\n    print(f\"Model type: {config_dict['model_settings']['type']}\")\n\n    # Save the cleaned data to the path specified in the config file\n    clean_data.to_csv(config_dict['output_data'], index=False)\n\nif __name__ == \"__main__\":\n    main()\nYou would run this from the command line like this:\nTerminal\npython clean_data.py --config=config.yaml",
+    "crumbs": [
+      "Section 2",
+      "Dec 1 · Non-Interactive Python Scripts with `click`",
+      "Readings"
+    ]
+  },
+  {
     "objectID": "class-notes/2026-27/section-02/2026-11-24-lecture/review-questions/notes-class-recall-5-evaluate--qwen3.8-27b-sglang.html",
     "href": "class-notes/2026-27/section-02/2026-11-24-lecture/review-questions/notes-class-recall-5-evaluate--qwen3.8-27b-sglang.html",
     "title": "Building a Docker + uv compute environment: review questions, tier 5 — Evaluate",
@@ -1367,18 +1523,6 @@
     "title": "Summary",
     "section": "6. Building a customized container",
     "text": "6. Building a customized container\n\nInteractive changes are temporary\n\nThe instructor demonstrated installing the R package cowsay, which provides ASCII-art output, and loading it with library(cowsay).\nPackages installed interactively are not retained when a container is stopped and restarted. A fresh start returns the container to its configured state unless the setup instructions preserve the changes.\nThis reset behavior is useful for experimentation, but manually reinstalling dependencies every time is inconvenient. The instructor contrasted a potentially 15-minute tidyverse installation on an improperly configured Linux machine with an analysis that may take only 30 seconds.\n\nDockerfile instructions\n\nA Dockerfile (capital D) contains instructions for setting up an environment. Existing R and RStudio images already have their own setup instructions.\nFROM specifies the base image and is typically the first Docker instruction. The example FROM rocker/r-ver:4.6.2 starts from an image with R 4.6.2 installed.\nSmaller, minimal Linux images are possible but require more components to be installed manually. A somewhat larger base image can be a reasonable choice.\nRUN executes shell or Bash commands while the image is being built. Rscript -e can run an R expression from the terminal. The instructor demonstrated using it to install cowsay; the shell example used double quotes outside and single quotes inside.\nCMD specifies the default behavior when the image runs without an overriding command. The example printed “hello from my first image.” ENTRYPOINT is another instruction, described as less common and suited to specific cases.\nDockerfiles can also use instructions such as COPY and multiple RUN steps. For a Python environment, for example, files such as lock files could be copied in and uv sync run to install packages. Depending on the image, port instructions may also be needed; port 8787 was given as an example.\n\nBuilding and testing an image\n\ndocker build creates an image from a Dockerfile. The -t option assigns a name or tag. The example command was docker build -t hello-cowsay .; the final . tells Docker to look in the current directory for the file named Dockerfile.\nA full path can be supplied, but commands are commonly run from the project root, consistent with course working-directory conventions.\ndocker images lists images available locally. docker run --rm hello-cowsay runs the image. Adding bash opens a terminal inside the container for testing or investigation.\nThe instructor also demonstrated docker run --rm -it with an R image intended to use R 4.6.2, opening a shell rather than launching R automatically. From the shell, users can test setup steps and start R by typing R.\nThe general workflow is to start from a base image, add the commands and files needed to configure it, and build the result. Testing setup steps interactively first can help before documenting them in the Dockerfile.\n\nVersion pinning and upcoming setup\n\nSpecifying versions in a Dockerfile keeps tools and packages consistent until the setup instructions are deliberately changed. The lecture gave a “Cordova” example: a project using version 1.11 could instead select version 1.10 and continue using it while the instruction remains unchanged.\nPinning helps prevent unexpected updates from breaking a project. The instructor described another project where a tool updated shortly before work, causing the project to stop working because versions had not been pinned.\nIn the next class, students will set up a container for the language they use (R or Python), install Quarto and project packages, and configure the environment so the analysis can run locally and inside the container. Copy-and-paste setup instructions will be provided. The lecture also mentioned an “RM setup” placeholder for installing, snapshotting, and loading packages.\nContainer material will continue in the next class, including connecting multiple containers. No container work is required for this week’s lab assignment.",
-    "crumbs": [
-      "Section 2",
-      "Nov 19 · Git issues and pull requests, then an introduction to Docker containers",
-      "Plaud's summary"
-    ]
-  },
-  {
-    "objectID": "class-notes/2026-27/section-02/2026-11-19-lecture/notes-plaud.html#brief-event-discussion",
-    "href": "class-notes/2026-27/section-02/2026-11-19-lecture/notes-plaud.html#brief-event-discussion",
-    "title": "Summary",
-    "section": "7. Brief event discussion",
-    "text": "7. Brief event discussion\nA participant mentioned a tentative event scheduled for Saturday, November 21, and Sunday, November 22, 2026, and considered attending or filling a slot at the last minute. The discussion referred to image recognition and an idea of reproducing published medical research before attempting a more complex version, with the goal of experimenting with tools and seeing what produced results. Attendance plans and event details were not confirmed.",
     "crumbs": [
       "Section 2",
       "Nov 19 · Git issues and pull requests, then an introduction to Docker containers",
@@ -10496,6 +10640,514 @@
       "Nov 24 · Building a Python analysis image with uv, volume mounts and Docker Compose",
       "Review questions (qwen3.6-35b-a3b)",
       "5 Evaluate"
+    ]
+  },
+  {
+    "objectID": "class-notes/2026-27/section-02/2026-12-01-lecture/comparison/notes-class-original--claude-opus-5-5.html",
+    "href": "class-notes/2026-27/section-02/2026-12-01-lecture/comparison/notes-class-original--claude-opus-5-5.html",
+    "title": "Non-interactive Python scripts with click",
+    "section": "",
+    "text": "Date: 2026-12-01\nInstructor: Daniel Chen",
+    "crumbs": [
+      "Section 2",
+      "Dec 1 · Non-Interactive Python Scripts with `click`",
+      "Older prompt's notes",
+      "claude-opus-5-5"
+    ]
+  },
+  {
+    "objectID": "class-notes/2026-27/section-02/2026-12-01-lecture/comparison/notes-class-original--claude-opus-5-5.html#setting-up-the-project-environment-with-uv-review-from-521",
+    "href": "class-notes/2026-27/section-02/2026-12-01-lecture/comparison/notes-class-original--claude-opus-5-5.html#setting-up-the-project-environment-with-uv-review-from-521",
+    "title": "Non-interactive Python scripts with click",
+    "section": "1. Setting up the project environment with uv (review from 521)",
+    "text": "1. Setting up the project environment with uv (review from 521)\n\nuv init --bare: creates a project with only a pyproject.toml (fewer files than plain uv init). The instructor noted you probably don’t need --bare in general.\nAdding a dependency: there are two equivalent routes.\n\nEdit pyproject.toml by hand and add \"click\" to dependencies. Without a version, you get whatever is latest when you install.\nRun uv add click. This edits pyproject.toml for you with the current version, written as \"click&gt;=8.5.1\". It also created the .venv virtual environment (here with CPython 3.14.3) in the same step.\n\nPin versions: you could and should set explicit package versions. The instructor took a shortcut in class. A setting in the [tool.uv] table makes uv add write exact pins (==) instead of &gt;=. The bracketed sections of a TOML file are called tables.\nuv sync: builds or refreshes the environment from the project files and creates uv.lock. This is the consistent “start from the beginning” step to document in your README. Steps can happen in different orders, but do them in a consistent order.\nCheck the IDE’s interpreter: in Positron, confirm the session is using the project’s environment by checking its path. Opening a fresh repo did not turn it on automatically. If the path is wrong, your Python code is not running in the environment you think it is.\nPrefix Python commands with uv run in the terminal, so they use the project environment.\nOther languages: R projects auto-activate their environment through the .Rprofile file. Every language has its own virtual environment mechanism. Make sure the environment you created is the one that actually loads.",
+    "crumbs": [
+      "Section 2",
+      "Dec 1 · Non-Interactive Python Scripts with `click`",
+      "Older prompt's notes",
+      "claude-opus-5-5"
+    ]
+  },
+  {
+    "objectID": "class-notes/2026-27/section-02/2026-12-01-lecture/comparison/notes-class-original--claude-opus-5-5.html#why-move-code-out-of-the-quarto-report-42.2-what-is-a-script",
+    "href": "class-notes/2026-27/section-02/2026-12-01-lecture/comparison/notes-class-original--claude-opus-5-5.html#why-move-code-out-of-the-quarto-report-42.2-what-is-a-script",
+    "title": "Non-interactive Python scripts with click",
+    "section": "2. Why move code out of the Quarto report (42.2 What is a script?)",
+    "text": "2. Why move code out of the Quarto report (42.2 What is a script?)\n\nThis week’s refactor: take your single Quarto document and pull all of its code out into separate scripts.\n\nKeep your code fairly simple, because this is a large refactor during exam week.\n\nReadability: the report likely has as much code and code comments as prose, yet the outputs asked for are about one table and one figure. With the code removed, the report is shorter and easier to scroll through.\nTraceability: if one figure or table needs fixing, you can go straight to the code that makes it.\nCollaboration: even with an agreement about who edits what, a shared file still produces merge conflicts. Someone adds a newline, a comment or a typo fix. Separate files make it less tempting to touch code you don’t need to.\nReusability: blocks of code can become functions and grow more general. One example is a block that downloads a dataset through the Kaggle API, unzips it and saves it to the raw-data folder. A classmate with their own API key could reuse it.\n\nNext week you will turn the code into functions. In DSCI 524 (Python packaging), functions like these could become a package, although 524 starts with fresh code.\n\nHonest caveat: much of the instructor’s own analysis work just runs top to bottom, because the data flow is so specific to one dataset. Scripts with command-line inputs are still a skill worth having.",
+    "crumbs": [
+      "Section 2",
+      "Dec 1 · Non-Interactive Python Scripts with `click`",
+      "Older prompt's notes",
+      "claude-opus-5-5"
+    ]
+  },
+  {
+    "objectID": "class-notes/2026-27/section-02/2026-12-01-lecture/comparison/notes-class-original--claude-opus-5-5.html#repl-versus-scripts-42.1",
+    "href": "class-notes/2026-27/section-02/2026-12-01-lecture/comparison/notes-class-original--claude-opus-5-5.html#repl-versus-scripts-42.1",
+    "title": "Non-interactive Python scripts with click",
+    "section": "3. REPL versus scripts (42.1)",
+    "text": "3. REPL versus scripts (42.1)\n\nRead-eval-print loop (REPL): you send code to the interpreter (Shift/Ctrl/Cmd+Enter), it answers, and you keep going. This is good for exploring.\nScript: a file you call on its own, which runs from top to bottom. uv run quarto render works the same way for a report.\nYou must print in a script: sum(1, 10) shows 11 in the REPL, but running uv run sum.py printed nothing until the call was wrapped in print(...).",
+    "crumbs": [
+      "Section 2",
+      "Dec 1 · Non-Interactive Python Scripts with `click`",
+      "Older prompt's notes",
+      "claude-opus-5-5"
+    ]
+  },
+  {
+    "objectID": "class-notes/2026-27/section-02/2026-12-01-lecture/comparison/notes-class-original--claude-opus-5-5.html#anatomy-of-a-python-script-module-44.1",
+    "href": "class-notes/2026-27/section-02/2026-12-01-lecture/comparison/notes-class-original--claude-opus-5-5.html#anatomy-of-a-python-script-module-44.1",
+    "title": "Non-interactive Python scripts with click",
+    "section": "4. Anatomy of a Python script / module (44.1)",
+    "text": "4. Anatomy of a Python script / module (44.1)\n\nModule: a single .py file that can be imported, a “package that’s one file”. A package is something larger that you install.\nTypical layout, top to bottom: documentation, then imports, then custom functions, then command-line argument definitions, then main(), then the if __name__ == \"__main__\": call. The exact order matters little. The instructor likes functions at the very top. With click, the decorators must sit directly above main (see section 6).\nImport order (PEP 8 style guide): standard library first, then installed third-party packages, then your own project modules. Readers can then tell at a glance what needs installing and what lives only in this project.\nKeep imports minimal: an unused import misleads readers. For example, importing polars but never using it makes a reader hunt for where and why it’s used.\n\nIDE linters flag these with a squiggly underline, such as “imported but unused”. This is why your VS Code/Positron Problems pane fills up. Static analysis checks, for example, whether pd. ever appears after import pandas as pd. Treat the warning as a cue to delete the import.",
+    "crumbs": [
+      "Section 2",
+      "Dec 1 · Non-Interactive Python Scripts with `click`",
+      "Older prompt's notes",
+      "claude-opus-5-5"
+    ]
+  },
+  {
+    "objectID": "class-notes/2026-27/section-02/2026-12-01-lecture/comparison/notes-class-original--claude-opus-5-5.html#the-if-__name__-__main__-guard",
+    "href": "class-notes/2026-27/section-02/2026-12-01-lecture/comparison/notes-class-original--claude-opus-5-5.html#the-if-__name__-__main__-guard",
+    "title": "Non-interactive Python scripts with click",
+    "section": "5. The if __name__ == \"__main__\": guard",
+    "text": "5. The if __name__ == \"__main__\": guard\n\nProblem it solves: a file can be both a set of importable functions and a runnable analysis.\n\nIn the demo, test.py contained import sum, and then sum.sum(...) was available. But while sum.py ended in a bare print(sum(1, 10)), importing it printed 11. It would be strange if import pandas as pd just started doing work.\n\nThe guard: code inside if __name__ == \"__main__\": runs only when the file is run directly, for example with uv run sum.py. It does not run when the file is imported.\n\nAfter the guard was added, import sum printed nothing. sum.main() was still available to call explicitly.\n\nmain: by convention, the guard calls a function named main. The name is a convention inherited from C.\nWarning: re-importing doesn’t pick up edits. Within one Python session, importing an already-imported module again does not load your changes. Even a newly added print(\"hello\") won’t appear. This will bite you in DSCI 524 (“I fixed the bug, why is nothing different?”).\n\nFix: use the restart button in Positron/VS Code to turn Python off and on again.\nA built-in module exists for reloading, but it puts temporary code in your script. Just restart.",
+    "crumbs": [
+      "Section 2",
+      "Dec 1 · Non-Interactive Python Scripts with `click`",
+      "Older prompt's notes",
+      "claude-opus-5-5"
+    ]
+  },
+  {
+    "objectID": "class-notes/2026-27/section-02/2026-12-01-lecture/comparison/notes-class-original--claude-opus-5-5.html#command-line-arguments-with-click-44.2-44.3",
+    "href": "class-notes/2026-27/section-02/2026-12-01-lecture/comparison/notes-class-original--claude-opus-5-5.html#command-line-arguments-with-click-44.2-44.3",
+    "title": "Non-interactive Python scripts with click",
+    "section": "6. Command-line arguments with click (44.2, 44.3)",
+    "text": "6. Command-line arguments with click (44.2, 44.3)\n\nGoal: call uv run sum.py 1 10 and get 11, with the values coming from the user rather than hardcoded. A shell command like cd something works the same way, since something is a parameter.\n\nIn your project, the inputs will be things like a data file path, an output path or a column name.\n\nclick: the Python package the course uses to parse command-line arguments. There are other options, but the course has settled on click.\nDecorator (@): an ordinary Python function (technically a callable) that takes a function and returns a modified function.\n\n@click.command() above def main is equivalent to wrapping it by hand, roughly new_main = click.command()(main).\nMemoization works the same way: a decorator wraps a function so that it caches inputs and outputs and looks up previous answers first.\nStacked decorators read top to bottom, outermost first. Like the pipe in R, this avoids reading nested calls inside-out.\n\nPositional arguments: @click.argument('num1', type=int).\n\nThe first value on the command line becomes the variable num1, the second becomes num2.\nGive a type so the value is parsed as an integer.\n\nThe function must accept the parameters: def main(num1, num2):. click passes the values in as keyword arguments, so a parameterless main() fails (see What went wrong live).\nNamed options: swap to @click.option('--num1', type=int) and run uv run sum.py --num1=1 --num2=10.\n\nThe instructor prefers options. Like writing Python calls with keyword arguments, they make each value self-describing, for example --input=... --output=.... This helps a teammate, or you a day later.\nOnce you switch to options, the positional form 1 10 stops working.\n\nFinal sum.py (view in the repo):\n# docs\n\n# libraries\nimport click\n\n# custom functions\n\n# command line arguments\n\ndef sum(x, y):\n    return x + y\n\n@click.command()\n@click.option('--num1', type=int)\n@click.option('--num2', type=int)\ndef main(num1, num2):\n    print(sum(num1, num2))\n\nif __name__ == \"__main__\":\n    main()\nGranularity for the homework: you don’t need one function per tiny step. A 50-line cleaning block can be a single function, as long as each block is one function. This is processing code, not a package.",
+    "crumbs": [
+      "Section 2",
+      "Dec 1 · Non-Interactive Python Scripts with `click`",
+      "Older prompt's notes",
+      "claude-opus-5-5"
+    ]
+  },
+  {
+    "objectID": "class-notes/2026-27/section-02/2026-12-01-lecture/comparison/notes-class-original--claude-opus-5-5.html#documenting-long-commands-in-the-readme",
+    "href": "class-notes/2026-27/section-02/2026-12-01-lecture/comparison/notes-class-original--claude-opus-5-5.html#documenting-long-commands-in-the-readme",
+    "title": "Non-interactive Python scripts with click",
+    "section": "7. Documenting long commands in the README",
+    "text": "7. Documenting long commands in the README\n\nLine continuation with \\: a backslash at the end of a line tells Bash that the command continues on the next line. Normally a newline means “run this”.\n\nYou’ll see this often in READMEs and in long docker run commands.\nPutting each option on its own line makes long file paths easy to scan.\nPython has no equivalent in this context.\n\nCopy-pasteable commands: named options make README instructions explicit, so a reader can paste the whole command and run it.",
+    "crumbs": [
+      "Section 2",
+      "Dec 1 · Non-Interactive Python Scripts with `click`",
+      "Older prompt's notes",
+      "claude-opus-5-5"
+    ]
+  },
+  {
+    "objectID": "class-notes/2026-27/section-02/2026-12-01-lecture/comparison/notes-class-original--claude-opus-5-5.html#organising-data-validation-checks",
+    "href": "class-notes/2026-27/section-02/2026-12-01-lecture/comparison/notes-class-original--claude-opus-5-5.html#organising-data-validation-checks",
+    "title": "Non-interactive Python scripts with click",
+    "section": "8. Organising data validation checks",
+    "text": "8. Organising data validation checks\n\nThis week: write ten data checks. Last week’s data validation examples were updated for Python. pandera or pointblank are both fine, and you can mix packages as long as all the checks are covered.\nThe spectrum, from one script to one script per check:\n\nThe provided example puts all checks in one validation script. That is valid, but it must run after everything it depends on (for example, after duplicates are dropped), so effectively at the end.\nAt the other extreme, one file per check lets you run each check immediately after the step it validates. Two scripts (before cleaning and after cleaning) sit in between.\n\nFail fast: put a check right after the relevant step. If an analysis (say a neural net) takes a day, you don’t want to learn at the end that you loaded the toy dataset or forgot to drop duplicates.\nCollaboration: splitting checks across files lets each person own their checks. Several people writing functions in one file is harder.\nLoading the same data repeatedly is fine: several scripts can each read the same raw dataset.",
+    "crumbs": [
+      "Section 2",
+      "Dec 1 · Non-Interactive Python Scripts with `click`",
+      "Older prompt's notes",
+      "claude-opus-5-5"
+    ]
+  },
+  {
+    "objectID": "class-notes/2026-27/section-02/2026-12-01-lecture/comparison/notes-class-original--claude-opus-5-5.html#saving-intermediate-results-between-scripts-42.3-44.4",
+    "href": "class-notes/2026-27/section-02/2026-12-01-lecture/comparison/notes-class-original--claude-opus-5-5.html#saving-intermediate-results-between-scripts-42.3-44.4",
+    "title": "Non-interactive Python scripts with click",
+    "section": "9. Saving intermediate results between scripts (42.3, 44.4)",
+    "text": "9. Saving intermediate results between scripts (42.3, 44.4)\n\nSave after every milestone step of the analysis (not a course milestone), and read the result back in at the next step.\n\nExample: a script reads the raw CSV, cleans it and writes a clean CSV. The model script reads that clean CSV.\nReason: you don’t want to wait 20 minutes to re-clean data, or an hour to refit a model, just to fix a typo in a figure.\n\nModel objects: Python uses pickle, or joblib, which the scikit-learn docs document. R uses RDS files (saveRDS() / readRDS()).\nTable formats:\n\nCSV: the most flexible and common choice.\nPickle: faster to read and write from Python.\nParquet: tabular and works across languages.\nTSV: useful when your text contains commas.\nExcel: useful for user-generated text that contains newlines. A newline inside a field breaks a CSV, because each line is supposed to be a row. CSV parsing is genuinely complicated, which is why read_csv has so many options.\n\nCrossing languages: the instructor often saves clean data in Python and plots it in R with ggplot2.\nFolder structure: this is why Milestone 1 asked for data/raw (or original) and final folders. You may want an intermediate folder too.\nIntermediate files: generating many is fine, but they should generally be ignored by Git so they stay on your machine and out of the repository.\nFlexibility: you can write different datasets for different models (k-NN vs logistic regression). You can split work into files like glm.py and tree.py and run them at the same time in two terminals.\nOne script per figure or table: each script loads the data it needs and produces one artifact.\n\nChanging a font size or title then means editing one file, with no need to rerun the analysis.\nSomeone can polish a figure to brand guidelines without touching other code. Table theming alone can run to hundreds of lines.",
+    "crumbs": [
+      "Section 2",
+      "Dec 1 · Non-Interactive Python Scripts with `click`",
+      "Older prompt's notes",
+      "claude-opus-5-5"
+    ]
+  },
+  {
+    "objectID": "class-notes/2026-27/section-02/2026-12-01-lecture/comparison/notes-class-original--claude-opus-5-5.html#configuration-files-42.4-44.5",
+    "href": "class-notes/2026-27/section-02/2026-12-01-lecture/comparison/notes-class-original--claude-opus-5-5.html#configuration-files-42.4-44.5",
+    "title": "Non-interactive Python scripts with click",
+    "section": "10. Configuration files (42.4, 44.5)",
+    "text": "10. Configuration files (42.4, 44.5)\n\nYAML config (for example config.yml): put settings such as model hyperparameters (say, a maximum of 50 iterations) in a file and read them with the YAML package.\nCue to use one: you keep editing a script just to tweak numbers.\nInstructor’s use: a config file listing the models to fit, each with a short name and its parameters. A colleague reads that instead of thousands of lines of Python.\nOptional: few students have used these in recent years, but the option is there.",
+    "crumbs": [
+      "Section 2",
+      "Dec 1 · Non-Interactive Python Scripts with `click`",
+      "Older prompt's notes",
+      "claude-opus-5-5"
+    ]
+  },
+  {
+    "objectID": "class-notes/2026-27/section-02/2026-12-01-lecture/comparison/notes-class-original--claude-opus-5-5.html#what-the-report-should-do-now",
+    "href": "class-notes/2026-27/section-02/2026-12-01-lecture/comparison/notes-class-original--claude-opus-5-5.html#what-the-report-should-do-now",
+    "title": "Non-interactive Python scripts with click",
+    "section": "11. What the report should do now",
+    "text": "11. What the report should do now\n\nRead in artifacts, not compute them: scripts save every figure and table, and the report only loads them.\n\nInclude images with Markdown, HTML or Quarto syntax.\nCode chunks can still carry fig-cap and a label for cross-references. Cross-referencing is covered next class.\n\nFast re-rendering: fixing a typo in the report should take seconds, because little or no code runs. Disk space is cheap, so save things out.\nLight work is fine: loading data for an inline value, or building a pretty table directly in the report, is acceptable. Refitting a model to get a confusion matrix is not.\nPresentations: the same idea applies. Separate heavy computation from the presentation, or keep its computation fast.\nPretty tables:\n\nPython: the Great Tables package (great_tables; the textbook’s older mention is out of date).\nR: gt or kable.\nThese all turn a data frame into a polished static table.\n\nREADME update: uv run quarto render ... alone will no longer work, because the report depends on saved outputs. The instructions become a sequence along the lines of uv run the get-data script, uv run the clean-data script, uv run the analysis script, and finally uv run quarto render the report.\n\nTest it: make a fresh clone, then copy, paste and run the README instructions, and confirm the report renders.\n\nThe output shouldn’t change: the report should be essentially the same as last week’s. This is a refactor for collaboration and maintainability, and an unchanged output is the reproducibility check.",
+    "crumbs": [
+      "Section 2",
+      "Dec 1 · Non-Interactive Python Scripts with `click`",
+      "Older prompt's notes",
+      "claude-opus-5-5"
+    ]
+  },
+  {
+    "objectID": "class-notes/2026-27/section-02/2026-12-01-lecture/comparison/notes-class-original--claude-opus-5-5.html#set-up-the-demo-repository-and-environment",
+    "href": "class-notes/2026-27/section-02/2026-12-01-lecture/comparison/notes-class-original--claude-opus-5-5.html#set-up-the-demo-repository-and-environment",
+    "title": "Non-interactive Python scripts with click",
+    "section": "Set up the demo repository and environment",
+    "text": "Set up the demo repository and environment\ncd ~/git\ngit clone git@github.com:chendaniely/2026-12-01-scripts.git\ncd 2026-12-01-scripts\nuv init --bare          # only creates pyproject.toml\nls                      # LICENSE  pyproject.toml  README.md\npositron .              # open the project in Positron; check the interpreter path\nuv add click            # adds click&gt;=8.5.1 to pyproject.toml AND creates .venv\nuv sync                 # sync the environment; writes uv.lock\nls                      # LICENSE  pyproject.toml  README.md  uv.lock\nuv add click reported:\nUsing CPython 3.14.3\nCreating virtual environment at: .venv\n...\n + click==8.5.1",
+    "crumbs": [
+      "Section 2",
+      "Dec 1 · Non-Interactive Python Scripts with `click`",
+      "Older prompt's notes",
+      "claude-opus-5-5"
+    ]
+  },
+  {
+    "objectID": "class-notes/2026-27/section-02/2026-12-01-lecture/comparison/notes-class-original--claude-opus-5-5.html#run-sum.py-as-a-script",
+    "href": "class-notes/2026-27/section-02/2026-12-01-lecture/comparison/notes-class-original--claude-opus-5-5.html#run-sum.py-as-a-script",
+    "title": "Non-interactive Python scripts with click",
+    "section": "Run sum.py as a script",
+    "text": "Run sum.py as a script\nuv run sum.py           # runs top to bottom; prints 11 once the call is wrapped in print()",
+    "crumbs": [
+      "Section 2",
+      "Dec 1 · Non-Interactive Python Scripts with `click`",
+      "Older prompt's notes",
+      "claude-opus-5-5"
+    ]
+  },
+  {
+    "objectID": "class-notes/2026-27/section-02/2026-12-01-lecture/comparison/notes-class-original--claude-opus-5-5.html#pass-values-on-the-command-line-with-click",
+    "href": "class-notes/2026-27/section-02/2026-12-01-lecture/comparison/notes-class-original--claude-opus-5-5.html#pass-values-on-the-command-line-with-click",
+    "title": "Non-interactive Python scripts with click",
+    "section": "Pass values on the command line with click",
+    "text": "Pass values on the command line with click\nuv run sum.py 1 10                      # positional arguments (@click.argument) -&gt; 11\nuv run sum.py --num1=1 --num2=10        # named options (@click.option) -&gt; 11\nuv run sum.py \\\n        --num1=1 \\\n        --num2=10                       # same command split across lines with \\",
+    "crumbs": [
+      "Section 2",
+      "Dec 1 · Non-Interactive Python Scripts with `click`",
+      "Older prompt's notes",
+      "claude-opus-5-5"
+    ]
+  },
+  {
+    "objectID": "class-notes/2026-27/section-02/2026-12-01-lecture/comparison/notes-class-original--claude-opus-5-5.html#what-went-wrong-live",
+    "href": "class-notes/2026-27/section-02/2026-12-01-lecture/comparison/notes-class-original--claude-opus-5-5.html#what-went-wrong-live",
+    "title": "Non-interactive Python scripts with click",
+    "section": "What went wrong live",
+    "text": "What went wrong live\n\nRunning the script printed nothing: the first uv run sum.py produced no output, because a script doesn’t echo values the way the REPL does. Wrapping the call in print(...) fixed it, and the next run printed 11.\nNameError before click was wired up: main() had been written as print(sum(num1, num2)), but nothing defined num1. Passing 1 10 on the command line didn’t help yet:\nNameError: name 'num1' is not defined\nThe fix was to add import click, @click.command() and the two argument decorators above main.\nmain() didn’t accept the parameters: with the decorators in place but def main(): still parameterless, click tried to pass the values in and failed:\nTypeError: main() got an unexpected keyword argument 'num1'\nThe fix was def main(num1, num2):. The decorators supply the values, but the function signature must accept them. After that, uv run sum.py 1 10 printed 11.\nPositional values rejected after switching to options: once click.argument became click.option, the old call broke:\nUsage: sum.py [OPTIONS]\nTry 'sum.py --help' for help.\n\nError: Got unexpected extra arguments (1 10)\nWith options you must name each value: uv run sum.py --num1=1 --num2=10.\nStray backslash: while demonstrating line continuation, the instructor typed uv run sum.py \\--num1=1 --num2=10 on a single line. It still printed 11, but the backslash did nothing useful there. The working version puts \\ at the end of each line, as in the block above.",
+    "crumbs": [
+      "Section 2",
+      "Dec 1 · Non-Interactive Python Scripts with `click`",
+      "Older prompt's notes",
+      "claude-opus-5-5"
+    ]
+  },
+  {
+    "objectID": "class-notes/2026-27/section-02/2026-12-01-lecture/notes-class-main--claude-opus-5-5.html",
+    "href": "class-notes/2026-27/section-02/2026-12-01-lecture/notes-class-main--claude-opus-5-5.html",
+    "title": "Non-Interactive Python Scripts with click",
+    "section": "",
+    "text": "Date: 2026-12-01\nInstructor: Daniel Chen\nDemo repository: 2026-12-01-scripts",
+    "crumbs": [
+      "Section 2",
+      "Dec 1 · Non-Interactive Python Scripts with `click`",
+      "Notes (claude-opus-5-5)"
+    ]
+  },
+  {
+    "objectID": "class-notes/2026-27/section-02/2026-12-01-lecture/notes-class-main--claude-opus-5-5.html#warm-up-a-new-repository-with-click-and-sum.py",
+    "href": "class-notes/2026-27/section-02/2026-12-01-lecture/notes-class-main--claude-opus-5-5.html#warm-up-a-new-repository-with-click-and-sum.py",
+    "title": "Non-Interactive Python Scripts with click",
+    "section": "1. Warm-up: a new repository with click and sum.py",
+    "text": "1. Warm-up: a new repository with click and sum.py\n00:02:30–00:06:45\n\nThe task: Students had a few minutes to create a repository called 2026-12-01-scripts. In it they created a Python virtual environment with the click package installed, and wrote a file sum.py containing a simple sum function.\nPurpose: The warm-up reviewed skills students should already have. The tiny file then became the running example for the rest of the class.\nPython module: Daniel noted that the technical term for a single .py file holding functions is a Python module.\nStarting point: He cloned the new repository into his git folder with git clone and moved into it with cd before building the environment.",
+    "crumbs": [
+      "Section 2",
+      "Dec 1 · Non-Interactive Python Scripts with `click`",
+      "Notes (claude-opus-5-5)"
+    ]
+  },
+  {
+    "objectID": "class-notes/2026-27/section-02/2026-12-01-lecture/notes-class-main--claude-opus-5-5.html#review-creating-the-environment-with-uv",
+    "href": "class-notes/2026-27/section-02/2026-12-01-lecture/notes-class-main--claude-opus-5-5.html#review-creating-the-environment-with-uv",
+    "title": "Non-Interactive Python Scripts with click",
+    "section": "2. Review: creating the environment with uv",
+    "text": "2. Review: creating the environment with uv\n00:06:45–00:09:57\n\nuv init --bare: This is the 521 way to start a project. The --bare flag creates fewer files; here it created only pyproject.toml. Daniel said you probably don’t need --bare in general.\nAdding a dependency by editing pyproject.toml: You can type click directly into the dependencies list.\n\nDaniel admitted he was taking a shortcut. You could and should pin the actual version. Without a version, you get whatever is latest at the moment you install.\nThe bracketed sections in pyproject.toml are called tables. A setting in the [tool.uv] table can make uv record explicit versions by default.\n\nuv add click: This edits pyproject.toml for you and looks up the current version. It wrote click&gt;=8.5.1. With the [tool.uv] setting, it would have written == instead of &gt;=.\nuv add also creates the environment: The output showed Creating virtual environment at: .venv. Steps don’t have to happen in a fixed order, but you should do them in a consistent order.\nuv sync: This is the command to document in your README for starting from scratch. It creates uv.lock and makes sure everything is installed and loaded properly.",
+    "crumbs": [
+      "Section 2",
+      "Dec 1 · Non-Interactive Python Scripts with `click`",
+      "Notes (claude-opus-5-5)"
+    ]
+  },
+  {
+    "objectID": "class-notes/2026-27/section-02/2026-12-01-lecture/notes-class-main--claude-opus-5-5.html#checking-the-active-environment-and-writing-sum.py",
+    "href": "class-notes/2026-27/section-02/2026-12-01-lecture/notes-class-main--claude-opus-5-5.html#checking-the-active-environment-and-writing-sum.py",
+    "title": "Non-Interactive Python Scripts with click",
+    "section": "3. Checking the active environment, and writing sum.py",
+    "text": "3. Checking the active environment, and writing sum.py\n00:09:57–00:12:05\n\nPositron doesn’t always pick the environment: Daniel opened the fresh repository with positron ., and no interpreter was turned on by default.\nVisual check: Make sure the interpreter path Positron shows points at the project’s environment. If it doesn’t, the Python you run is not running where you think it is.\nPrefix commands with uv: In the terminal, every Python command starts with uv (uv run ...) so it always uses the project environment.\nR projects: For the two groups using R, the .Rprofile file auto-activates the environment when R starts. Every language has some virtual-environment system, each slightly different. Whatever you use, make sure the environment you created is the one that loads.\nsum.py: The file defines sum(x, y), which returns x + y.",
+    "crumbs": [
+      "Section 2",
+      "Dec 1 · Non-Interactive Python Scripts with `click`",
+      "Notes (claude-opus-5-5)"
+    ]
+  },
+  {
+    "objectID": "class-notes/2026-27/section-02/2026-12-01-lecture/notes-class-main--claude-opus-5-5.html#why-pull-code-out-of-the-quarto-report-42.2-what-is-a-script",
+    "href": "class-notes/2026-27/section-02/2026-12-01-lecture/notes-class-main--claude-opus-5-5.html#why-pull-code-out-of-the-quarto-report-42.2-what-is-a-script",
+    "title": "Non-Interactive Python Scripts with click",
+    "section": "4. Why pull code out of the Quarto report (42.2 What is a script?)",
+    "text": "4. Why pull code out of the Quarto report (42.2 What is a script?)\n00:12:09–00:14:55\n\nThis week’s refactor: Right now each group has one large Quarto document with prose and code mixed together. This week you rip all the code out into separate scripts.\n\nDaniel reminded the class they had been told to keep the code simple because of this refactor. If your code is complicated, the refactor during exam week is harder.\n\nSmaller report: The report probably has as much code (and comments) as prose, yet it only needs about one table and one figure. Without the code, the document is shorter and easier to work in.\nEasier fixes: If a single figure or table needs adjusting, you go straight to the code that makes it.\nFewer merge conflicts: Even with a verbal agreement (“I do the code, you do the words”), people in one file still collide. Someone adds a newline, a comment or a typo fix. Separate files mean you don’t even look at parts you don’t need to touch.",
+    "crumbs": [
+      "Section 2",
+      "Dec 1 · Non-Interactive Python Scripts with `click`",
+      "Notes (claude-opus-5-5)"
+    ]
+  },
+  {
+    "objectID": "class-notes/2026-27/section-02/2026-12-01-lecture/notes-class-main--claude-opus-5-5.html#repl-versus-scripts-42.1-read-eval-print-loop-repl-framework-versus-scripts",
+    "href": "class-notes/2026-27/section-02/2026-12-01-lecture/notes-class-main--claude-opus-5-5.html#repl-versus-scripts-42.1-read-eval-print-loop-repl-framework-versus-scripts",
+    "title": "Non-Interactive Python Scripts with click",
+    "section": "5. REPL versus scripts (42.1 Read-eval-print-loop (REPL) framework versus scripts)",
+    "text": "5. REPL versus scripts (42.1 Read-eval-print-loop (REPL) framework versus scripts)\n00:14:55–00:19:26\n\nREPL (read-eval-print loop): This is how you have been exploring. You send a line with Shift/Ctrl/Cmd+Enter, the interpreter responds, and you repeat.\nScripts: You can step through a script interactively. Normally, though, you call the whole script and it runs top to bottom, like uv run quarto render does for the report.\nDemo: In the REPL, sum(1, 2) returned 3, the same way students call functions in their PrairieLearn exams. Running uv run sum.py in the terminal printed nothing until Daniel wrapped the call in print(). After that it printed 11 for sum(1, 10).\nThe goal: Every piece of report code becomes callable from the command line, either alongside other steps or off to the side. Each piece outputs just the table or image the report reads in.\nReusability: Next week the code becomes functions. Project code is tied to your dataset’s column names, but functions can gradually be made more general.\n\nExample: code that downloads a Kaggle dataset into the raw folder, maybe unzipping it, could become a function another group with an API key could reuse.",
+    "crumbs": [
+      "Section 2",
+      "Dec 1 · Non-Interactive Python Scripts with `click`",
+      "Notes (claude-opus-5-5)"
+    ]
+  },
+  {
+    "objectID": "class-notes/2026-27/section-02/2026-12-01-lecture/notes-class-main--claude-opus-5-5.html#where-scripts-meet-this-weeks-data-validation",
+    "href": "class-notes/2026-27/section-02/2026-12-01-lecture/notes-class-main--claude-opus-5-5.html#where-scripts-meet-this-weeks-data-validation",
+    "title": "Non-Interactive Python Scripts with click",
+    "section": "6. Where scripts meet this week’s data validation",
+    "text": "6. Where scripts meet this week’s data validation\n00:19:26–00:21:51\n\nThis week’s work: Pull the code out of Quarto and write ten data checks. Daniel has updated all the Python examples for data validation.\nOne file per check is possible: Checks happen at many points in an analysis: after loading, after cleaning, before and after model fitting. They don’t all happen at once.\nSeparate scripts give entry points: You can run them in any order, in parallel, or at the point in the pipeline where each belongs.\nCollaboration: Teammates can own different checks without colliding over who is responsible for what.\nReloading data is fine: Loading the same raw dataset in three different scripts (one checking the row count, one checking column names, and so on) is perfectly acceptable.",
+    "crumbs": [
+      "Section 2",
+      "Dec 1 · Non-Interactive Python Scripts with `click`",
+      "Notes (claude-opus-5-5)"
+    ]
+  },
+  {
+    "objectID": "class-notes/2026-27/section-02/2026-12-01-lecture/notes-class-main--claude-opus-5-5.html#scripts-that-take-inputs-and-the-link-to-dsci-524",
+    "href": "class-notes/2026-27/section-02/2026-12-01-lecture/notes-class-main--claude-opus-5-5.html#scripts-that-take-inputs-and-the-link-to-dsci-524",
+    "title": "Non-Interactive Python Scripts with click",
+    "section": "7. Scripts that take inputs, and the link to DSCI 524",
+    "text": "7. Scripts that take inputs, and the link to DSCI 524\n00:21:51–00:23:23\n\nTarget: A Python script you call directly from the command line and pass real inputs to.\nHonest caveat: Daniel’s own analyses are often so dataset-specific that he just runs everything top to bottom. Some of today’s material may not match how you’d work on every real project. The skill itself is still very useful.\nBridge to 524: The functions you refactor out of your report could in principle become a Python package. 524 (Python packaging) starts a fresh package rather than reusing this project, but the skills carry over.",
+    "crumbs": [
+      "Section 2",
+      "Dec 1 · Non-Interactive Python Scripts with `click`",
+      "Notes (claude-opus-5-5)"
+    ]
+  },
+  {
+    "objectID": "class-notes/2026-27/section-02/2026-12-01-lecture/notes-class-main--claude-opus-5-5.html#anatomy-of-a-python-script-44.1-example-python-script-organization",
+    "href": "class-notes/2026-27/section-02/2026-12-01-lecture/notes-class-main--claude-opus-5-5.html#anatomy-of-a-python-script-44.1-example-python-script-organization",
+    "title": "Non-Interactive Python Scripts with click",
+    "section": "8. Anatomy of a Python script (44.1 Example Python script organization)",
+    "text": "8. Anatomy of a Python script (44.1 Example Python script organization)\n00:23:23–00:27:26\n\nLayout: General documentation comes first, then imports, then custom functions, then command-line argument handling. The sum.py skeleton has comment headers # docs, # libraries, # custom functions, # command line arguments.\n\nDaniel likes his functions at the very top. The textbook’s ordering of these parts doesn’t matter much.\n\nImport order (PEP 8): Built-in standard-library modules come first, then installed third-party packages, then your own project modules. You don’t have to follow it. When you do, a reader can tell at a glance what needs installing and what lives only in the project.\nKeep imports minimal: An unused import misleads readers. If both pandas and polars are imported but only pandas is used, a reader starts hunting for why polars is there and wonders if they’re misreading the code.\nLinters flag unused imports: Daniel added import json to show this. The IDE underlined it as “imported but unused”. That is why VS Code’s Problems pane fills up. Static analysis tools check things like “is pd. used anywhere?” Treat the squiggle as a cue to delete the import.",
+    "crumbs": [
+      "Section 2",
+      "Dec 1 · Non-Interactive Python Scripts with `click`",
+      "Notes (claude-opus-5-5)"
+    ]
+  },
+  {
+    "objectID": "class-notes/2026-27/section-02/2026-12-01-lecture/notes-class-main--claude-opus-5-5.html#command-line-arguments-and-modules",
+    "href": "class-notes/2026-27/section-02/2026-12-01-lecture/notes-class-main--claude-opus-5-5.html#command-line-arguments-and-modules",
+    "title": "Non-Interactive Python Scripts with click",
+    "section": "9. Command-line arguments and modules",
+    "text": "9. Command-line arguments and modules\n00:27:26–00:29:17\n\nFamiliar idea: In cd something, something is a parameter passed to the shell command cd. You can now write Python files that take arbitrary inputs the same way.\nPersonal tooling example: Daniel keeps a file-renamer script that takes a folder of GoPro footage, splits each name on the dash and swaps the pieces so files sort properly.\nA scripts repository: You can keep a repository of small personal tools on your computer and run them with uv run plus whatever inputs they take. This is useful outside the course too.\nModule vs package: A module is like a package that is a single .py file. A package is the bigger thing you install. Daniel wasn’t sure of the library/package distinction and didn’t commit to it.",
+    "crumbs": [
+      "Section 2",
+      "Dec 1 · Non-Interactive Python Scripts with `click`",
+      "Notes (claude-opus-5-5)"
+    ]
+  },
+  {
+    "objectID": "class-notes/2026-27/section-02/2026-12-01-lecture/notes-class-main--claude-opus-5-5.html#the-if-__name__-__main__-guard-44.1-example-python-script-organization",
+    "href": "class-notes/2026-27/section-02/2026-12-01-lecture/notes-class-main--claude-opus-5-5.html#the-if-__name__-__main__-guard-44.1-example-python-script-organization",
+    "title": "Non-Interactive Python Scripts with click",
+    "section": "10. The if __name__ == \"__main__\": guard (44.1 Example Python script organization)",
+    "text": "10. The if __name__ == \"__main__\": guard (44.1 Example Python script organization)\n00:29:17–00:35:44\n\nThe pattern: Cleaned-up Python and command-line tools end with if __name__ == \"__main__\": calling a function named main(), so the file also needs a def main():.\nWhy it exists: A .py file can be both a script you run and a module of functions you import. Daniel made test.py containing import sum. Before the guard, importing it printed 11. It would be bizarre if import pandas as pd started doing work.\nWhat the guard does: It separates “run as a script” (uv run sum.py, top to bottom) from “imported”. Code under the guard runs only when the file is run directly. On import you just get the functions, and you can still call sum.main() explicitly.\nDual-purpose files: One file can offer functions for import and run an analysis when called directly.\nRestarting Python: After an edit, re-running import in the same session does not load the new code. Use Positron’s or VS Code’s restart button to turn the interpreter off and on.\n\nA built-in module can force a reimport, but it leaves temporary code in your script. Clicking restart is easier.\n\n\n\n[!WARNING]\nOnce a module is imported in a Python session, importing it again does not pick up your edits. Your bug fix appears not to work, and even a new print won’t show. Restart the interpreter. You will hit this a lot in DSCI 524.",
+    "crumbs": [
+      "Section 2",
+      "Dec 1 · Non-Interactive Python Scripts with `click`",
+      "Notes (claude-opus-5-5)"
+    ]
+  },
+  {
+    "objectID": "class-notes/2026-27/section-02/2026-12-01-lecture/notes-class-main--claude-opus-5-5.html#click-and-python-decorators-44.2-using-command-line-arguments-in-python",
+    "href": "class-notes/2026-27/section-02/2026-12-01-lecture/notes-class-main--claude-opus-5-5.html#click-and-python-decorators-44.2-using-command-line-arguments-in-python",
+    "title": "Non-Interactive Python Scripts with click",
+    "section": "11. click and Python decorators (44.2 Using command-line arguments in Python)",
+    "text": "11. click and Python decorators (44.2 Using command-line arguments in Python)\n00:35:44–00:41:52\n\nGoal: Run uv run sum.py 1 10 and get 11. In the project, the inputs will be things like a data path, a column name or an output location.\nclick: This is the package for parsing command-line arguments. There are many alternatives, but the course has settled on click. It’s imported with import click, which works because it’s in the environment.\nWhy main: main is what runs when the file is called from the terminal, so it receives the inputs instead of hardcoded values. The sum function stays importable and reusable. The name main is a convention from C.\nDecorator (@): @click.command() is a decorator. A decorator is an ordinary Python function (technically a callable) that takes a function as input and returns a modified version of it.\n\nWriting @click.command() above def main is equivalent to new_main = click.command()(main).\nYou don’t need to know how it modifies main. Someone has already written the command-line parsing for you.\nMemoization works the same way: a decorator wraps a function so it caches inputs and outputs, and looks up repeat calls instead of recomputing.\n\nReading order: Stacked decorators read top (outermost) to bottom. As with R’s pipe versus nested calls, you don’t have to read inside out.",
+    "crumbs": [
+      "Section 2",
+      "Dec 1 · Non-Interactive Python Scripts with `click`",
+      "Notes (claude-opus-5-5)"
+    ]
+  },
+  {
+    "objectID": "class-notes/2026-27/section-02/2026-12-01-lecture/notes-class-main--claude-opus-5-5.html#positional-arguments-with-click.argument",
+    "href": "class-notes/2026-27/section-02/2026-12-01-lecture/notes-class-main--claude-opus-5-5.html#positional-arguments-with-click.argument",
+    "title": "Non-Interactive Python Scripts with click",
+    "section": "12. Positional arguments with @click.argument",
+    "text": "12. Positional arguments with @click.argument\n00:41:52–00:45:19\n\nDeclaring inputs: Under @click.command(), add @click.argument('num1', type=int) and @click.argument('num2', type=int). Each one maps a user input to an internal variable name.\ntype=int: This tells click to expect an integer.\nPosition matters: The first value on the command line becomes num1 and the second num2, like indexing [0] and [1] into the argument list.\nThe function must take the parameters: The demo failed with TypeError: main() got an unexpected keyword argument 'num1' until def main(num1, num2): accepted them. After that, uv run sum.py 1 10 printed 11.\nProject application: One script might download the data from a fixed URL. The next might take the path to the raw file and clean it.\nGranularity: You don’t need one tiny function per operation. A block of 50 lines of cleaning code can be one function in this class. Just make each block one function. You aren’t writing a package here.",
+    "crumbs": [
+      "Section 2",
+      "Dec 1 · Non-Interactive Python Scripts with `click`",
+      "Notes (claude-opus-5-5)"
+    ]
+  },
+  {
+    "objectID": "class-notes/2026-27/section-02/2026-12-01-lecture/notes-class-main--claude-opus-5-5.html#named-options-and-multi-line-commands-44.3-positional-arguments-vs-options-in-python",
+    "href": "class-notes/2026-27/section-02/2026-12-01-lecture/notes-class-main--claude-opus-5-5.html#named-options-and-multi-line-commands-44.3-positional-arguments-vs-options-in-python",
+    "title": "Non-Interactive Python Scripts with click",
+    "section": "13. Named options and multi-line commands (44.3 Positional arguments vs options in Python)",
+    "text": "13. Named options and multi-line commands (44.3 Positional arguments vs options in Python)\n00:45:19–00:50:26\n\nOptions are like kwargs: Some people write every Python call with keyword arguments for clarity. Daniel does this himself, and prefers named command-line options for his own scripts.\nSwitching: Replace click.argument with click.option and add a -- prefix: @click.option('--num1', type=int). Everything else stays the same. See the final sum.py.\nCalling it: uv run sum.py --num1=1 --num2=10 returns 11. The old positional call now fails with “Got unexpected extra arguments”.\nWhy labels help: With several paths, --input=... and --output=... tell a teammate (or you, a day later) what each value is. Named commands are easy to paste into a README.\nBackslash line continuation: Normally Bash runs a command at each newline. A trailing \\ says the command continues on the next line. This is common in READMEs and long docker run commands, with one parameter per line so long paths stay readable. Python has no equivalent.\nThis week’s bulk: Using click.argument/click.option is the main part of this week’s work.",
+    "crumbs": [
+      "Section 2",
+      "Dec 1 · Non-Interactive Python Scripts with `click`",
+      "Notes (claude-opus-5-5)"
+    ]
+  },
+  {
+    "objectID": "class-notes/2026-27/section-02/2026-12-01-lecture/notes-class-main--claude-opus-5-5.html#how-to-split-up-the-data-validation-checks",
+    "href": "class-notes/2026-27/section-02/2026-12-01-lecture/notes-class-main--claude-opus-5-5.html#how-to-split-up-the-data-validation-checks",
+    "title": "Non-Interactive Python Scripts with click",
+    "section": "14. How to split up the data validation checks",
+    "text": "14. How to split up the data validation checks\n00:51:31–00:55:09\n\nFunctions now: You may turn your scripts into functions this week. Next week asks for that anyway.\nA spectrum: Options range from one validation script doing everything (as in the given example), to a few scripts, to one file per check. All are valid.\nWhat changes is when checks can run: Suppose you know there are duplicates and you drop them during cleaning. A single all-in-one script must run after the whole analysis. Separate files let you run each check right after the step it checks.\nFail fast: If an analysis takes a day (a neural net, say), you don’t want to discover at the end that duplicates weren’t dropped, or that the toy example dataset was loaded. You’ll appreciate this in capstone.\nMiddle ground: Two files, one before cleaning and one after, works. One file is easiest, but harder to collaborate on. One file per person per check splits the work cleanly.",
+    "crumbs": [
+      "Section 2",
+      "Dec 1 · Non-Interactive Python Scripts with `click`",
+      "Notes (claude-opus-5-5)"
+    ]
+  },
+  {
+    "objectID": "class-notes/2026-27/section-02/2026-12-01-lecture/notes-class-main--claude-opus-5-5.html#saving-intermediate-objects-44.4-saving-model-objects",
+    "href": "class-notes/2026-27/section-02/2026-12-01-lecture/notes-class-main--claude-opus-5-5.html#saving-intermediate-objects-44.4-saving-model-objects",
+    "title": "Non-Interactive Python Scripts with click",
+    "section": "15. Saving intermediate objects (44.4 Saving model objects)",
+    "text": "15. Saving intermediate objects (44.4 Saving model objects)\n00:55:09–01:01:24\n\nSave after each milestone step: Here “milestone” means a step in the analysis, not a course milestone. Save the result, and have the next step read it back in. If a model takes an hour to fit, you don’t want to refit it to fix a typo in a figure.\nModel objects: Save scikit-learn models with pickle, or with joblib (documented by scikit-learn). In R, use .RDS files with saveRDS/readRDS. These are language-specific object formats.\nTabular data: In this class you’ll likely read a CSV, clean it, write a clean CSV, and read that back before fitting. CSV is the most flexible format for tables. Pickle is faster in Python. Parquet is fast and works across languages.\nCross-language workflows: Daniel thinks in ggplot2. He often cleans data in one language, saves it as CSV, a database or parquet, and loads it in R just for plotting.\nFolder structure: This is why milestone 1 asked for data/raw (or original) and final folders. Add an intermediate folder if needed.\nRerunning overwrites: Rerunning a script rewrites its output file. If that’s a problem, check whether the file exists first, or add a date to the name. Intermediate files should usually be git-ignored so they stay on your computer.\nParallel work: Separate outputs let separate scripts run at the same time, for example a glm.py and a tree.py in two terminals reading the data each model needs.",
+    "crumbs": [
+      "Section 2",
+      "Dec 1 · Non-Interactive Python Scripts with `click`",
+      "Notes (claude-opus-5-5)"
+    ]
+  },
+  {
+    "objectID": "class-notes/2026-27/section-02/2026-12-01-lecture/notes-class-main--claude-opus-5-5.html#one-script-per-figure-or-table-and-choosing-file-formats-42.3-saving-objects-from-scripts",
+    "href": "class-notes/2026-27/section-02/2026-12-01-lecture/notes-class-main--claude-opus-5-5.html#one-script-per-figure-or-table-and-choosing-file-formats-42.3-saving-objects-from-scripts",
+    "title": "Non-Interactive Python Scripts with click",
+    "section": "16. One script per figure or table, and choosing file formats (42.3 Saving objects from scripts)",
+    "text": "16. One script per figure or table, and choosing file formats (42.3 Saving objects from scripts)\n01:01:24–01:05:22\n\nSelf-contained artifact scripts: Daniel gives each big figure or table its own script. That script first loads the saved data it needs, then builds the artifact.\nEasy edits: A font that’s too small or a title that must change after new findings is fixed in one file, without rerunning the analysis (assuming the data hasn’t changed).\nParallel teamwork: Someone can polish a figure to match a colour or brand guideline without touching other code. Table theming code, such as great_tables, can easily run to hundreds of lines.\nCSV pitfalls: Text containing commas can be misread as extra fields, so Daniel has used tab-separated files. User-generated text with newlines breaks CSVs, because each line is supposed to be a row. CSV parsing is hard, which is why read_csv has so many options.\nExcel as a workaround: Daniel has saved messy human text to Excel files he never opens in Excel, because Excel keeps contents inside a cell. Choose the format to suit the data.\n\n\n[!WARNING]\nCSV is common but fragile. Embedded commas or newline characters in text can split rows and cause read problems. Consider tab-separated, Excel or other formats for user-generated text.",
+    "crumbs": [
+      "Section 2",
+      "Dec 1 · Non-Interactive Python Scripts with `click`",
+      "Notes (claude-opus-5-5)"
+    ]
+  },
+  {
+    "objectID": "class-notes/2026-27/section-02/2026-12-01-lecture/notes-class-main--claude-opus-5-5.html#configuration-files-42.4-configuration-files",
+    "href": "class-notes/2026-27/section-02/2026-12-01-lecture/notes-class-main--claude-opus-5-5.html#configuration-files-42.4-configuration-files",
+    "title": "Non-Interactive Python Scripts with click",
+    "section": "17. Configuration files (42.4 Configuration files)",
+    "text": "17. Configuration files (42.4 Configuration files)\n01:05:22–01:07:58\n\nIdea: Put a project’s settings in your own config.yml and read them in with a YAML package. See also 44.5 Reading configuration files in Python.\nTypical use: Model hyperparameters, such as setting max iterations to 50.\nThe cue: If you find yourself editing a script just to tweak numbers, you probably want a configuration file. It makes values easy to change and easy for others to see, much like settings in a Quarto YAML file.\nDaniel’s example: He has used a config file to list the models to fit, for example a tree entry with tree parameters and a glm entry with GLM parameters. The code handles the rest. A colleague reads the config instead of thousands of lines of fitting code.\nOptional: Daniel hasn’t seen a group use one in recent years. It’s available if it suits your project, not required.",
+    "crumbs": [
+      "Section 2",
+      "Dec 1 · Non-Interactive Python Scripts with `click`",
+      "Notes (claude-opus-5-5)"
+    ]
+  },
+  {
+    "objectID": "class-notes/2026-27/section-02/2026-12-01-lecture/notes-class-main--claude-opus-5-5.html#the-report-should-only-read-saved-outputs",
+    "href": "class-notes/2026-27/section-02/2026-12-01-lecture/notes-class-main--claude-opus-5-5.html#the-report-should-only-read-saved-outputs",
+    "title": "Non-Interactive Python Scripts with click",
+    "section": "18. The report should only read saved outputs",
+    "text": "18. The report should only read saved outputs\n01:07:58–01:11:48\n\nReview: In 521 you added figures and inline code to Quarto. Code chunks may use fig-cap for captions and a label for cross-references. Cross-references come next class.\nAfter refactoring: Your scripts save every figure and table. The report includes images with Markdown, HTML or Quarto image syntax, and contains no analysis code.\nFast re-renders: Fixing a typo should take seconds to re-render because little or no code runs. If the analysis took an hour, you wouldn’t want to wait an hour for a typo. Disk space is cheap, so save things.\nAllowed exceptions: Loading a dataset for an inline calculation is fine. Writing table-prettifying code such as great_tables in the report is fine. Refitting a model to get a confusion matrix is not.\nPresentations too: Separate heavy computation from slides, or keep the computation in them fast.",
+    "crumbs": [
+      "Section 2",
+      "Dec 1 · Non-Interactive Python Scripts with `click`",
+      "Notes (claude-opus-5-5)"
+    ]
+  },
+  {
+    "objectID": "class-notes/2026-27/section-02/2026-12-01-lecture/notes-class-main--claude-opus-5-5.html#table-packages-and-updating-the-readme",
+    "href": "class-notes/2026-27/section-02/2026-12-01-lecture/notes-class-main--claude-opus-5-5.html#table-packages-and-updating-the-readme",
+    "title": "Non-Interactive Python Scripts with click",
+    "section": "19. Table packages and updating the README",
+    "text": "19. Table packages and updating the README\n01:11:48–01:16:24\n\nTable packages: In Python, great_tables (installed as great-tables). In R, gt or kable. They turn a data frame into a polished static table. Daniel noted the textbook’s table material is out of date.\n\nAside: Rich, who wrote gt, topped Hacker News when Great Tables for Python came out, thanks to a long essay on the history and philosophy of tables.\n\nThis week’s checklist: Do the data validation work from last week’s lecture. Pandera, Pointblank or any mix of packages is fine, as long as all the checks are covered, in one file or many.\nREADME must change: A single uv run quarto render ... will no longer work, because the code that produced the report’s inputs has moved. Instructions become a sequence: uv run get_data.py, uv run clean_data.py, uv run analyze_data.py, then uv run quarto render on the report.\nHow to test it: Make a fresh clone, copy and paste the README commands, and confirm the report still renders.\nThe output shouldn’t change: The report should be essentially the same as before, perhaps prettier. You’re only refactoring, for collaboration, smaller fixes and reproducibility.\n\n\n[!WARNING]\nOnce your code moves out of the report, uv run quarto render on its own will fail. Keep the README’s run instructions current, and verify them from a fresh clone.",
+    "crumbs": [
+      "Section 2",
+      "Dec 1 · Non-Interactive Python Scripts with `click`",
+      "Notes (claude-opus-5-5)"
+    ]
+  },
+  {
+    "objectID": "class-notes/2026-27/section-02/2026-12-01-lecture/notes-class-main--claude-opus-5-5.html#cloning-the-demo-repository-and-building-the-environment",
+    "href": "class-notes/2026-27/section-02/2026-12-01-lecture/notes-class-main--claude-opus-5-5.html#cloning-the-demo-repository-and-building-the-environment",
+    "title": "Non-Interactive Python Scripts with click",
+    "section": "Cloning the demo repository and building the environment",
+    "text": "Cloning the demo repository and building the environment\ngit clone git@github.com:chendaniely/2026-12-01-scripts.git\ncd 2026-12-01-scripts\nuv init --bare        # creates only pyproject.toml\nls                    # LICENSE  pyproject.toml  README.md\npositron .            # open the project in Positron\nuv add click          # adds click to pyproject.toml, creates .venv\nuv sync               # sync the environment; writes uv.lock\nls                    # now also uv.lock\nuv add click reported Creating virtual environment at: .venv and + click==8.5.1, and wrote click&gt;=8.5.1 into pyproject.toml.",
+    "crumbs": [
+      "Section 2",
+      "Dec 1 · Non-Interactive Python Scripts with `click`",
+      "Notes (claude-opus-5-5)"
+    ]
+  },
+  {
+    "objectID": "class-notes/2026-27/section-02/2026-12-01-lecture/notes-class-main--claude-opus-5-5.html#running-sum.py-as-a-script",
+    "href": "class-notes/2026-27/section-02/2026-12-01-lecture/notes-class-main--claude-opus-5-5.html#running-sum.py-as-a-script",
+    "title": "Non-Interactive Python Scripts with click",
+    "section": "Running sum.py as a script",
+    "text": "Running sum.py as a script\nuv run sum.py         # no output: the result wasn't printed\nuv run sum.py         # 11, after wrapping the call in print()",
+    "crumbs": [
+      "Section 2",
+      "Dec 1 · Non-Interactive Python Scripts with `click`",
+      "Notes (claude-opus-5-5)"
+    ]
+  },
+  {
+    "objectID": "class-notes/2026-27/section-02/2026-12-01-lecture/notes-class-main--claude-opus-5-5.html#positional-arguments-with-click.argument-1",
+    "href": "class-notes/2026-27/section-02/2026-12-01-lecture/notes-class-main--claude-opus-5-5.html#positional-arguments-with-click.argument-1",
+    "title": "Non-Interactive Python Scripts with click",
+    "section": "Positional arguments with click.argument",
+    "text": "Positional arguments with click.argument\nuv run sum.py 1 10    # 11, once main(num1, num2) took the parameters",
+    "crumbs": [
+      "Section 2",
+      "Dec 1 · Non-Interactive Python Scripts with `click`",
+      "Notes (claude-opus-5-5)"
+    ]
+  },
+  {
+    "objectID": "class-notes/2026-27/section-02/2026-12-01-lecture/notes-class-main--claude-opus-5-5.html#named-options-with-click.option-over-several-lines",
+    "href": "class-notes/2026-27/section-02/2026-12-01-lecture/notes-class-main--claude-opus-5-5.html#named-options-with-click.option-over-several-lines",
+    "title": "Non-Interactive Python Scripts with click",
+    "section": "Named options with click.option, over several lines",
+    "text": "Named options with click.option, over several lines\nuv run sum.py --num1=1 --num2=10\nuv run sum.py \\\n    --num1=1 \\\n    --num2=10         # same command split with backslashes; prints 11\nThe final code is in sum.py, committed as “code from class” (commits).",
+    "crumbs": [
+      "Section 2",
+      "Dec 1 · Non-Interactive Python Scripts with `click`",
+      "Notes (claude-opus-5-5)"
+    ]
+  },
+  {
+    "objectID": "class-notes/2026-27/section-02/2026-12-01-lecture/notes-class-main--claude-opus-5-5.html#what-went-wrong-live",
+    "href": "class-notes/2026-27/section-02/2026-12-01-lecture/notes-class-main--claude-opus-5-5.html#what-went-wrong-live",
+    "title": "Non-Interactive Python Scripts with click",
+    "section": "What went wrong live",
+    "text": "What went wrong live\n\nNothing printed: The first uv run sum.py produced no output because a script only shows what it explicitly prints. Wrapping the call in print() gave 11.\nNameError before click was wired up: main used num1 before anything defined it, both with and without command-line values:\n    print(sum(num1, num2))\n              ^^^^\nNameError: name 'num1' is not defined\nAdding the click decorators addressed where the values come from.\nTypeError from click: With the decorators in place but main still taking no parameters, click couldn’t pass the values in:\nTypeError: main() got an unexpected keyword argument 'num1'\nChanging the definition to def main(num1, num2): fixed it, and uv run sum.py 1 10 printed 11.\nPositional call after switching to options: Once the arguments became --num1/--num2 options, the old call failed:\nUsage: sum.py [OPTIONS]\nTry 'sum.py --help' for help.\n\nError: Got unexpected extra arguments (1 10)\nOptions must be named on the command line: uv run sum.py --num1=1 --num2=10.\nStray backslash: The first attempt at a multi-line command came out as uv run sum.py \\--num1=1 --num2=10 on one line. It still printed 11, and the next attempt put each option on its own line.",
+    "crumbs": [
+      "Section 2",
+      "Dec 1 · Non-Interactive Python Scripts with `click`",
+      "Notes (claude-opus-5-5)"
     ]
   }
 ]
