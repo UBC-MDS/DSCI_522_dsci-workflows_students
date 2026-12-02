@@ -131,10 +131,6 @@ The Docker material explains how containers provide stable, shareable computing 
   - In the next class, students will set up a container for the language they use (R or Python), install Quarto and project packages, and configure the environment so the analysis can run locally and inside the container. Copy-and-paste setup instructions will be provided. The lecture also mentioned an “RM setup” placeholder for installing, snapshotting, and loading packages.
   - Container material will continue in the next class, including connecting multiple containers. No container work is required for this week’s lab assignment.
 
-### 7. Brief event discussion
-
-A participant mentioned a tentative event scheduled for Saturday, November 21, and Sunday, November 22, 2026, and considered attending or filling a slot at the last minute. The discussion referred to image recognition and an idea of reproducing published medical research before attempting a more complex version, with the goal of experimenting with tools and seeing what produced results. Attendance plans and event details were not confirmed.
-
 ## Questions
 
 - [Insert Question/Confusion]
