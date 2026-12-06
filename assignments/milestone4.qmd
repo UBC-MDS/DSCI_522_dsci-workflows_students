@@ -72,7 +72,7 @@ It replaces the list of commands in your `README`. It needs:
 -   **real file targets** for the other steps, with their dependencies (the input data and the script),
     so Make only reruns the command when the input data or scripts have changed.
     The report's rule depends on the `.qmd` and every figure and table it shows.
-    Only `all`, `clean`, `publish` and similar group names may be [phony]{.term tabindex="0" data-tip="A phony target is a name for a group of steps, not a file Make creates. You list it under .PHONY so Make always runs it, even if a file with that name exists. In this milestone, all, clean and publish can be phony; the other targets must be real files."}.
+    Only `all`, `clean`, `publish` and similar group names may be [phony]{.term tabindex="0" data-tip="A phony target is a name for a group of steps, not a file Make creates. You list it under .PHONY so Make always runs it, even if a file with that name exists. In this milestone, all, clean and publish can be phony; the other targets must be real files."}: list them under `.PHONY`.
 -   comments that explain each rule, and a `README` section that says how to make use of this Makefile.
 
 Make runs inside your container, so write each command in the Makefile the same way you type it in the container,
@@ -140,6 +140,8 @@ or that you would reuse in another project.
 3.  **Use them in your scripts** with `import` (Python) or `source()` (R).
 4.  **Write tests in `tests/`** with [`pytest`](https://docs.pytest.org/) (Python)
     or [`testthat`](https://testthat.r-lib.org/) (R).
+    **For each function, write at least 2 tests for normal cases, 1 for an edge case and 1 for an error**
+    (wrong input that should stop the function).
     Add the test package to your environment as in [Milestone 3](milestone3.qmd#update-your-environment),
     and say in your `README` how to run the tests in the container.
 
@@ -170,10 +172,11 @@ Python only looks for `src` in the folder you start it from.
 ::: {.callout-tip collapse="true"}
 ## How your functions are marked
 
--   **Quality:** each function does one thing, and returns a value unless it is meant to write a file or plot.
+-   **Quality:** each function does one thing, returns a value unless it is meant to write a file or plot,
+    and stops with a clear error message when its input is wrong.
 -   **Usability and readability:** clear names and arguments; [black](https://black.readthedocs.io/en/stable/the_black_code_style/index.html) (Python) or [tidyverse](https://style.tidyverse.org/) (R) style.
 -   **Documentation:** a docstring (Python) or roxygen comment (R) saying what it does, its arguments and what it returns.
--   **Tests:** they cover expected cases, edge cases and errors.
+-   **Tests:** at least 2 normal cases, 1 edge case and 1 error case per function.
 
 More functions than the minimum are welcome, but each one is held to these standards.
 :::
@@ -252,6 +255,7 @@ then replace the script-by-script commands from Milestone 3 with:
 - [ ] From a fresh clone, `make all` in the container runs everything and updates `docs/index.html`
 - [ ] Running `make all` a second time does nothing; `make clean` removes everything the pipeline made
 - [ ] At least one tested function per team member, in `src/` or `R/`, used by your scripts
+- [ ] Each function has at least 2 normal-case tests, 1 edge-case test and 1 error test
 - [ ] All tests pass in the container
 - [ ] The rendered report shows no code and every item in the polish list above is done
 - [ ] `CHANGELOG.md` lists every fix from TA and peer review feedback (at least one peer review item per team member), each with a link
