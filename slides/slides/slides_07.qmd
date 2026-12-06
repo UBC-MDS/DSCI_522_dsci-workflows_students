@@ -21,7 +21,7 @@ format:
 resources:
   - assets/helper.js
 title-slide-attributes:
-  data-notes: "[1] iClicker Cloud open<br>[2] Encourage questions: if one student has a question, likely others do too.<br>[3] Connect my logitech highlighter<br>[4] Connect my writing notepad to the laptop<br>[5] Before class, at home (takes a few minutes, not on classroom wifi): docker pull --platform linux/amd64 skysheng7/ia4:62faa96<br>[6] Before class: check that my GitHub account has no repository called data_analysis_pipeline_practice yet (pick another name if it does)"
+  data-notes: "[1] iClicker Cloud open<br>[2] Encourage questions: if one student has a question, likely others do too.<br>[3] Connect my logitech highlighter<br>[4] Connect my writing notepad to the laptop<br>[5] Before class, at home (takes a few minutes, not on classroom wifi): clone https://github.com/UBC-MDS/DSCI_522_dsci-workflows_ia4_template, cd into it and run docker compose pull<br>[6] Before class: check that my GitHub account has no repository called data_analysis_pipeline_practice yet (pick another name if it does)"
 ---
 
 
@@ -100,24 +100,24 @@ Link back to M3: the README documents how to run each script, in sequence. Let t
 
 ## Demo: count the words in a book {style="font-size: 0.9em;"}
 
-- Template: [skysheng7/ia4](https://github.com/skysheng7/ia4) (the same one you will use for Individual Assignment 4)
+- Template: [DSCI_522_dsci-workflows_ia4_template](https://github.com/UBC-MDS/DSCI_522_dsci-workflows_ia4_template) (the same one you will use for Individual Assignment 4)
 - `scripts/wordcount.py`: reads a book, counts the words, saves a data file
 - `scripts/plotcount.py`: reads that data file, plots the 10 most common words
 - Textbook: [Introduction to data analysis pipelines](https://ubc-dsci.github.io/reproducible-and-trustworthy-workflows-for-data-science/lectures/pipelines-scripts.html)
 
 ::: {.notes}
-Browser and terminal, step by step (tested with image skysheng7/ia4:62faa96):
+Browser and terminal, step by step (the image tag is in the template's docker-compose.yml):
 
-1. Browser: open https://github.com/skysheng7/ia4, click **Use this template** > **Create a new repository**. Owner: my own account. Name: `data_analysis_pipeline_practice`. **Public**. Click **Create repository**.
+1. Browser: open https://github.com/UBC-MDS/DSCI_522_dsci-workflows_ia4_template, click **Use this template** > **Create a new repository**. Owner: my own account. Name: `data_analysis_pipeline_practice`. **Public**. Click **Create repository**.
 2. Click the green **Code** button, copy the URL. Terminal: `git clone <repository_url>`, then `cd data_analysis_pipeline_practice`.
-3. Docker Desktop is running. `docker compose run --rm ia4` → the prompt changes to `(ia4) root@...:/workspace#`. We are inside the container.
+3. Docker Desktop is running. `docker compose run --rm ia4` → the prompt changes to `root@...:/workspace#`. We are inside the container.
 4. `python scripts/wordcount.py --input_file=data/isles.txt --output_file=results/isles.dat` → prints nothing. That is fine, it wrote a file.
 5. `head -n 5 results/isles.dat` → `the 3822 6.73...` first: word, count, percentage.
 6. `python scripts/plotcount.py --input_file=results/isles.dat --output_file=results/figure/isles.png` → open `results/figure/isles.png` in Finder or the editor: it is on my laptop, because the folder is mounted.
 
 Point out: the output of step 4 is the input of step 6. That is the pipeline.
 
-If it says `No module named 'pandas'`: you are not in the interactive terminal. Run `docker compose run --rm ia4` again and type the commands there.
+If it says `No module named 'pandas'` or `make: command not found`: the command ran on my laptop, not in the container. Run `docker compose run --rm ia4` and type the commands there.
 :::
 
 ## Commands we ran in class: one book {style="font-size: 0.85em;"}
