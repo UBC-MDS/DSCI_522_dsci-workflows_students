@@ -203,7 +203,7 @@
   <div class="reveal">
     <div class="slides">
 
-<section id="title-slide" data-notes="[1] iClicker Cloud open<br>[2] Encourage questions: if one student has a question, likely others do too.<br>[3] Connect my logitech highlighter<br>[4] Connect my writing notepad to the laptop<br>[5] Before class, at home (takes a few minutes, not on classroom wifi): docker pull –platform linux/amd64 skysheng7/ia4:62faa96<br>[6] Before class: check that my GitHub account has no repository called data_analysis_pipeline_practice yet (pick another name if it does)" class="quarto-title-block center">
+<section id="title-slide" data-notes="[1] iClicker Cloud open<br>[2] Encourage questions: if one student has a question, likely others do too.<br>[3] Connect my logitech highlighter<br>[4] Connect my writing notepad to the laptop<br>[5] Before class, at home (takes a few minutes, not on classroom wifi): clone https://github.com/UBC-MDS/DSCI_522_dsci-workflows_ia4_template, cd into it and run docker compose pull<br>[6] Before class: check that my GitHub account has no repository called data_analysis_pipeline_practice yet (pick another name if it does)" class="quarto-title-block center">
   <h1 class="title">DSCI 522 Lecture 7</h1>
   <p class="subtitle">Data Analysis Pipeline and GNU Make</p>
 
@@ -299,23 +299,23 @@ Sky Sheng
 <section id="demo-count-the-words-in-a-book" class="slide level2 scrollable" style="font-size: 0.9em;">
 <h2>Demo: count the words in a book</h2>
 <ul>
-<li>Template: <a href="https://github.com/skysheng7/ia4">skysheng7/ia4</a> (the same one you will use for Individual Assignment 4)</li>
+<li>Template: <a href="https://github.com/UBC-MDS/DSCI_522_dsci-workflows_ia4_template">DSCI_522_dsci-workflows_ia4_template</a> (the same one you will use for Individual Assignment 4)</li>
 <li><code>scripts/wordcount.py</code>: reads a book, counts the words, saves a data file</li>
 <li><code>scripts/plotcount.py</code>: reads that data file, plots the 10 most common words</li>
 <li>Textbook: <a href="https://ubc-dsci.github.io/reproducible-and-trustworthy-workflows-for-data-science/lectures/pipelines-scripts.html">Introduction to data analysis pipelines</a></li>
 </ul>
 <aside class="notes">
-<p>Browser and terminal, step by step (tested with image skysheng7/ia4:62faa96):</p>
+<p>Browser and terminal, step by step (the image tag is in the template’s docker-compose.yml):</p>
 <ol type="1">
-<li>Browser: open https://github.com/skysheng7/ia4, click <strong>Use this template</strong> &gt; <strong>Create a new repository</strong>. Owner: my own account. Name: <code>data_analysis_pipeline_practice</code>. <strong>Public</strong>. Click <strong>Create repository</strong>.</li>
+<li>Browser: open https://github.com/UBC-MDS/DSCI_522_dsci-workflows_ia4_template, click <strong>Use this template</strong> &gt; <strong>Create a new repository</strong>. Owner: my own account. Name: <code>data_analysis_pipeline_practice</code>. <strong>Public</strong>. Click <strong>Create repository</strong>.</li>
 <li>Click the green <strong>Code</strong> button, copy the URL. Terminal: <code>git clone &lt;repository_url&gt;</code>, then <code>cd data_analysis_pipeline_practice</code>.</li>
-<li>Docker Desktop is running. <code>docker compose run --rm ia4</code> → the prompt changes to <code>(ia4) root@...:/workspace#</code>. We are inside the container.</li>
+<li>Docker Desktop is running. <code>docker compose run --rm ia4</code> → the prompt changes to <code>root@...:/workspace#</code>. We are inside the container.</li>
 <li><code>python scripts/wordcount.py --input_file=data/isles.txt --output_file=results/isles.dat</code> → prints nothing. That is fine, it wrote a file.</li>
 <li><code>head -n 5 results/isles.dat</code> → <code>the 3822 6.73...</code> first: word, count, percentage.</li>
 <li><code>python scripts/plotcount.py --input_file=results/isles.dat --output_file=results/figure/isles.png</code> → open <code>results/figure/isles.png</code> in Finder or the editor: it is on my laptop, because the folder is mounted.</li>
 </ol>
 <p>Point out: the output of step 4 is the input of step 6. That is the pipeline.</p>
-<p>If it says <code>No module named 'pandas'</code>: you are not in the interactive terminal. Run <code>docker compose run --rm ia4</code> again and type the commands there.</p>
+<p>If it says <code>No module named 'pandas'</code> or <code>make: command not found</code>: the command ran on my laptop, not in the container. Run <code>docker compose run --rm ia4</code> and type the commands there.</p>
 <style type="text/css">
         span.MJX_Assistive_MathML {
           position:absolute!important;
