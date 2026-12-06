@@ -2,111 +2,220 @@
 title: "Individual assignment 4"
 format:
   html:
+    preserve-tabs: true   # keep the TABs in Makefile code, so copied rules work
     toc: true
 ---
 
 ## Summary
 
-This assignment is hands-on practice with GNU Make, which you will use to run your project's analysis.
+This assignment is hands-on practice with [GNU Make]{.term tabindex="0" data-tip="GNU Make (or just Make) is a program that runs the steps of a project for you. You write each step in a file called Makefile: the file it makes, the files it needs, and the command that makes it. Make then reruns only the steps whose files changed, so you never rerun the whole analysis by hand. Here it replaces runall.sh."}, which you will use to run your project's analysis in Milestone 4.
 You get a project that runs every step with one script, `runall.sh`.
 You replace that script with a `Makefile`: a smarter [data analysis pipeline]{.term tabindex="0" data-tip="A pipeline is the chain of steps that turns raw data into results (download, clean, analyse, plot, report), where each step uses the output of the one before. GNU Make runs the steps in order, and only reruns a step when something it depends on has changed."}
 that only reruns the steps whose inputs changed.
 
 - [ ] Copy the template repository and run `bash runall.sh` once to see what it does
-- [ ] Write a `Makefile` where `make all` does the same job as `bash runall.sh`
+- [ ] Write a `Makefile` where `make all` does the same job as `bash runall.sh` ([step by step below](#step-by-step))
 - [ ] Add `make clean`, which puts the repository back the way you found it
-- [ ] Push to GitHub
+- [ ] Test it, then push the `Makefile` to GitHub
 
 ::: {.callout-tip collapse="true"}
 ## Readings for this assignment
 
 -   Textbook: [Data analysis pipelines with GNU Make](https://ubc-dsci.github.io/reproducible-and-trustworthy-workflows-for-data-science/lectures/pipelines-make.html)
--   [Makefile cheatsheet](../cheatsheets/makefile.qmd): rule syntax, and the code we ran in class for this assignment
+-   [Makefile cheatsheet](../cheatsheets/makefile.qmd): the commands and syntax at a glance
 :::
 
 ## Instructions
 
 1.  **Make the repository.**
-    Open [the template repository](https://github.com/skysheng7/ia4),
+    Open the [template repository](https://github.com/UBC-MDS/DSCI_522_dsci-workflows_ia4_template),
     click **Use this template** \> **Create a new repository**,
-    and make a **public** repository under your personal account named `data_analysis_pipeline_practice`.
+    and make a **public** repository under your personal account (not under UBC-MDS) named `data_analysis_pipeline_practice`.
     Clone it and `cd` into it.
 
+    ::: {.callout-tip collapse="true"}
+    ## Show me where to click
+
+    On the template page, click **Use this template** \> **Create a new repository**
+    (the screenshots show the IA3 template, but the buttons are the same):
+
+    ![](images/ia3-1.png)
+
+    Pick your own account as the **Owner**, name it `data_analysis_pipeline_practice`, and keep it **Public**:
+
+    ![](images/ia3-2.png){width=80%}
+
+    Then clone it:
+
+    ```bash
+    git clone <repository_url>
+    cd data_analysis_pipeline_practice
+    ```
+    :::
+
 2.  **Start the container and run the script.**
-    Open Docker Desktop, then start a terminal inside the container and run `bash runall.sh` (commands below).
-    Look at what it makes in `results/` and `report/`, then run `git status` to see which files are new.
+    Open Docker Desktop, then open a terminal inside the container with `docker compose run --rm ia4`
+    ([commands below](#commands-to-run)). It has Python, Quarto and Make installed.
+    Run `bash runall.sh`, then `git status` to see which files are new:
+    these are the files your `Makefile` must make, and `make clean` must delete.
 
-3.  **Write the `Makefile`** in the root of the repository.
+3.  [**Write the `Makefile`**]{#step-3} in the root of the repository.
     Turn each command in `runall.sh` into a [rule]{.term tabindex="0" data-tip="A rule is one step in a Makefile. It has a target (the file the step makes), its dependencies (the files it needs, including the script it runs) and the command that makes the target. Make only reruns the command when a dependency is newer than the target."},
-    listing as dependencies the data file **and** the script each step uses.
-    Then add two targets:
-    -   `all`: makes everything `runall.sh` makes, ending with the rendered report
-    -   `clean`: deletes everything the pipeline made (and nothing else)
+    then add the `all` and `clean` targets.
+    The [**Build the Makefile step by step**](#step-by-step) section below walks you through it:
 
-4.  **Test it.**
-    Run `make clean`, then `make all`. Run `make all` again: Make should say there is nothing to do.
-    Then change one data file (e.g. `touch data/isles.txt`) and run `make all`: only the steps that use it should rerun.
-    Finally run `make clean` and check with `git status` that the repository is back to how you found it.
+    3.1.  **The first rule:** count the words in one book.
 
-5.  **Commit and push** the `Makefile`, but not the files it makes.
+    3.2.  **A rule that uses another rule's output:** plot that book.
 
-::: {.callout-tip collapse="true"}
-## Commands to start the container (step 2)
+    3.3.  **The other three books:** the same two rules for each.
 
-From your repository folder:
+    3.4.  **The report:** render it from the four figures.
+
+    3.5.  **`all` and `clean`:** run everything, delete everything.
+
+4.  **Test it** ([commands below](#commands-to-run)).
+    -   `make clean`, then `make all`: everything runs, ending with the report.
+    -   `make all` again: Make says there is nothing to do.
+    -   `touch data/isles.txt` (pretend that book changed), then `make all`:
+        only the isles word count, the isles plot and the report rerun.
+    -   `make clean`, then `git status`: the only new file is your `Makefile`.
+
+5.  **Commit and push** only the `Makefile` (`git add Makefile`), not the files it makes.
+    Do this on your computer, after you `exit` the container.
+
+::: {#commands-to-run .callout-tip collapse="true"}
+## Commands to run (steps 2, 4 and 5)
+
+Start a terminal inside the container from your repository folder:
 
 ```bash
 docker compose run --rm ia4
 ```
 
-You land in a terminal inside the container, with Python, Quarto and Make installed.
-Note this is `docker compose run`, not `docker compose up`: there is no browser app, just the terminal.
-Your repository folder is shared with the container, so files you make there show up on your computer too.
+The first time, Docker downloads the image (a few minutes).
+This is `docker compose run`, not `docker compose up`: there is no app in the browser, just the terminal.
+Your repository folder is shared with the container, so files made there show up on your computer too.
+
+Inside the container:
 
 ```bash
-bash runall.sh   # run the whole analysis the old way
-make all         # later: run your Makefile instead
-exit             # leave the container when you are done
+bash runall.sh           # step 2: run the whole analysis the old way
+git status               # step 2: see which files it made
+
+make clean               # step 4: test your Makefile
+make all
+make all                 # should say: Nothing to be done for 'all'
+touch data/isles.txt
+make all                 # should rerun only the isles steps and the report
+make clean
+git status               # should show only your Makefile
+
+exit                     # leave the container
+```
+
+Back on your computer (step 5):
+
+```bash
+git add Makefile
+git commit -m "Add Makefile for the analysis pipeline"
+git push
 ```
 :::
 
-::: {.callout-tip collapse="true"}
-## What a rule looks like (step 3)
+::: {#step-by-step .callout-tip collapse="true"}
+## Build the Makefile step by step (step 3)
+
+Make the file inside the container with `nano Makefile` (save with `Ctrl + O`, `Enter`, quit with `Ctrl + X`),
+or in your editor on your computer.
+Every command line in a rule starts with a **TAB**, not spaces.
+
+#### 3.1. The first rule {.unlisted}
+
+Take the first line of `runall.sh`. The file it makes is the target;
+the book it reads **and** the script it runs are the dependencies:
 
 ```{.makefile filename="Makefile"}
 # target : dependencies
-#     command (indented with a TAB)
+#     command (starts with a TAB)
 results/isles.dat : data/isles.txt scripts/wordcount.py
 	python scripts/wordcount.py --input_file=data/isles.txt --output_file=results/isles.dat
 ```
 
-`all` and `clean` don't make files with those names, so list them as `.PHONY`:
+Run it by naming the target, then run it again:
 
-```makefile
-.PHONY : all clean
+```bash
+make results/isles.dat   # runs the command
+make results/isles.dat   # 'results/isles.dat' is up to date: nothing changed, so nothing runs
 ```
 
-The [Makefile cheatsheet](../cheatsheets/makefile.qmd) has more examples.
+#### 3.2. A rule that uses another rule's output {.unlisted}
+
+The plot is made from `results/isles.dat`, so that file is a dependency:
+
+```{.makefile filename="Makefile"}
+results/figure/isles.png : results/isles.dat scripts/plotcount.py
+	python scripts/plotcount.py --input_file=results/isles.dat --output_file=results/figure/isles.png
+```
+
+Delete both files (`rm results/isles.dat results/figure/isles.png`), then run `make results/figure/isles.png`.
+Make sees that `results/isles.dat` is missing, finds the rule that makes it, and runs that rule first.
+
+#### 3.3. The other three books {.unlisted}
+
+Write the same two rules for `abyss`, `last` and `sierra`, copying the commands from `runall.sh`.
+That gives 8 rules so far. Check each one runs with `make <target>`.
+
+#### 3.4. The report {.unlisted}
+
+The last line of `runall.sh` renders the report. Quarto writes `report/count_report.html`: that is the target.
+The report shows the four figures, so its dependencies are `report/count_report.qmd` **and** all four `.png` files.
+Change any of them, and the report should render again.
+
+```{.makefile filename="Makefile"}
+report/count_report.html : report/count_report.qmd ...   # add the four figures
+	quarto render report/count_report.qmd
+```
+
+#### 3.5. `all` and `clean` {.unlisted}
+
+`all` has no command: it just depends on the final file, and Make works backwards from there.
+`clean` deletes what the pipeline made. `rm -f` doesn't complain if a file is already gone.
+
+```{.makefile filename="Makefile"}
+.PHONY : all clean
+
+all : report/count_report.html
+
+clean :
+	rm -f results/isles.dat results/figure/isles.png   # add the other books
+	rm -f report/count_report.html
+	rm -rf report/count_report_files
+```
+
+`all` and `clean` aren't files, so list them after `.PHONY`.
+Put these lines at the **top** of the `Makefile`: then plain `make` runs `all`.
+Keep the `README.md` files in `results/` and `report/`: they are part of the template.
 :::
 
 ::: {.callout-tip collapse="true"}
 ## Troubleshooting
 
--   **`Makefile: *** missing separator. Stop.`:** the command line must start with a **TAB**, not spaces.
-    Turn off "insert spaces for tabs" in your editor for Makefiles.
+-   **`Makefile:2: *** missing separator. Stop.`:** that line starts with spaces, not a **TAB**.
+    In VS Code, click **Spaces** in the bottom bar and pick **Indent Using Tabs**, or edit the file with `nano` in the container.
 -   **`make: Nothing to be done` or `is up to date`:** that's Make working: the target is newer than all its dependencies.
     Run `make clean` first, or `touch` a dependency, to make it run again.
+-   **`No rule to make target ..., needed by ...`:** a dependency is spelled wrong, or no rule makes it.
 -   **A step doesn't rerun after you edit a script:** the script is missing from that rule's dependencies.
--   **`make clean` deletes a file it shouldn't:** only delete what the pipeline makes. Keep the `README.md` files in `results/` and `report/`.
+-   **The report renders every time, even when nothing changed:** its target must be the `.html` file Quarto makes, spelled exactly.
+-   **`make: command not found` or `No module named 'pandas'`:** you are on your computer, not in the container. Run `docker compose run --rm ia4` first.
+-   **`git status` still shows files after `make clean`:** add them to `clean`. Don't delete files that were in the template.
 :::
 
 ## Submission instructions
 
 On Gradescope, enter the URL of your GitHub.com repository, named `data_analysis_pipeline_practice`
-(there is no PDF to make).
-
-See the [syllabus](../index.qmd) for the due date.
-
+(there is no PDF to upload).
 ::: {.callout-tip collapse="true"}
 ## Rubric
 
@@ -117,5 +226,5 @@ See the [syllabus](../index.qmd) for the due date.
 | -25%  | The `all` target is missing |
 | -25%  | The `clean` target is missing |
 | -25%  | The dependencies in the `Makefile` are wrong in some way |
-| 0%    | The assignment was not attempted |
+| -100% | The assignment was not attempted |
 :::
