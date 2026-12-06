@@ -314,25 +314,14 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
     <h2 id="toc-title">On this page</h2>
    
   <ul>
-  <li><a href="#makefile-basics" id="toc-makefile-basics" class="nav-link active" data-scroll-target="#makefile-basics"><span class="header-section-number">1</span> Makefile Basics</a>
-  <ul class="collapse">
-  <li><a href="#makefile-structure" id="toc-makefile-structure" class="nav-link" data-scroll-target="#makefile-structure"><span class="header-section-number">1.1</span> Makefile Structure</a></li>
-  </ul></li>
-  <li><a href="#code-we-run-in-class-individual-assignment-4" id="toc-code-we-run-in-class-individual-assignment-4" class="nav-link" data-scroll-target="#code-we-run-in-class-individual-assignment-4"><span class="header-section-number">2</span> Code we run in class: Individual Assignment 4</a>
-  <ul class="collapse">
-  <li><a href="#step-1-recreate-the-environment" id="toc-step-1-recreate-the-environment" class="nav-link" data-scroll-target="#step-1-recreate-the-environment"><span class="header-section-number">2.1</span> Step 1: Recreate the environment</a>
-  <ul class="collapse">
-  <li><a href="#clone-repository" id="toc-clone-repository" class="nav-link" data-scroll-target="#clone-repository"><span class="header-section-number">2.1.1</span> Clone repository</a></li>
-  <li><a href="#recreate-the-computational-environment" id="toc-recreate-the-computational-environment" class="nav-link" data-scroll-target="#recreate-the-computational-environment"><span class="header-section-number">2.1.2</span> Recreate the computational environment</a></li>
-  </ul></li>
-  <li><a href="#step-2-create-a-makefile" id="toc-step-2-create-a-makefile" class="nav-link" data-scroll-target="#step-2-create-a-makefile"><span class="header-section-number">2.2</span> Step 2: Create a Makefile</a>
-  <ul class="collapse">
-  <li><a href="#first-rule-in-makefile" id="toc-first-rule-in-makefile" class="nav-link" data-scroll-target="#first-rule-in-makefile"><span class="header-section-number">2.2.1</span> First rule in Makefile</a></li>
-  <li><a href="#create-target-and-phony-targets" id="toc-create-target-and-phony-targets" class="nav-link" data-scroll-target="#create-target-and-phony-targets"><span class="header-section-number">2.2.2</span> Create target and PHONY targets</a></li>
-  </ul></li>
-  <li><a href="#step-3-complete-makefile" id="toc-step-3-complete-makefile" class="nav-link" data-scroll-target="#step-3-complete-makefile"><span class="header-section-number">2.3</span> Step 3: Complete Makefile</a></li>
-  </ul></li>
-  <li><a href="#submit-on-gradescope" id="toc-submit-on-gradescope" class="nav-link" data-scroll-target="#submit-on-gradescope"><span class="header-section-number">3</span> Submit on Gradescope</a></li>
+  <li><a href="#run-make" id="toc-run-make" class="nav-link active" data-scroll-target="#run-make"><span class="header-section-number">1</span> Run Make</a></li>
+  <li><a href="#a-rule" id="toc-a-rule" class="nav-link" data-scroll-target="#a-rule"><span class="header-section-number">2</span> A rule</a></li>
+  <li><a href="#chain-the-steps" id="toc-chain-the-steps" class="nav-link" data-scroll-target="#chain-the-steps"><span class="header-section-number">3</span> Chain the steps</a></li>
+  <li><a href="#all-and-clean" id="toc-all-and-clean" class="nav-link" data-scroll-target="#all-and-clean"><span class="header-section-number">4</span> <code>all</code> and <code>clean</code></a></li>
+  <li><a href="#render-a-quarto-report" id="toc-render-a-quarto-report" class="nav-link" data-scroll-target="#render-a-quarto-report"><span class="header-section-number">5</span> Render a Quarto report</a></li>
+  <li><a href="#shortcuts-optional" id="toc-shortcuts-optional" class="nav-link" data-scroll-target="#shortcuts-optional"><span class="header-section-number">6</span> Shortcuts (optional)</a></li>
+  <li><a href="#fix-common-problems" id="toc-fix-common-problems" class="nav-link" data-scroll-target="#fix-common-problems"><span class="header-section-number">7</span> Fix common problems</a></li>
+  <li><a href="#learn-more" id="toc-learn-more" class="nav-link" data-scroll-target="#learn-more"><span class="header-section-number">8</span> Learn more</a></li>
   </ul>
 <div class="toc-actions"><ul><li><a href="https://github.com/UBC-MDS/DSCI_522_dsci-workflows_students/edit/main/cheatsheets/makefile.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li></ul></div></nav>
     </div>
@@ -342,7 +331,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">
 <h1 class="title">Makefile Cheatsheet</h1>
-<p class="subtitle lead">Quick Reference Guide for Makefile</p>
+<p class="subtitle lead">Quick Reference Guide for Data Analysis Pipelines with GNU Make</p>
 </div>
 
 
@@ -359,383 +348,327 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </header>
 
 
-<section id="makefile-basics" class="level1" data-number="1">
-<h1 data-number="1"><span class="header-section-number">1</span> Makefile Basics</h1>
-<section id="makefile-structure" class="level2" data-number="1.1">
-<h2 data-number="1.1" class="anchored" data-anchor-id="makefile-structure"><span class="header-section-number">1.1</span> Makefile Structure</h2>
-<p>A Makefile consists of <strong>rules</strong> that tell GNU Make how to build targets. Each rule follows this structure:</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode makefile code-with-copy"><code class="sourceCode makefile"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="dv">target :</span><span class="dt"> dependencies</span></span>
-<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="er">    </span>action</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<p>Example:</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode makefile code-with-copy"><code class="sourceCode makefile"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="dv">results/isles.dat :</span><span class="dt"> data/isles.txt scripts/wordcount.py</span></span>
-<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="er">        </span>python scripts/wordcount.py --input_file=data/isles.txt --output_file=results/isles.dat</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<ol type="1">
-<li><p><strong>Target</strong>: The name of the file(s) that will be created or updated.</p>
-<ul>
-<li>Example: <code>results/isles.dat</code></li>
-</ul></li>
-<li><p><strong>Dependencies</strong>: Files we need to build the target(s).</p>
-<ul>
-<li>includes input files and scripts we will run to output the target(s)</li>
-<li>Example: <code>data/isles.txt scripts/wordcount.py</code></li>
-<li>Targets can have 0 or more dependencies</li>
-</ul></li>
-<li><p><strong>Colon (<code>:</code>)</strong> separates targets from dependencies</p></li>
-<li><p><strong>Action</strong>: Commands to run to build or update the target using the dependencies.</p>
-<ul>
-<li>Usually shell commands (e.g., running a Python script from command line)</li>
-<li>Example: <code>python scripts/wordcount.py --input_file=data/isles.txt --output_file=results/isles.dat</code></li>
-<li>Targets can have zero or more actions</li>
-</ul></li>
-<li><p><strong>Comments</strong>: starting with <code>#</code></p></li>
-</ol>
-<div class="callout callout-style-default callout-note callout-titled">
-<div class="callout-header d-flex align-content-center">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Note</span>High bug zone: TAB required
-</div>
-</div>
-<div class="callout-body-container callout-body">
-<ul>
-<li>Actions MUST be indented using the <strong>TAB</strong>, not spaces!</li>
-<li>Depending on which computer you are using, sometimes TAB can still be auto-converted to 4 spaces if you are editing Makefile in VS Code or Jupyter Lab.</li>
-<li>🍀 <strong>Safest choice</strong>: create and edit Makefile in command line using <code>nano</code> or <code>vim</code> from terminal.</li>
-</ul>
-</div>
-</div>
+<p><span class="term" tabindex="0" data-tip="GNU Make (or just Make) is a program that runs the steps of a project for you. You write each step in a file called Makefile: the file it makes, the files it needs, and the command that makes it. Make then reruns only the steps whose files changed, so you never rerun the whole analysis by hand. In a project, it replaces a script that runs every step, such as runall.sh.">GNU Make</span> runs your analysis step by step, and only reruns the steps whose inputs changed. Run the commands in your terminal, from the folder that holds the <code>Makefile</code>. For the full explanations, see the textbook chapter on <a href="https://ubc-dsci.github.io/reproducible-and-trustworthy-workflows-for-data-science/lectures/pipelines-make.html">data analysis pipelines with GNU Make</a>. To practise, do <a href="../assignments/individual4.html">Individual Assignment 4</a>.</p>
+<hr>
+<section id="run-make" class="level2" data-number="1">
+<h2 data-number="1" class="anchored" data-anchor-id="run-make"><span class="header-section-number">1</span> Run Make</h2>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 40%">
+<col style="width: 60%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Task</th>
+<th>Command</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Make the first target in the <code>Makefile</code> (usually <code>all</code>)</td>
+<td><code>make</code></td>
+</tr>
+<tr class="even">
+<td>Make one target</td>
+<td><code>make all</code> or <code>make results/figures/feature_densities_by_class.png</code></td>
+</tr>
+<tr class="odd">
+<td>Delete what the pipeline made (if the <code>Makefile</code> has a <code>clean</code> target)</td>
+<td><code>make clean</code></td>
+</tr>
+<tr class="even">
+<td>Show the commands Make would run, without running them</td>
+<td><code>make -n all</code></td>
+</tr>
+<tr class="odd">
+<td>Run every rule again, even if nothing changed</td>
+<td><code>make -B all</code></td>
+</tr>
+<tr class="even">
+<td>Use a file not called <code>Makefile</code></td>
+<td><code>make -f pipeline.mk all</code></td>
+</tr>
+<tr class="odd">
+<td>Pretend a file changed, so the rules that use it rerun</td>
+<td><code>touch data/raw/wdbc.data</code></td>
+</tr>
+</tbody>
+</table>
+<p>In a project with a Docker container, run Make inside it, for example <code>docker compose run --rm analysis-env make all</code>. In a uv project, put <code>uv run</code> in front of the commands in the rules: <code>uv run python scripts/eda.py ...</code> (see the <a href="../cheatsheets/uv.html">uv cheatsheet</a>).</p>
 </section>
-</section>
-<section id="code-we-run-in-class-individual-assignment-4" class="level1" data-number="2">
-<h1 data-number="2"><span class="header-section-number">2</span> Code we run in class: Individual Assignment 4</h1>
-<section id="step-1-recreate-the-environment" class="level2" data-number="2.1">
-<h2 data-number="2.1" class="anchored" data-anchor-id="step-1-recreate-the-environment"><span class="header-section-number">2.1</span> Step 1: Recreate the environment</h2>
-<section id="clone-repository" class="level3" data-number="2.1.1">
-<h3 data-number="2.1.1" class="anchored" data-anchor-id="clone-repository"><span class="header-section-number">2.1.1</span> Clone repository</h3>
-<div class="callout callout-style-default callout-important callout-titled">
-<div class="callout-header d-flex align-content-center">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
+<section id="a-rule" class="level2" data-number="2">
+<h2 data-number="2" class="anchored" data-anchor-id="a-rule"><span class="header-section-number">2</span> A rule</h2>
+<p>A <code>Makefile</code> is a list of <span class="term" tabindex="0" data-tip="A rule is one step of the pipeline. It names the file the step makes (the target), the files it needs (the dependencies) and the command that makes it. Make only runs the command when the target is missing or older than one of its dependencies.">rules</span>:</p>
+<div class="code-with-filename">
+<div class="code-with-filename-file">
+<pre><strong>Makefile</strong></pre>
 </div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Important</span>New repo for Individual Assignment 4
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1" data-filename="Makefile"><pre class="sourceCode makefile code-with-copy"><code class="sourceCode makefile"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="co"># target : dependencies</span></span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="co">#     command (starts with a TAB)</span></span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="dv">results/figures/feature_densities_by_class.png :</span><span class="dt"> data/processed/cancer_train.csv scripts/eda.py</span></span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>	python scripts/eda.py --training-data data/processed/cancer_train.csv --figure-to results/figures</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
-</div>
-<div class="callout-body-container callout-body">
-<p>Please use this new repository I created for Individual Assignment 4: <a href="https://github.com/skysheng7/ia4.git">https://github.com/skysheng7/ia4.git</a></p>
-</div>
-</div>
-<p>Use this repository, click on “Use this template”, create a new repository under your own account called <code>data_analysis_pipeline_practice</code>. Clone your new repository and navigate to the root directory using the command line:</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> clone <span class="op">&lt;</span>repo_name<span class="op">&gt;</span></span>
-<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> <span class="op">&lt;</span>folder_name<span class="op">&gt;</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</section>
-<section id="recreate-the-computational-environment" class="level3" data-number="2.1.2">
-<h3 data-number="2.1.2" class="anchored" data-anchor-id="recreate-the-computational-environment"><span class="header-section-number">2.1.2</span> Recreate the computational environment</h3>
-<p>You have three options to recreate the computational environment:</p>
-<details>
-<summary>
-<b>Option 1: Use <code>conda-lock.yml</code></b>
-</summary>
-<ol type="1">
-<li>Run the following command to create the conda environment:</li>
-</ol>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="ex">conda-lock</span> install <span class="at">--name</span> ia4 conda-lock.yml</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<ol start="2" type="1">
-<li>Activate the conda environment:</li>
-</ol>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="ex">conda</span> activate ia4</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<ol start="3" type="1">
-<li>Run the analysis:</li>
-</ol>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb6"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="fu">bash</span> runall.sh</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</details>
-<details>
-<summary>
-<b>Option 2: Use <code>environment.yml</code></b>
-</summary>
-<ol type="1">
-<li>Create a conda environment using <code>environment.yml</code>:</li>
-</ol>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb7"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="ex">conda</span> env create <span class="at">-n</span> ia4 <span class="at">-f</span> environment.yml</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<ol start="2" type="1">
-<li>Activate the conda environment:</li>
-</ol>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb8"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="ex">conda</span> activate ia4</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<ol start="3" type="1">
-<li>Run the analysis:</li>
-</ol>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb9"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="fu">bash</span> runall.sh</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</details>
-<details>
-<summary>
-<b>Option 3: Use <code>docker-compose.yml</code></b>
-</summary>
-<ol type="1">
-<li>Pull and launch the docker container. This will direct you to the terminal of the container.</li>
-</ol>
-<div class="callout callout-style-default callout-note callout-titled">
-<div class="callout-header d-flex align-content-center">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Note</span>NOT <code>docker compose up</code>
-</div>
-</div>
-<div class="callout-body-container callout-body">
-<p>Please note you need to run <code>docker compose run --rm ia4</code> instead of <code>docker compose up</code> to launch the container. We are only using this container’s terminal, there will be no graphical user interface (GUI).</p>
-</div>
-</div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb10"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="ex">docker</span> compose run <span class="at">--rm</span> ia4</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<ol start="2" type="1">
-<li>You will land directly in the terminal of the container. Run the analysis:</li>
-</ol>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb11"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="fu">bash</span> runall.sh</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<ol start="3" type="1">
-<li>After you are done, type <code>exit</code> to leave the docker container.</li>
-</ol>
-</details>
-</section>
-</section>
-<section id="step-2-create-a-makefile" class="level2" data-number="2.2">
-<h2 data-number="2.2" class="anchored" data-anchor-id="step-2-create-a-makefile"><span class="header-section-number">2.2</span> Step 2: Create a Makefile</h2>
-<blockquote class="blockquote">
-<p>TODO: Your task is to add a “smarter” data analysis pipeline using GNU Make! It should accomplish the same task as bash runall.sh when you type make all. It should also reset the analysis the starting point (the state when you first copied this repo) when you type make clean.</p>
-</blockquote>
-<p>We will convert every commands in <code>run_all.sh</code> script into rules in Makefile.</p>
-<section id="first-rule-in-makefile" class="level3" data-number="2.2.1">
-<h3 data-number="2.2.1" class="anchored" data-anchor-id="first-rule-in-makefile"><span class="header-section-number">2.2.1</span> First rule in Makefile</h3>
-<ol type="1">
-<li>We start with converting the following command in <code>run_all.sh</code> script:</li>
-</ol>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb12"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a><span class="ex">python</span> scripts/wordcount.py <span class="at">--input_file</span><span class="op">=</span>data/isles.txt <span class="at">--output_file</span><span class="op">=</span>results/isles.dat</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<ol start="2" type="1">
-<li>Create a new file called <code>Makefile</code> in the root directory:</li>
-</ol>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb13"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a><span class="fu">nano</span> Makefile</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<ol start="3" type="1">
-<li>Add the following rule (pay attention to <strong>TAB</strong> indentation):</li>
-</ol>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb14"><pre class="sourceCode makefile code-with-copy"><code class="sourceCode makefile"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a><span class="dv">results/isles.dat :</span><span class="dt"> data/isles.txt scripts/wordcount.py</span></span>
-<span id="cb14-2"><a href="#cb14-2" aria-hidden="true" tabindex="-1"></a><span class="er">        </span>python scripts/wordcount.py --input_file=data/isles.txt --output_file=results/isles.dat</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<ol start="4" type="1">
-<li>Save the file above and run the make rule in the terminal:</li>
-</ol>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb15"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a><span class="fu">make</span> results/isles.dat</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 40%">
+<col style="width: 60%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Part</th>
+<th>What it is</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>Target</strong></td>
+<td>The file the rule makes (left of the <code>:</code>)</td>
+</tr>
+<tr class="even">
+<td><strong>Dependencies</strong></td>
+<td>The files it needs: the input data <strong>and</strong> the script it runs (right of the <code>:</code>)</td>
+</tr>
+<tr class="odd">
+<td><strong>Command</strong></td>
+<td>The shell command that makes the target, on the next line(s)</td>
+</tr>
+<tr class="even">
+<td><code>#</code></td>
+<td>A comment</td>
+</tr>
+</tbody>
+</table>
+<p>Make runs the command only if the target is missing, or <strong>older than any of its dependencies</strong>. If a dependency is missing, Make first looks for the rule that makes it, and runs that one.</p>
 <div class="callout callout-style-default callout-warning callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-4-contents" aria-controls="callout-4" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Warning</span>Debug error: <code>make: Nothing to be done for 'results/isles.dat'.</code>
+<span class="screen-reader-only">Warning</span>Commands start with a TAB
 </div>
-<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-4" class="callout-4-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
-<p>If you see the following output:</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb16"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a><span class="ex">$</span> make results/isles.dat</span>
-<span id="cb16-2"><a href="#cb16-2" aria-hidden="true" tabindex="-1"></a><span class="ex">make:</span> Nothing to be done for <span class="kw">`</span><span class="ex">results/isles.dat</span><span class="st">'.</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<p>This means you are not using the correct <strong>TAB</strong> indentation. Try edit the Makefile in your terminal and redo all <strong>TAB</strong> key there.</p>
+<p>Every command line starts with a <strong>TAB</strong>, never spaces, or Make stops with <code>missing separator</code>. In VS Code, click <strong>Spaces</strong> in the bottom bar and pick <strong>Indent Using Tabs</strong>, or edit the file with <code>nano</code>.</p>
 </div>
 </div>
+</section>
+<section id="chain-the-steps" class="level2" data-number="3">
+<h2 data-number="3" class="anchored" data-anchor-id="chain-the-steps"><span class="header-section-number">3</span> Chain the steps</h2>
+<p>The target of one rule is a dependency of the next. This is the pipeline:</p>
+<div class="code-with-filename">
+<div class="code-with-filename-file">
+<pre><strong>Makefile</strong></pre>
 </div>
-<div class="callout callout-style-default callout-warning callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-5-contents" aria-controls="callout-5" aria-expanded="false" aria-label="Toggle callout">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2" data-filename="Makefile"><pre class="sourceCode makefile code-with-copy"><code class="sourceCode makefile"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="dv">data/raw/wdbc.data :</span><span class="dt"> scripts/download_data.py</span></span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>	python scripts/download_data.py --url https://archive.ics.uci.edu/... --write-to data/raw</span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a><span class="dv">data/processed/cancer_train.csv data/processed/cancer_test.csv :</span><span class="dt"> data/raw/wdbc.data scripts/validate_split_data.py</span></span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a>	python scripts/validate_split_data.py --raw-data data/raw/wdbc.data --data-to data/processed --seed 522</span>
+<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a><span class="dv">results/figures/feature_densities_by_class.png :</span><span class="dt"> data/processed/cancer_train.csv scripts/eda.py</span></span>
+<span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a>	python scripts/eda.py --training-data data/processed/cancer_train.csv --figure-to results/figures</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Warning</span>Debug message: <code>make: 'results/isles.dat' is up to date.</code>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 40%">
+<col style="width: 60%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>You want</th>
+<th>You write</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>One script that makes several files</td>
+<td>List them all as targets, before the <code>:</code> (the split rule above)</td>
+</tr>
+<tr class="even">
+<td>A long line, split over several lines</td>
+<td>End each line with <code>\</code></td>
+</tr>
+<tr class="odd">
+<td>A rule with several commands</td>
+<td>One command per line, each starting with a TAB</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="all-and-clean" class="level2" data-number="4">
+<h2 data-number="4" class="anchored" data-anchor-id="all-and-clean"><span class="header-section-number">4</span> <code>all</code> and <code>clean</code></h2>
+<div class="code-with-filename">
+<div class="code-with-filename-file">
+<pre><strong>Makefile</strong></pre>
 </div>
-<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3" data-filename="Makefile"><pre class="sourceCode makefile code-with-copy"><code class="sourceCode makefile"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="ot">.PHONY</span> <span class="ot">:</span><span class="dt"> all clean</span></span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a><span class="dv">all :</span><span class="dt"> reports/report.html</span></span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a><span class="dv">clean :</span></span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a>	rm -f data/raw/wdbc.data data/processed/*.csv</span>
+<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a>	rm -f results/figures/*.png</span>
+<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a>	rm -rf reports/report.html reports/report_files</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
-<div id="callout-5" class="callout-5-contents callout-collapse collapse">
-<div class="callout-body-container callout-body">
-<p>If you succeed the first time you run the command above, but the second time you run the same command, it says:</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb17"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a><span class="ex">$</span> make results/isles.dat</span>
-<span id="cb17-2"><a href="#cb17-2" aria-hidden="true" tabindex="-1"></a><span class="ex">make:</span> <span class="kw">`</span><span class="ex">results/isles.dat</span><span class="st">' is up to date.</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<p>This is normal, because your output file already exists, and the timestamp of that output file is more recent than the timestamp of the input file. Makefile will not re-run the command if you did not make any changes to the input file. If you update the timestamp of the input file using <code>touch</code>:</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb18"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a><span class="fu">touch</span> data/isles.txt</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<p>then rerun <code>make results/isles.dat</code>, it will run again, because now the timestamp of the input file is more recent than the timestamp of the output file, meaning that new changes have been made to the input file after you generated the output file last time.</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 40%">
+<col style="width: 60%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Target</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>all</code></td>
+<td>Depends on the last files of the pipeline, usually the report. Make works backwards from there. Put it first, so plain <code>make</code> runs it</td>
+</tr>
+<tr class="even">
+<td><code>clean</code></td>
+<td>Deletes everything the pipeline made, and <strong>nothing else</strong> (not your scripts, data you can’t download again, or <code>README.md</code> files)</td>
+</tr>
+<tr class="odd">
+<td><code>.PHONY</code></td>
+<td>Lists the targets that are not files, so a file called <code>all</code> or <code>clean</code> doesn’t confuse Make</td>
+</tr>
+</tbody>
+</table>
+<p><code>rm -f</code> doesn’t complain if a file is already gone. <code>rm -rf</code> also deletes folders: check its path twice.</p>
+</section>
+<section id="render-a-quarto-report" class="level2" data-number="5">
+<h2 data-number="5" class="anchored" data-anchor-id="render-a-quarto-report"><span class="header-section-number">5</span> Render a Quarto report</h2>
+<p>The target is the file Quarto writes, next to the <code>.qmd</code>. The dependencies are the <code>.qmd</code> and every figure, table and <code>.bib</code> file it reads. A long line can go on, after a <code>\</code>, on the next line:</p>
+<div class="code-with-filename">
+<div class="code-with-filename-file">
+<pre><strong>Makefile</strong></pre>
 </div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4" data-filename="Makefile"><pre class="sourceCode makefile code-with-copy"><code class="sourceCode makefile"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="dv">reports/report.html :</span><span class="dt"> reports/report.qmd </span><span class="ch">\</span></span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a><span class="dt">    results/figures/feature_densities_by_class.png </span><span class="ch">\</span></span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a><span class="dt">    results/tables/test_scores.csv</span></span>
+<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a>	quarto render reports/report.qmd</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
+<p>For HTML, Quarto may also make a <code>reports/report_files/</code> folder: delete it in <code>clean</code> too.</p>
+</section>
+<section id="shortcuts-optional" class="level2" data-number="6">
+<h2 data-number="6" class="anchored" data-anchor-id="shortcuts-optional"><span class="header-section-number">6</span> Shortcuts (optional)</h2>
+<p>The textbook writes every rule out in full, which is easiest to read. Once that works, these make a long <code>Makefile</code> shorter:</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 25%">
+<col style="width: 37%">
+<col style="width: 37%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Shortcut</th>
+<th>Means</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>$@</code></td>
+<td>The target</td>
+<td><code>--output_file=$@</code></td>
+</tr>
+<tr class="even">
+<td><code>$&lt;</code></td>
+<td>The first dependency</td>
+<td><code>--input_file=$&lt;</code></td>
+</tr>
+<tr class="odd">
+<td><code>$^</code></td>
+<td>All the dependencies</td>
+<td><code>cat $^ &gt; $@</code></td>
+</tr>
+<tr class="even">
+<td><code>%</code> in a pattern rule</td>
+<td>Any name, the same on both sides</td>
+<td><code>results/%.dat : data/%.txt scripts/wordcount.py</code></td>
+</tr>
+<tr class="odd">
+<td><code>$*</code></td>
+<td>What <code>%</code> matched</td>
+<td><code>results/figure/$*.png</code></td>
+</tr>
+</tbody>
+</table>
+<p>A pattern rule replaces one rule per book:</p>
+<div class="code-with-filename">
+<div class="code-with-filename-file">
+<pre><strong>Makefile</strong></pre>
 </div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5" data-filename="Makefile"><pre class="sourceCode makefile code-with-copy"><code class="sourceCode makefile"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="dv">results/%.dat :</span><span class="dt"> data/%.txt scripts/wordcount.py</span></span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>	python scripts/wordcount.py --input_file=<span class="ch">$&lt;</span> --output_file=<span class="ch">$@</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+</section>
+<section id="fix-common-problems" class="level2" data-number="7">
+<h2 data-number="7" class="anchored" data-anchor-id="fix-common-problems"><span class="header-section-number">7</span> Fix common problems</h2>
 <div class="callout callout-style-default callout-tip callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-6-contents" aria-controls="callout-6" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-2-contents" aria-controls="callout-2" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Tip</span>Question: Can I call <code>Makefile</code> something else?
+<span class="screen-reader-only">Tip</span>Make doesn’t do what I expect
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-6" class="callout-6-contents callout-collapse collapse">
+<div id="callout-2" class="callout-2-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
-<p>Yes you can, for example, if we call it <code>random_name</code>, you will just need to run the following command to generate the target output:</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb19"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a><span class="fu">make</span> <span class="at">-f</span> random_name results/isles.dat</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 40%">
+<col style="width: 60%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Problem</th>
+<th>Likely fix</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>missing separator. Stop.</code></td>
+<td>The command line starts with spaces: use a TAB</td>
+</tr>
+<tr class="even">
+<td><code>Nothing to be done</code> or <code>is up to date</code></td>
+<td>Make is working: nothing changed. <code>touch</code> a dependency, <code>make clean</code>, or <code>make -B</code></td>
+</tr>
+<tr class="odd">
+<td><code>No rule to make target X, needed by Y</code></td>
+<td>X is spelled wrong, or no rule makes it</td>
+</tr>
+<tr class="even">
+<td>A step doesn’t rerun after you edit its script</td>
+<td>Add the script to that rule’s dependencies</td>
+</tr>
+<tr class="odd">
+<td>A step reruns every time</td>
+<td>Its target is not the exact file the command makes, or it depends on a <code>.PHONY</code> target</td>
+</tr>
+<tr class="even">
+<td><code>make clean</code> deleted something it shouldn’t</td>
+<td>Only delete files the pipeline makes. Get it back with <code>git restore &lt;file&gt;</code></td>
+</tr>
+<tr class="odd">
+<td><code>make: command not found</code></td>
+<td>You are outside the container: run Make inside it</td>
+</tr>
+</tbody>
+</table>
 </div>
 </div>
 </div>
 </section>
-<section id="create-target-and-phony-targets" class="level3" data-number="2.2.2">
-<h3 data-number="2.2.2" class="anchored" data-anchor-id="create-target-and-phony-targets"><span class="header-section-number">2.2.2</span> Create target and PHONY targets</h3>
-<ol type="1">
-<li>It’s tedious to always type long file path &amp; name, like <code>results/isles.dat</code>. You can create a target that is a short name for the long file path &amp; name.</li>
-</ol>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb20"><pre class="sourceCode makefile code-with-copy"><code class="sourceCode makefile"><span id="cb20-1"><a href="#cb20-1" aria-hidden="true" tabindex="-1"></a><span class="dv">result :</span><span class="dt"> results/isles.dat</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<ol start="2" type="1">
-<li>Usually we list those short names as PHONY targets, like this:</li>
-</ol>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb21"><pre class="sourceCode makefile code-with-copy"><code class="sourceCode makefile"><span id="cb21-1"><a href="#cb21-1" aria-hidden="true" tabindex="-1"></a><span class="ot">.PHONY</span> <span class="ot">:</span><span class="dt"> result</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<p>We use PHONY targets because:</p>
-<ul>
-<li>It’s good practice to document and list all your target names in the begining of the Makefile.</li>
-<li>If you have a file that is called the same name as a target, PHONY targets will tell GNU Make to ignore the file and use the target instead.</li>
-</ul>
-<ol start="3" type="1">
-<li>You can also add the <code>clean</code> target to delete everything:</li>
-</ol>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb22"><pre class="sourceCode makefile code-with-copy"><code class="sourceCode makefile"><span id="cb22-1"><a href="#cb22-1" aria-hidden="true" tabindex="-1"></a><span class="dv">clean:</span></span>
-<span id="cb22-2"><a href="#cb22-2" aria-hidden="true" tabindex="-1"></a><span class="er">    </span>rm -f results/isles.dat</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<ol start="4" type="1">
-<li>We update the Makefile to include new target, PHONY targets, clean target, and add a new rule to create the plot too:</li>
-</ol>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb23"><pre class="sourceCode makefile code-with-copy"><code class="sourceCode makefile"><span id="cb23-1"><a href="#cb23-1" aria-hidden="true" tabindex="-1"></a><span class="ot">.PHONY</span> <span class="ot">:</span><span class="dt"> result clean</span></span>
-<span id="cb23-2"><a href="#cb23-2" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb23-3"><a href="#cb23-3" aria-hidden="true" tabindex="-1"></a><span class="dv">result :</span><span class="dt"> results/isles.dat results/figure/isles.png</span></span>
-<span id="cb23-4"><a href="#cb23-4" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb23-5"><a href="#cb23-5" aria-hidden="true" tabindex="-1"></a><span class="co"># count words</span></span>
-<span id="cb23-6"><a href="#cb23-6" aria-hidden="true" tabindex="-1"></a><span class="dv">results/isles.dat :</span><span class="dt"> data/isles.txt scripts/wordcount.py</span></span>
-<span id="cb23-7"><a href="#cb23-7" aria-hidden="true" tabindex="-1"></a><span class="er">        </span>python scripts/wordcount.py --input_file=data/isles.txt --output_file=results/isles.dat</span>
-<span id="cb23-8"><a href="#cb23-8" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb23-9"><a href="#cb23-9" aria-hidden="true" tabindex="-1"></a><span class="co"># create the plots</span></span>
-<span id="cb23-10"><a href="#cb23-10" aria-hidden="true" tabindex="-1"></a><span class="dv">results/figure/isles.png :</span><span class="dt"> results/isles.dat scripts/plotcount.py</span></span>
-<span id="cb23-11"><a href="#cb23-11" aria-hidden="true" tabindex="-1"></a><span class="er">        </span>python scripts/plotcount.py \</span>
-<span id="cb23-12"><a href="#cb23-12" aria-hidden="true" tabindex="-1"></a>                <span class="dt">--input_file</span><span class="ch">=</span><span class="st">results/isles.dat </span><span class="ch">\</span></span>
-<span id="cb23-13"><a href="#cb23-13" aria-hidden="true" tabindex="-1"></a><span class="st">                --output_file=results/figure/isles.png</span></span>
-<span id="cb23-14"><a href="#cb23-14" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb23-15"><a href="#cb23-15" aria-hidden="true" tabindex="-1"></a><span class="dv">clean :</span></span>
-<span id="cb23-16"><a href="#cb23-16" aria-hidden="true" tabindex="-1"></a><span class="er">        </span>rm -f results/isles.dat results/figure/isles.png</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<ol start="5" type="1">
-<li>Test out our new Makefile!</li>
-</ol>
-<ul>
-<li>Clean everything:</li>
-</ul>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb24"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb24-1"><a href="#cb24-1" aria-hidden="true" tabindex="-1"></a><span class="fu">make</span> clean</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<ul>
-<li>Would this run? Although we did not create <code>results/isles.dat</code> yet?</li>
-</ul>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb25"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb25-1"><a href="#cb25-1" aria-hidden="true" tabindex="-1"></a><span class="fu">make</span> results/figure/isles.png</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<ul>
-<li><p>🤩 Yes it will run! If GNU Make detects that you are missing the input file needed to create the target, it will try to find which rule can create this missing input file, and execute that rule first!</p></li>
-<li><p>Clean everything again:</p></li>
-</ul>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb26"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb26-1"><a href="#cb26-1" aria-hidden="true" tabindex="-1"></a><span class="fu">make</span> clean</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<ul>
-<li>Run all the steps:</li>
-</ul>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb27"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb27-1"><a href="#cb27-1" aria-hidden="true" tabindex="-1"></a><span class="fu">make</span> result</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</section>
-</section>
-<section id="step-3-complete-makefile" class="level2" data-number="2.3">
-<h2 data-number="2.3" class="anchored" data-anchor-id="step-3-complete-makefile"><span class="header-section-number">2.3</span> Step 3: Complete Makefile</h2>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb28"><pre class="sourceCode makefile code-with-copy"><code class="sourceCode makefile"><span id="cb28-1"><a href="#cb28-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Makefile</span></span>
-<span id="cb28-2"><a href="#cb28-2" aria-hidden="true" tabindex="-1"></a><span class="co"># Tiffany Timbers, Nov 2018</span></span>
-<span id="cb28-3"><a href="#cb28-3" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb28-4"><a href="#cb28-4" aria-hidden="true" tabindex="-1"></a><span class="co"># This driver script completes the textual analysis of</span></span>
-<span id="cb28-5"><a href="#cb28-5" aria-hidden="true" tabindex="-1"></a><span class="co"># 3 novels and creates figures on the 10 most frequently</span></span>
-<span id="cb28-6"><a href="#cb28-6" aria-hidden="true" tabindex="-1"></a><span class="co"># occuring words from each of the 3 novels. This script</span></span>
-<span id="cb28-7"><a href="#cb28-7" aria-hidden="true" tabindex="-1"></a><span class="co"># takes no arguments.</span></span>
-<span id="cb28-8"><a href="#cb28-8" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb28-9"><a href="#cb28-9" aria-hidden="true" tabindex="-1"></a><span class="co"># example usage:</span></span>
-<span id="cb28-10"><a href="#cb28-10" aria-hidden="true" tabindex="-1"></a><span class="co"># make all</span></span>
-<span id="cb28-11"><a href="#cb28-11" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb28-12"><a href="#cb28-12" aria-hidden="true" tabindex="-1"></a><span class="ot">.PHONY:</span><span class="dt"> all dats figs clean-dats clean-figs clean-all</span></span>
-<span id="cb28-13"><a href="#cb28-13" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb28-14"><a href="#cb28-14" aria-hidden="true" tabindex="-1"></a><span class="co"># run entire analysis</span></span>
-<span id="cb28-15"><a href="#cb28-15" aria-hidden="true" tabindex="-1"></a><span class="dv">all:</span><span class="dt"> report/count_report.html</span></span>
-<span id="cb28-16"><a href="#cb28-16" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb28-17"><a href="#cb28-17" aria-hidden="true" tabindex="-1"></a><span class="co"># count words</span></span>
-<span id="cb28-18"><a href="#cb28-18" aria-hidden="true" tabindex="-1"></a><span class="dv">dats:</span><span class="dt"> results/isles.dat </span><span class="ch">\</span></span>
-<span id="cb28-19"><a href="#cb28-19" aria-hidden="true" tabindex="-1"></a><span class="dt">results/abyss.dat </span><span class="ch">\</span></span>
-<span id="cb28-20"><a href="#cb28-20" aria-hidden="true" tabindex="-1"></a><span class="dt">results/last.dat </span><span class="ch">\</span></span>
-<span id="cb28-21"><a href="#cb28-21" aria-hidden="true" tabindex="-1"></a><span class="dt">results/sierra.dat</span></span>
-<span id="cb28-22"><a href="#cb28-22" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb28-23"><a href="#cb28-23" aria-hidden="true" tabindex="-1"></a><span class="dv">results/isles.dat :</span><span class="dt"> scripts/wordcount.py data/isles.txt</span></span>
-<span id="cb28-24"><a href="#cb28-24" aria-hidden="true" tabindex="-1"></a><span class="er">    </span>python scripts/wordcount.py \</span>
-<span id="cb28-25"><a href="#cb28-25" aria-hidden="true" tabindex="-1"></a>        <span class="dt">--input_file</span><span class="ch">=</span><span class="st">data/isles.txt </span><span class="ch">\</span></span>
-<span id="cb28-26"><a href="#cb28-26" aria-hidden="true" tabindex="-1"></a><span class="st">        --output_file=results/isles.dat</span></span>
-<span id="cb28-27"><a href="#cb28-27" aria-hidden="true" tabindex="-1"></a><span class="dv">results/abyss.dat :</span><span class="dt"> scripts/wordcount.py data/abyss.txt</span></span>
-<span id="cb28-28"><a href="#cb28-28" aria-hidden="true" tabindex="-1"></a><span class="er">    </span>python scripts/wordcount.py \</span>
-<span id="cb28-29"><a href="#cb28-29" aria-hidden="true" tabindex="-1"></a>        <span class="dt">--input_file</span><span class="ch">=</span><span class="st">data/abyss.txt </span><span class="ch">\</span></span>
-<span id="cb28-30"><a href="#cb28-30" aria-hidden="true" tabindex="-1"></a><span class="st">        --output_file=results/abyss.dat</span></span>
-<span id="cb28-31"><a href="#cb28-31" aria-hidden="true" tabindex="-1"></a><span class="dv">results/last.dat :</span><span class="dt"> scripts/wordcount.py data/last.txt</span></span>
-<span id="cb28-32"><a href="#cb28-32" aria-hidden="true" tabindex="-1"></a><span class="er">    </span>python scripts/wordcount.py \</span>
-<span id="cb28-33"><a href="#cb28-33" aria-hidden="true" tabindex="-1"></a>        <span class="dt">--input_file</span><span class="ch">=</span><span class="st">data/last.txt </span><span class="ch">\</span></span>
-<span id="cb28-34"><a href="#cb28-34" aria-hidden="true" tabindex="-1"></a><span class="st">        --output_file=results/last.dat</span></span>
-<span id="cb28-35"><a href="#cb28-35" aria-hidden="true" tabindex="-1"></a><span class="dv">results/sierra.dat :</span><span class="dt"> scripts/wordcount.py data/sierra.txt</span></span>
-<span id="cb28-36"><a href="#cb28-36" aria-hidden="true" tabindex="-1"></a><span class="er">    </span>python scripts/wordcount.py \</span>
-<span id="cb28-37"><a href="#cb28-37" aria-hidden="true" tabindex="-1"></a>        <span class="dt">--input_file</span><span class="ch">=</span><span class="st">data/sierra.txt </span><span class="ch">\</span></span>
-<span id="cb28-38"><a href="#cb28-38" aria-hidden="true" tabindex="-1"></a><span class="st">        --output_file=results/sierra.dat</span></span>
-<span id="cb28-39"><a href="#cb28-39" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb28-40"><a href="#cb28-40" aria-hidden="true" tabindex="-1"></a><span class="co"># plot</span></span>
-<span id="cb28-41"><a href="#cb28-41" aria-hidden="true" tabindex="-1"></a><span class="dv">figs :</span><span class="dt"> results/figure/isles.png </span><span class="ch">\</span></span>
-<span id="cb28-42"><a href="#cb28-42" aria-hidden="true" tabindex="-1"></a><span class="dt">    results/figure/abyss.png </span><span class="ch">\</span></span>
-<span id="cb28-43"><a href="#cb28-43" aria-hidden="true" tabindex="-1"></a><span class="dt">    results/figure/last.png </span><span class="ch">\</span></span>
-<span id="cb28-44"><a href="#cb28-44" aria-hidden="true" tabindex="-1"></a><span class="dt">    results/figure/sierra.png</span></span>
-<span id="cb28-45"><a href="#cb28-45" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb28-46"><a href="#cb28-46" aria-hidden="true" tabindex="-1"></a><span class="dv">results/figure/isles.png :</span><span class="dt"> scripts/plotcount.py results/isles.dat</span></span>
-<span id="cb28-47"><a href="#cb28-47" aria-hidden="true" tabindex="-1"></a><span class="er">    </span>python scripts/plotcount.py \</span>
-<span id="cb28-48"><a href="#cb28-48" aria-hidden="true" tabindex="-1"></a>        <span class="dt">--input_file</span><span class="ch">=</span><span class="st">results/isles.dat </span><span class="ch">\</span></span>
-<span id="cb28-49"><a href="#cb28-49" aria-hidden="true" tabindex="-1"></a><span class="st">        --output_file=results/figure/isles.png</span></span>
-<span id="cb28-50"><a href="#cb28-50" aria-hidden="true" tabindex="-1"></a><span class="dv">results/figure/abyss.png :</span><span class="dt"> scripts/plotcount.py results/abyss.dat</span></span>
-<span id="cb28-51"><a href="#cb28-51" aria-hidden="true" tabindex="-1"></a><span class="er">    </span>python scripts/plotcount.py \</span>
-<span id="cb28-52"><a href="#cb28-52" aria-hidden="true" tabindex="-1"></a>        <span class="dt">--input_file</span><span class="ch">=</span><span class="st">results/abyss.dat </span><span class="ch">\</span></span>
-<span id="cb28-53"><a href="#cb28-53" aria-hidden="true" tabindex="-1"></a><span class="st">        --output_file=results/figure/abyss.png</span></span>
-<span id="cb28-54"><a href="#cb28-54" aria-hidden="true" tabindex="-1"></a><span class="dv">results/figure/last.png :</span><span class="dt"> scripts/plotcount.py results/last.dat</span></span>
-<span id="cb28-55"><a href="#cb28-55" aria-hidden="true" tabindex="-1"></a><span class="er">    </span>python scripts/plotcount.py \</span>
-<span id="cb28-56"><a href="#cb28-56" aria-hidden="true" tabindex="-1"></a>        <span class="dt">--input_file</span><span class="ch">=</span><span class="st">results/last.dat </span><span class="ch">\</span></span>
-<span id="cb28-57"><a href="#cb28-57" aria-hidden="true" tabindex="-1"></a><span class="st">        --output_file=results/figure/last.png</span></span>
-<span id="cb28-58"><a href="#cb28-58" aria-hidden="true" tabindex="-1"></a><span class="dv">results/figure/sierra.png :</span><span class="dt"> scripts/plotcount.py results/sierra.dat</span></span>
-<span id="cb28-59"><a href="#cb28-59" aria-hidden="true" tabindex="-1"></a><span class="er">    </span>python scripts/plotcount.py \</span>
-<span id="cb28-60"><a href="#cb28-60" aria-hidden="true" tabindex="-1"></a>        <span class="dt">--input_file</span><span class="ch">=</span><span class="st">results/sierra.dat </span><span class="ch">\</span></span>
-<span id="cb28-61"><a href="#cb28-61" aria-hidden="true" tabindex="-1"></a><span class="st">        --output_file=results/figure/sierra.png</span></span>
-<span id="cb28-62"><a href="#cb28-62" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb28-63"><a href="#cb28-63" aria-hidden="true" tabindex="-1"></a><span class="co"># write the report</span></span>
-<span id="cb28-64"><a href="#cb28-64" aria-hidden="true" tabindex="-1"></a><span class="dv">report/count_report.html :</span><span class="dt"> report/count_report.qmd figs</span></span>
-<span id="cb28-65"><a href="#cb28-65" aria-hidden="true" tabindex="-1"></a><span class="er">    </span>quarto render report/count_report.qmd</span>
-<span id="cb28-66"><a href="#cb28-66" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb28-67"><a href="#cb28-67" aria-hidden="true" tabindex="-1"></a><span class="dv">clean-dats :</span></span>
-<span id="cb28-68"><a href="#cb28-68" aria-hidden="true" tabindex="-1"></a><span class="er">    </span>rm -f results/isles.dat \</span>
-<span id="cb28-69"><a href="#cb28-69" aria-hidden="true" tabindex="-1"></a>        results/abyss.dat \</span>
-<span id="cb28-70"><a href="#cb28-70" aria-hidden="true" tabindex="-1"></a>        results/last.dat \</span>
-<span id="cb28-71"><a href="#cb28-71" aria-hidden="true" tabindex="-1"></a>        results/sierra.dat</span>
-<span id="cb28-72"><a href="#cb28-72" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb28-73"><a href="#cb28-73" aria-hidden="true" tabindex="-1"></a><span class="dv">clean-figs :</span></span>
-<span id="cb28-74"><a href="#cb28-74" aria-hidden="true" tabindex="-1"></a><span class="er">    </span>rm -f results/figure/isles.png \</span>
-<span id="cb28-75"><a href="#cb28-75" aria-hidden="true" tabindex="-1"></a>    results/figure/abyss.png \</span>
-<span id="cb28-76"><a href="#cb28-76" aria-hidden="true" tabindex="-1"></a>    results/figure/last.png \</span>
-<span id="cb28-77"><a href="#cb28-77" aria-hidden="true" tabindex="-1"></a>    results/figure/sierra.png</span>
-<span id="cb28-78"><a href="#cb28-78" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb28-79"><a href="#cb28-79" aria-hidden="true" tabindex="-1"></a><span class="dv">clean-all :</span><span class="dt"> clean-dats </span><span class="ch">\</span></span>
-<span id="cb28-80"><a href="#cb28-80" aria-hidden="true" tabindex="-1"></a><span class="dt">    clean-figs</span></span>
-<span id="cb28-81"><a href="#cb28-81" aria-hidden="true" tabindex="-1"></a><span class="er">    </span>rm -f report/count_report.html</span>
-<span id="cb28-82"><a href="#cb28-82" aria-hidden="true" tabindex="-1"></a>    rm -rf report/count_report_files</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<p>🎉 Congratulations! You have completed the Makefile for the Individual Assignment 4!</p>
-<p>Test it out by running:</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb29"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb29-1"><a href="#cb29-1" aria-hidden="true" tabindex="-1"></a><span class="fu">make</span> clean-all</span>
-<span id="cb29-2"><a href="#cb29-2" aria-hidden="true" tabindex="-1"></a><span class="fu">make</span> all</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</section>
-</section>
-<section id="submit-on-gradescope" class="level1" data-number="3">
-<h1 data-number="3"><span class="header-section-number">3</span> Submit on Gradescope</h1>
-<p>Please don’t forget to git commit, push your changes and submit on Gradescope!</p>
+<section id="learn-more" class="level2" data-number="8">
+<h2 data-number="8" class="anchored" data-anchor-id="learn-more"><span class="header-section-number">8</span> Learn more</h2>
+<p><a href="https://www.gnu.org/software/make/manual/make.html">GNU Make manual</a>, <a href="https://swcarpentry.github.io/make-novice/">Software Carpentry: Automation and Make</a> (the word count example in Individual Assignment 4 comes from there)</p>
 
 
 </section>
