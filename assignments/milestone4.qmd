@@ -2,6 +2,7 @@
 title: "Milestone 4"
 format:
   html:
+    preserve-tabs: true   # keep the TABs in Makefile code, so copied rules work
     toc: true
 editor_options:
   markdown:
@@ -37,16 +38,10 @@ and the Teamwork Reflection the day after, on Sunday, 2026-12-13 at 18:00 PT.
 :::
 
 - [ ] Write a `Makefile` so `make all` runs every script, renders the report and publishes it
-- [ ] Move some code into functions (**at least one per team member**) and write tests for them
+- [ ] Move some code into functions (**at least one function per team member**) and write tests for them
 - [ ] Polish your report: no visible code, numbered and cross-referenced figures and tables, citations
-- [ ] Fix what the TAs (Milestones 1 to 3) and your peer reviewers pointed out: this is **half of the points**
+- [ ] Fix what the TAs (Milestones 1 to 2) and your peer reviewers pointed out: this is worthy of **half of the points** in this milestone
 
-::: callout-important
-## You only lose points once for the same mistake
-
-If you lost points for something in Milestone 3, we won't take points off again for it in Milestone 4.
-Fix it instead: fixing earlier mistakes is **half of the points** in this milestone ([step 4](#fix-feedback)).
-:::
 
 ::: callout-important
 ## See what a finished Milestone 4 looks like
@@ -74,19 +69,45 @@ It replaces the list of commands in your `README`. It needs:
 -   a `clean` target: deletes everything the pipeline made, so `make all` can start fresh
 -   a `publish` target: copies the rendered report to `docs/index.html`,
     replacing the steps you did by hand in [Milestone 2](milestone2.qmd#publish-your-report-on-github-pages)
--   **real file targets** for the other steps, with their dependencies (the data **and** the script),
-    so Make only reruns what changed.
+-   **real file targets** for the other steps, with their dependencies (the input data and the script),
+    so Make only reruns the command when the input data or scripts have changed.
     The report's rule depends on the `.qmd` and every figure and table it shows.
     Only `all`, `clean`, `publish` and similar group names may be [phony]{.term tabindex="0" data-tip="A phony target is a name for a group of steps, not a file Make creates. You list it under .PHONY so Make always runs it, even if a file with that name exists. In this milestone, all, clean and publish can be phony; the other targets must be real files."}.
--   comments that explain each rule, and a `README` section that says how to run it
+-   comments that explain each rule, and a `README` section that says how to make use of this Makefile.
 
-Make runs inside the container, so write each command exactly as you ran it there:
-`uv run python scripts/download_data.py ...`, `Rscript scripts/...` and `uv run quarto render ...`.
-Then run the whole pipeline with one command:
+Make runs inside your container, so write each command in the Makefile the same way you type it in the container,
+for example `uv run python scripts/download_data.py ...`, `Rscript scripts/...` or `uv run quarto render ...`.
+Once that works, one command runs your whole analysis:
 
 ```bash
 docker compose run --rm analysis-env make all
 ```
+
+::: {.callout-tip collapse="true"}
+## Why `uv run python` here, but plain `python` in Individual Assignment 4?
+
+Both Dockerfiles use `uv sync` to build a virtual environment in `/opt/venv`.
+That is the Python managed by uv, which has your packages (pandas, etc.).
+The container also has a base Python, which has none of them.
+So the question is: which Python does `python` run?
+
+The Individual Assignment 4 Dockerfile has one extra line that answers it:
+
+```{.dockerfile filename="Dockerfile"}
+ENV PATH="/opt/venv/bin:$PATH"
+```
+
+When you type `python`, the container looks through a list of folders called the [PATH]{.term tabindex="0" data-tip="PATH is the list of folders the terminal searches, in order, when you type a command like python. It runs the first match it finds. Here, putting /opt/venv/bin at the front means python is the one from your uv environment, not the base Python."}, and uses the first `python` it finds.
+That line puts `/opt/venv/bin` at the front, so `python` is the uv environment's Python, not the base one.
+
+**Check your own `Dockerfile`: does it have the `ENV PATH=...` line above?**
+
+-   If **Yes:** write `python scripts/...` and `quarto render ...` as they are.
+-   If **No:** start each command with `uv run`, like `uv run python scripts/...`.
+    Otherwise `python` is the base Python and you get `No module named 'pandas'`.
+
+Not sure? Use `uv run`. It works either way.
+:::
 
 ::: {.callout-tip collapse="true"}
 ## Example: the `publish` target
@@ -115,7 +136,7 @@ or that you would reuse in another project.
     [workflow for writing functions and tests](https://ubc-dsci.github.io/reproducible-and-trustworthy-workflows-for-data-science/lectures/testing.html#workflow-for-writing-functions-and-tests-for-data-science):
     write the documentation first, then the tests, then the function body.
 2.  **Put them in their own files:** `src/*.py` (Python) or `R/*.R` (R).
-    One function per file, or all in one file, both are fine.
+    Ideally, one function per file.
 3.  **Use them in your scripts** with `import` (Python) or `source()` (R).
 4.  **Write tests in `tests/`** with [`pytest`](https://docs.pytest.org/) (Python)
     or [`testthat`](https://testthat.r-lib.org/) (R).
@@ -161,7 +182,7 @@ More functions than the minimum are welcome, but each one is held to these stand
 
 A reader who is not a data scientist should not be able to tell that code made the report.
 You practised each item below in [Individual Assignment 3](individual3.qmd).
-Render it to HTML (that is the version on GitHub Pages); a PDF as well is optional.
+Render it to HTML (that is the version on GitHub Pages); you can render to a PDF as well, but it is optional.
 
 - [ ] A table of contents
 - [ ] Citations from a BibTeX file, with a reference list at the end
@@ -180,9 +201,9 @@ Render it to HTML (that is the version on GitHub Pages); a PDF as well is option
 Fixing a mistake doesn't change the grade of the milestone where you made it: it earns points here.
 :::
 
-1.  **Collect the feedback:** the TAs' comments on Milestones 1, 2 and 3 on Gradescope,
+1.  **Collect the feedback:** the TAs' comments on Milestones 1, 2 on Gradescope (TAs are still grading your milestone 3, so likely you will not have received feedback on Milestone 3 yet),
     and the peer reviews in your repository's GitHub issues.
-2.  **Fix as much as you can**, each fix on its own branch and pull request, as usual.
+2.  **Fix as much as you can**, each fix should be on its own branch and get merged through a pull request, as usual. If you already fixed those mistakes before this week, that's fine if you simply edited them without creating a new branch and pull request.
     Fix **at least one peer review item per team member** (a team of 4 fixes at least 4).
 3.  **List every fix in a `CHANGELOG.md`** in the root of your repository:
     the feedback, who gave it (TA, which milestone, or peer review), what you changed,
@@ -215,15 +236,6 @@ then replace the script-by-script commands from Milestone 3 with:
 -   how to run the whole analysis: `make all` in the container
 -   how to start again from scratch: `make clean`
 -   how to run the tests
-
-::: callout-important
-## 5 all-or-nothing points for your README instructions
-
-If someone can't run your whole pipeline by following your instructions
-**exactly as written**, you lose all 5 points.
-Test them on **both Windows and Mac**.
-If your team doesn't have both, ask another team to test them.
-:::
 
 ## Submission instructions
 
