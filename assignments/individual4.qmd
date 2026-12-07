@@ -65,6 +65,7 @@ The Peer Review is due earlier, on Thursday, 2026-12-10 at 18:00 PT.
     ([commands below](#commands-to-run)). It has Python, Quarto and Make installed.
     Run `bash runall.sh`, then `git status` to see which files are new:
     these are the files your `Makefile` must make, and `make clean` must delete.
+    On Windows and `bash runall.sh` fails? See [Windows: `bash runall.sh` fails](#windows-line-endings).
 
 3.  [**Write the `Makefile`**]{#step-3} in the root of the repository.
     Turn each command in `runall.sh` into a [rule]{.term tabindex="0" data-tip="A rule is one step in a Makefile. It has a target (the file the step makes), its dependencies (the files it needs, including the script it runs) and the command that makes the target. Make only reruns the command when a dependency is newer than the target."},
@@ -128,6 +129,34 @@ git add Makefile
 git commit -m "Add Makefile for the analysis pipeline"
 git push
 ```
+:::
+
+::: {#windows-line-endings .callout-tip collapse="true"}
+## Windows: `bash runall.sh` fails
+
+**What you see:** odd errors such as `$'\r': command not found`, `command not found` for a command that exists,
+or a file name that ends in a strange `\r`.
+
+**Why:** Windows ends each line of a text file with two characters (`\r\n`), Linux and macOS with one (`\n`).
+Git on Windows often switches files to `\r\n` when you clone.
+The container runs Linux, so `bash` reads the extra `\r` as part of each command, and the command breaks.
+
+**The fix:** the template now has a `.gitattributes` file with `* text=auto eol=lf`,
+which tells Git to keep `\n` line endings on every computer.
+If your repository already has a `.gitattributes` file, you are all set, just run `bash runall.sh` again.
+
+If yours doesn't (you made it before the file was added), you can add it yourself, on your computer, from the repository folder:
+
+```bash
+echo "* text=auto eol=lf" > .gitattributes
+git add .gitattributes
+git commit -m "Use LF line endings"
+git rm --cached -r .      # make Git check out every file again,
+git reset --hard          # this time with \n line endings
+```
+
+`git reset --hard` throws away changes you haven't committed, so commit your work first.
+It's fine to push `.gitattributes` along with your `Makefile`.
 :::
 
 ::: {#step-by-step .callout-tip collapse="true"}
@@ -216,6 +245,7 @@ Keep the `README.md` files in `results/` and `report/`: they are part of the tem
 -   **A step doesn't rerun after you edit a script:** the script is missing from that rule's dependencies.
 -   **The report renders every time, even when nothing changed:** its target must be the `.html` file Quarto makes, spelled exactly.
 -   **`make: command not found` or `No module named 'pandas'`:** you are on your computer, not in the container. Run `docker compose run --rm ia4` first.
+-   **`$'\r': command not found` (Windows):** see [Windows: `bash runall.sh` fails](#windows-line-endings).
 -   **`git status` still shows files after `make clean`:** add them to `clean`. Don't delete files that were in the template.
 :::
 
