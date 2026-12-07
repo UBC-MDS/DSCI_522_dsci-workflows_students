@@ -490,7 +490,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 </div>
 </div></li>
-<li><p><strong>Start the container and run the script.</strong> Open Docker Desktop, then open a terminal inside the container with <code>docker compose run --rm ia4</code> (<a href="#commands-to-run">commands below</a>). It has Python, Quarto and Make installed. Run <code>bash runall.sh</code>, then <code>git status</code> to see which files are new: these are the files your <code>Makefile</code> must make, and <code>make clean</code> must delete.</p></li>
+<li><p><strong>Start the container and run the script.</strong> Open Docker Desktop, then open a terminal inside the container with <code>docker compose run --rm ia4</code> (<a href="#commands-to-run">commands below</a>). It has Python, Quarto and Make installed. Run <code>bash runall.sh</code>, then <code>git status</code> to see which files are new: these are the files your <code>Makefile</code> must make, and <code>make clean</code> must delete. On Windows and <code>bash runall.sh</code> fails? See <a href="#windows-line-endings">Windows: <code>bash runall.sh</code> fails</a>.</p></li>
 <li><p><span id="step-3"><strong>Write the <code>Makefile</code></strong></span> in the root of the repository. Turn each command in <code>runall.sh</code> into a <span class="term" tabindex="0" data-tip="A rule is one step in a Makefile. It has a target (the file the step makes), its dependencies (the files it needs, including the script it runs) and the command that makes the target. Make only reruns the command when a dependency is newer than the target.">rule</span>, then add the <code>all</code> and <code>clean</code> targets. The <a href="#step-by-step"><strong>Build the Makefile step by step</strong></a> section below walks you through it:</p>
 <p>3.1. <strong>The first rule:</strong> count the words in one book.</p>
 <p>3.2. <strong>A rule that uses another rule’s output:</strong> plot that book.</p>
@@ -541,8 +541,33 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 </div>
 </div>
-<div id="step-by-step" class="callout callout-style-default callout-tip callout-titled">
+<div id="windows-line-endings" class="callout callout-style-default callout-tip callout-titled">
 <div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-5-contents" aria-controls="callout-5" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Windows: <code>bash runall.sh</code> fails
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-5" class="callout-5-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p><strong>What you see:</strong> odd errors such as <code>$'\r': command not found</code>, <code>command not found</code> for a command that exists, or a file name that ends in a strange <code>\r</code>.</p>
+<p><strong>Why:</strong> Windows ends each line of a text file with two characters (<code>\r\n</code>), Linux and macOS with one (<code>\n</code>). Git on Windows often switches files to <code>\r\n</code> when you clone. The container runs Linux, so <code>bash</code> reads the extra <code>\r</code> as part of each command, and the command breaks.</p>
+<p><strong>The fix:</strong> the template now has a <code>.gitattributes</code> file with <code>* text=auto eol=lf</code>, which tells Git to keep <code>\n</code> line endings on every computer. If your repository already has a <code>.gitattributes</code> file, you are all set, just run <code>bash runall.sh</code> again.</p>
+<p>If yours doesn’t (you made it before the file was added), you can add it yourself, on your computer, from the repository folder:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="bu">echo</span> <span class="st">"* text=auto eol=lf"</span> <span class="op">&gt;</span> .gitattributes</span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> add .gitattributes</span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> commit <span class="at">-m</span> <span class="st">"Use LF line endings"</span></span>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> rm <span class="at">--cached</span> <span class="at">-r</span> .      <span class="co"># make Git check out every file again,</span></span>
+<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> reset <span class="at">--hard</span>          <span class="co"># this time with \n line endings</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p><code>git reset --hard</code> throws away changes you haven’t committed, so commit your work first. It’s fine to push <code>.gitattributes</code> along with your <code>Makefile</code>.</p>
+</div>
+</div>
+</div>
+<div id="step-by-step" class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-6-contents" aria-controls="callout-6" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
@@ -551,7 +576,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-5" class="callout-5-contents callout-collapse collapse">
+<div id="callout-6" class="callout-6-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <p>Make the file inside the container with <code>nano Makefile</code> (save with <code>Ctrl + O</code>, <code>Enter</code>, quit with <code>Ctrl + X</code>), or in your editor on your computer. Every command line in a rule starts with a <strong>TAB</strong>, not spaces.</p>
 <section id="the-first-rule" class="level4 unlisted">
@@ -561,14 +586,14 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <div class="code-with-filename-file">
 <pre><strong>Makefile</strong></pre>
 </div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5" data-filename="Makefile"><pre class="sourceCode makefile code-with-copy"><code class="sourceCode makefile"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="co"># target : dependencies</span></span>
-<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a><span class="co">#     command (starts with a TAB)</span></span>
-<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a><span class="dv">results/isles.dat :</span><span class="dt"> data/isles.txt scripts/wordcount.py</span></span>
-<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a>	python scripts/wordcount.py --input_file=data/isles.txt --output_file=results/isles.dat</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb6" data-filename="Makefile"><pre class="sourceCode makefile code-with-copy"><code class="sourceCode makefile"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="co"># target : dependencies</span></span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a><span class="co">#     command (starts with a TAB)</span></span>
+<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a><span class="dv">results/isles.dat :</span><span class="dt"> data/isles.txt scripts/wordcount.py</span></span>
+<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a>	python scripts/wordcount.py --input_file=data/isles.txt --output_file=results/isles.dat</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <p>Run it by naming the target, then run it again:</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb6"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="fu">make</span> results/isles.dat   <span class="co"># runs the command</span></span>
-<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a><span class="fu">make</span> results/isles.dat   <span class="co"># 'results/isles.dat' is up to date: nothing changed, so nothing runs</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb7"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="fu">make</span> results/isles.dat   <span class="co"># runs the command</span></span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a><span class="fu">make</span> results/isles.dat   <span class="co"># 'results/isles.dat' is up to date: nothing changed, so nothing runs</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </section>
 <section id="a-rule-that-uses-another-rules-output" class="level4 unlisted">
 <h4 class="unlisted anchored" data-anchor-id="a-rule-that-uses-another-rules-output">3.2. A rule that uses another rule’s output</h4>
@@ -577,8 +602,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <div class="code-with-filename-file">
 <pre><strong>Makefile</strong></pre>
 </div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb7" data-filename="Makefile"><pre class="sourceCode makefile code-with-copy"><code class="sourceCode makefile"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="dv">results/figure/isles.png :</span><span class="dt"> results/isles.dat scripts/plotcount.py</span></span>
-<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a>	python scripts/plotcount.py --input_file=results/isles.dat --output_file=results/figure/isles.png</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb8" data-filename="Makefile"><pre class="sourceCode makefile code-with-copy"><code class="sourceCode makefile"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="dv">results/figure/isles.png :</span><span class="dt"> results/isles.dat scripts/plotcount.py</span></span>
+<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a>	python scripts/plotcount.py --input_file=results/isles.dat --output_file=results/figure/isles.png</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <p>Delete both files (<code>rm results/isles.dat results/figure/isles.png</code>), then run <code>make results/figure/isles.png</code>. Make sees that <code>results/isles.dat</code> is missing, finds the rule that makes it, and runs that rule first.</p>
 </section>
@@ -593,8 +618,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <div class="code-with-filename-file">
 <pre><strong>Makefile</strong></pre>
 </div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb8" data-filename="Makefile"><pre class="sourceCode makefile code-with-copy"><code class="sourceCode makefile"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="dv">report/count_report.html :</span><span class="dt"> report/count_report.qmd ...   </span><span class="co"># add the four figures</span></span>
-<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a>	quarto render report/count_report.qmd</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb9" data-filename="Makefile"><pre class="sourceCode makefile code-with-copy"><code class="sourceCode makefile"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="dv">report/count_report.html :</span><span class="dt"> report/count_report.qmd ...   </span><span class="co"># add the four figures</span></span>
+<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a>	quarto render report/count_report.qmd</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 </section>
 <section id="all-and-clean" class="level4 unlisted">
@@ -604,14 +629,14 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <div class="code-with-filename-file">
 <pre><strong>Makefile</strong></pre>
 </div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb9" data-filename="Makefile"><pre class="sourceCode makefile code-with-copy"><code class="sourceCode makefile"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="ot">.PHONY</span> <span class="ot">:</span><span class="dt"> all clean</span></span>
-<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a><span class="dv">all :</span><span class="dt"> report/count_report.html</span></span>
-<span id="cb9-4"><a href="#cb9-4" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb9-5"><a href="#cb9-5" aria-hidden="true" tabindex="-1"></a><span class="dv">clean :</span></span>
-<span id="cb9-6"><a href="#cb9-6" aria-hidden="true" tabindex="-1"></a>	rm -f results/isles.dat results/figure/isles.png   <span class="co"># add the other books</span></span>
-<span id="cb9-7"><a href="#cb9-7" aria-hidden="true" tabindex="-1"></a>	rm -f report/count_report.html</span>
-<span id="cb9-8"><a href="#cb9-8" aria-hidden="true" tabindex="-1"></a>	rm -rf report/count_report_files</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb10" data-filename="Makefile"><pre class="sourceCode makefile code-with-copy"><code class="sourceCode makefile"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="ot">.PHONY</span> <span class="ot">:</span><span class="dt"> all clean</span></span>
+<span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a><span class="dv">all :</span><span class="dt"> report/count_report.html</span></span>
+<span id="cb10-4"><a href="#cb10-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-5"><a href="#cb10-5" aria-hidden="true" tabindex="-1"></a><span class="dv">clean :</span></span>
+<span id="cb10-6"><a href="#cb10-6" aria-hidden="true" tabindex="-1"></a>	rm -f results/isles.dat results/figure/isles.png   <span class="co"># add the other books</span></span>
+<span id="cb10-7"><a href="#cb10-7" aria-hidden="true" tabindex="-1"></a>	rm -f report/count_report.html</span>
+<span id="cb10-8"><a href="#cb10-8" aria-hidden="true" tabindex="-1"></a>	rm -rf report/count_report_files</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <p><code>all</code> and <code>clean</code> aren’t files, so list them after <code>.PHONY</code>. Put these lines at the <strong>top</strong> of the <code>Makefile</code>: then plain <code>make</code> runs <code>all</code>. Keep the <code>README.md</code> files in <code>results/</code> and <code>report/</code>: they are part of the template.</p>
 </section>
@@ -619,7 +644,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 </div>
 <div class="callout callout-style-default callout-tip callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-6-contents" aria-controls="callout-6" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-7-contents" aria-controls="callout-7" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
@@ -628,7 +653,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-6" class="callout-6-contents callout-collapse collapse">
+<div id="callout-7" class="callout-7-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <ul>
 <li><strong><code>Makefile:2: *** missing separator. Stop.</code>:</strong> that line starts with spaces, not a <strong>TAB</strong>. In VS Code, click <strong>Spaces</strong> in the bottom bar and pick <strong>Indent Using Tabs</strong>, or edit the file with <code>nano</code> in the container.</li>
@@ -637,6 +662,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <li><strong>A step doesn’t rerun after you edit a script:</strong> the script is missing from that rule’s dependencies.</li>
 <li><strong>The report renders every time, even when nothing changed:</strong> its target must be the <code>.html</code> file Quarto makes, spelled exactly.</li>
 <li><strong><code>make: command not found</code> or <code>No module named 'pandas'</code>:</strong> you are on your computer, not in the container. Run <code>docker compose run --rm ia4</code> first.</li>
+<li><strong><code>$'\r': command not found</code> (Windows):</strong> see <a href="#windows-line-endings">Windows: <code>bash runall.sh</code> fails</a>.</li>
 <li><strong><code>git status</code> still shows files after <code>make clean</code>:</strong> add them to <code>clean</code>. Don’t delete files that were in the template.</li>
 </ul>
 </div>
@@ -647,7 +673,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <h2 class="anchored" data-anchor-id="submission-instructions">Submission instructions</h2>
 <p>On Gradescope, enter the URL of your GitHub.com repository, named <code>data_analysis_pipeline_practice</code></p>
 <div class="callout callout-style-default callout-tip callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-7-contents" aria-controls="callout-7" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-8-contents" aria-controls="callout-8" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
@@ -656,7 +682,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-7" class="callout-7-contents callout-collapse collapse">
+<div id="callout-8" class="callout-8-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <table class="caption-top table">
 <colgroup>
