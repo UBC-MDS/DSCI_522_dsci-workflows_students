@@ -566,38 +566,38 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <tr class="header">
 <th>Shortcut</th>
 <th>Means</th>
-<th>Example</th>
+<th>Where you write it</th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
 <td><code>$@</code></td>
 <td>The target</td>
-<td><code>--output_file=$@</code></td>
+<td>In the command</td>
 </tr>
 <tr class="even">
 <td><code>$&lt;</code></td>
 <td>The first dependency</td>
-<td><code>--input_file=$&lt;</code></td>
+<td>In the command</td>
 </tr>
 <tr class="odd">
 <td><code>$^</code></td>
-<td>All the dependencies</td>
-<td><code>cat $^ &gt; $@</code></td>
+<td>All the dependencies, with a space between them</td>
+<td>In the command</td>
 </tr>
 <tr class="even">
-<td><code>%</code> in a pattern rule</td>
-<td>Any name, the same on both sides</td>
-<td><code>results/%.dat : data/%.txt scripts/wordcount.py</code></td>
+<td><code>%</code></td>
+<td>A blank to fill in: any name, the same on both sides</td>
+<td>On the rule line (target and dependencies)</td>
 </tr>
 <tr class="odd">
 <td><code>$*</code></td>
-<td>What <code>%</code> matched</td>
-<td><code>results/figure/$*.png</code></td>
+<td>The text that <code>%</code> matched</td>
+<td>In the command</td>
 </tr>
 </tbody>
 </table>
-<p>A pattern rule replaces one rule per book:</p>
+<p>A <span class="term" tabindex="0" data-tip="A pattern rule is one rule that works for many files. You write a % where the file name changes, and Make fills it in with the name of the file you ask for. Here it lets one rule build results/isles.dat, results/abyss.dat and every other book, instead of one rule per book.">pattern rule</span> replaces one rule per book:</p>
 <div class="code-with-filename">
 <div class="code-with-filename-file">
 <pre><strong>Makefile</strong></pre>
@@ -605,11 +605,63 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5" data-filename="Makefile"><pre class="sourceCode makefile code-with-copy"><code class="sourceCode makefile"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="dv">results/%.dat :</span><span class="dt"> data/%.txt scripts/wordcount.py</span></span>
 <span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>	python scripts/wordcount.py --input_file=<span class="ch">$&lt;</span> --output_file=<span class="ch">$@</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
+<p>Run <code>make results/isles.dat</code>. Make fills in the blanks like this:</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Shortcut</th>
+<th>Becomes</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>%</code></td>
+<td><code>isles</code></td>
+</tr>
+<tr class="even">
+<td><code>$*</code></td>
+<td><code>isles</code> (the same text as <code>%</code>)</td>
+</tr>
+<tr class="odd">
+<td><code>$&lt;</code></td>
+<td><code>data/isles.txt</code></td>
+</tr>
+<tr class="even">
+<td><code>$@</code></td>
+<td><code>results/isles.dat</code></td>
+</tr>
+</tbody>
+</table>
+<p>So the command Make runs is:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb6"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="ex">python</span> scripts/wordcount.py <span class="at">--input_file</span><span class="op">=</span>data/isles.txt <span class="at">--output_file</span><span class="op">=</span>results/isles.dat</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span><code>%</code> and <code>$*</code> are not the same
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><code>%</code> is the blank, and you write it on the <strong>rule line</strong>. <code>$*</code> is the text that filled the blank, and you write it in the <strong>command</strong>. Make only fills in <code>%</code> on the rule line, so the command needs <code>$*</code>.</p>
+</div>
+</div>
+<p><code>$^</code> is handy when a step needs all its inputs, for example to join files. <code>cat</code> prints files one after another, and <code>&gt;</code> writes that output into a file:</p>
+<div class="code-with-filename">
+<div class="code-with-filename-file">
+<pre><strong>Makefile</strong></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb7" data-filename="Makefile"><pre class="sourceCode makefile code-with-copy"><code class="sourceCode makefile"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="dv">results/all_books.txt :</span><span class="dt"> results/isles.dat results/abyss.dat</span></span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a>	cat <span class="ch">$^</span> &gt; <span class="ch">$@</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>Make runs:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb8"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="fu">cat</span> results/isles.dat results/abyss.dat <span class="op">&gt;</span> results/all_books.txt</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </section>
 <section id="fix-common-problems" class="level2" data-number="7">
 <h2 data-number="7" class="anchored" data-anchor-id="fix-common-problems"><span class="header-section-number">7</span> Fix common problems</h2>
 <div class="callout callout-style-default callout-tip callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-2-contents" aria-controls="callout-2" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-3-contents" aria-controls="callout-3" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
@@ -618,7 +670,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-2" class="callout-2-contents callout-collapse collapse">
+<div id="callout-3" class="callout-3-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <table class="caption-top table">
 <colgroup>
