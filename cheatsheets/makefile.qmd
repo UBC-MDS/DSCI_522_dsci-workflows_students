@@ -128,19 +128,55 @@ For HTML, Quarto may also make a `reports/report_files/` folder: delete it in `c
 The textbook writes every rule out in full, which is easiest to read.
 Once that works, these make a long `Makefile` shorter:
 
-| Shortcut | Means | Example |
+| Shortcut | Means | Where you write it |
 |------|---------|---------|
-| `$@` | The target | `--output_file=$@` |
-| `$<` | The first dependency | `--input_file=$<` |
-| `$^` | All the dependencies | `cat $^ > $@` |
-| `%` in a pattern rule | Any name, the same on both sides | `results/%.dat : data/%.txt scripts/wordcount.py` |
-| `$*` | What `%` matched | `results/figure/$*.png` |
+| `$@` | The target | In the command |
+| `$<` | The first dependency | In the command |
+| `$^` | All the dependencies, with a space between them | In the command |
+| `%` | A blank to fill in: any name, the same on both sides | On the rule line (target and dependencies) |
+| `$*` | The text that `%` matched | In the command |
 
-A pattern rule replaces one rule per book:
+A [pattern rule]{.term tabindex="0" data-tip="A pattern rule is one rule that works for many files. You write a % where the file name changes, and Make fills it in with the name of the file you ask for. Here it lets one rule build results/isles.dat, results/abyss.dat and every other book, instead of one rule per book."} replaces one rule per book:
 
 ```{.makefile filename="Makefile"}
 results/%.dat : data/%.txt scripts/wordcount.py
 	python scripts/wordcount.py --input_file=$< --output_file=$@
+```
+
+Run `make results/isles.dat`. Make fills in the blanks like this:
+
+| Shortcut | Becomes |
+|------|---------|
+| `%` | `isles` |
+| `$*` | `isles` (the same text as `%`) |
+| `$<` | `data/isles.txt` |
+| `$@` | `results/isles.dat` |
+
+So the command Make runs is:
+
+```{.bash}
+python scripts/wordcount.py --input_file=data/isles.txt --output_file=results/isles.dat
+```
+
+::: {.callout-note}
+## `%` and `$*` are not the same
+`%` is the blank, and you write it on the **rule line**.
+`$*` is the text that filled the blank, and you write it in the **command**.
+Make only fills in `%` on the rule line, so the command needs `$*`.
+:::
+
+`$^` is handy when a step needs all its inputs, for example to join files.
+`cat` prints files one after another, and `>` writes that output into a file:
+
+```{.makefile filename="Makefile"}
+results/all_books.txt : results/isles.dat results/abyss.dat
+	cat $^ > $@
+```
+
+Make runs:
+
+```{.bash}
+cat results/isles.dat results/abyss.dat > results/all_books.txt
 ```
 
 ## Fix common problems
