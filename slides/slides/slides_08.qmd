@@ -77,6 +77,49 @@ Source: [Waymo](https://waymo.com/waymo-driver/)
 Link to M3: they already split their Quarto report into scripts. Ask: "which lines did you copy and paste more than once?" Those lines are good candidates for a function, and a function is something we can test. In M4, each team member writes at least one function with tests.
 :::
 
+## Where does a function live: `scripts/` or `src/`? {.small-code style="font-size: 0.85em;"}
+
+```{.bash}
+breast-cancer-predictor/
+├── scripts/
+│   └── download_data.py      # runs one step: reads arguments, writes files
+├── src/
+│   └── download_zip.py       # defines download_zip(), never run on its own
+└── tests/
+    └── test_download_zip.py  # imports download_zip() and checks it
+```
+
+::: {.incremental}
+* `scripts/`: **does** one step of the analysis. You run it from the terminal or the Makefile.
+* `src/`: **defines** functions. Scripts and tests import them.
+* Why split them? A test can import `download_zip()` and check it on toy data, without running the whole script.
+:::
+
+::: {.notes}
+Open the [example project 3.0.0](https://github.com/UBC-MDS/DSCI_522_project-template-breast-cancer-predictor/tree/3.0.0) if there is time, or just use this slide.
+
+1. A script is a step of the pipeline: click arguments, read a file, write a file. Hard to test, because it touches the disk and the internet.
+2. A function in `src/` takes inputs and returns an output. Easy to test: give it small toy data, check what comes back.
+3. So in M4, the code you want to test moves out of the script into a function in `src/`, and the script calls it.
+:::
+
+## Why does every script start with this line? {.small-code style="font-size: 0.85em;"}
+
+```{.python code-line-numbers="4,5|5|6"}
+import os
+import sys
+
+# let Python find the src folder, one level up from this script
+sys.path.append(os.path.join(os.path.dirname(__file__), ".."))
+from src.download_zip import download_zip
+```
+
+::: {.incremental}
+* `uv run python scripts/download_data.py`: Python looks for imports in the script's own folder: `scripts/`. There is no `src/` in there, so it will raise a `ModuleNotFoundError: No module named 'src'`
+* The line asks python to look for `src/` folder **one level up** (the project root).
+* Tests don't need it: `python -m pytest`, run from the project root, already looks in the root.
+:::
+
 ## Tests for your functions should ...
 ::: {.smaller style="font-size: 0.8em;"}
 ::: {.incremental}
