@@ -6971,6 +6971,20 @@
     "text": "When the real-world is out of your test scope…"
   },
   {
+    "objectID": "slides/slides/slides_08.html#where-does-a-function-live-scripts-or-src",
+    "href": "slides/slides/slides_08.html#where-does-a-function-live-scripts-or-src",
+    "title": "DSCI 522 Lecture 8",
+    "section": "Where does a function live: scripts/ or src/?",
+    "text": "Where does a function live: scripts/ or src/?\nbreast-cancer-predictor/\n├── scripts/\n│   └── download_data.py      # runs one step: reads arguments, writes files\n├── src/\n│   └── download_zip.py       # defines download_zip(), never run on its own\n└── tests/\n    └── test_download_zip.py  # imports download_zip() and checks it\n\nscripts/: does one step of the analysis. You run it from the terminal or the Makefile.\nsrc/: defines functions. Scripts and tests import them.\nWhy split them? A test can import download_zip() and check it on toy data, without running the whole script.\n\n\nOpen the example project 3.0.0 if there is time, or just use this slide.\n\nA script is a step of the pipeline: click arguments, read a file, write a file. Hard to test, because it touches the disk and the internet.\nA function in src/ takes inputs and returns an output. Easy to test: give it small toy data, check what comes back.\nSo in M4, the code you want to test moves out of the script into a function in src/, and the script calls it."
+  },
+  {
+    "objectID": "slides/slides/slides_08.html#why-does-every-script-start-with-this-line",
+    "href": "slides/slides/slides_08.html#why-does-every-script-start-with-this-line",
+    "title": "DSCI 522 Lecture 8",
+    "section": "Why does every script start with this line?",
+    "text": "Why does every script start with this line?\nimport os\nimport sys\n\n# let Python find the src folder, one level up from this script\nsys.path.append(os.path.join(os.path.dirname(__file__), \"..\"))\nfrom src.download_zip import download_zip\n\nuv run python scripts/download_data.py: Python looks for imports in the script’s own folder: scripts/. There is no src/ in there, so it will raise a ModuleNotFoundError: No module named 'src'\nThe line asks python to look for src/ folder one level up (the project root).\nTests don’t need it: python -m pytest, run from the project root, already looks in the root."
+  },
+  {
     "objectID": "slides/slides/slides_08.html#tests-for-your-functions-should",
     "href": "slides/slides/slides_08.html#tests-for-your-functions-should",
     "title": "DSCI 522 Lecture 8",
