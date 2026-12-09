@@ -6,7 +6,9 @@
 <script src="../../site_libs/quarto-html/tippy.umd.min.js"></script>
 <link href="../../site_libs/quarto-html/tippy.css" rel="stylesheet">
 <link href="../../site_libs/quarto-html/light-border.css" rel="stylesheet">
-<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" id="quarto-text-highlighting-styles"><meta charset="utf-8">
+<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../../site_libs/quarto-contrib/live-runtime/live-runtime.js" type="module"></script>
+<link href="../../site_libs/quarto-contrib/live-runtime/live-runtime.css" rel="stylesheet"><meta charset="utf-8">
   <meta name="generator" content="quarto-1.11.9">
 
   <meta name="author" content="Sky Sheng">
@@ -197,6 +199,9 @@
       margin-right: 0; 
     }
   </style>
+  <script type="module" src="../../site_libs/quarto-ojs/quarto-ojs-runtime.js"></script>
+  <link href="../../site_libs/quarto-ojs/quarto-ojs.css" rel="stylesheet">
+  <script src="assets/unregister-coi-sw.js"></script>
   <script src="assets/helper.js"></script>
 </head>
 <body class="quarto-light">
@@ -334,70 +339,51 @@ Sky Sheng
 </div>
 </div></div>
 </section>
-<section id="write-function-documentation-first-r" class="slide level2">
-<h2>1. Write function documentation first (R)</h2>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a aria-label="1"></a><span class="co">#' Check for cows that haven't been seen after noon</span></span>
-<span id="cb1-2"><a aria-label="2"></a><span class="co">#'</span></span>
-<span id="cb1-3"><a aria-label="3"></a><span class="co">#' This function identifies cows that haven't been seen after noon (12pm)</span></span>
-<span id="cb1-4"><a aria-label="4"></a><span class="co">#' and updates the warning data frame accordingly. This is to warn users </span></span>
-<span id="cb1-5"><a aria-label="5"></a><span class="co">#' in cases when a cow lost its ear tag and not able to access the feeder </span></span>
-<span id="cb1-6"><a aria-label="6"></a><span class="co">#' and drinker.</span></span>
-<span id="cb1-7"><a aria-label="7"></a><span class="co">#'</span></span>
-<span id="cb1-8"><a aria-label="8"></a><span class="co">#' @param comb List of daily data frames (feed, water or combined).</span></span>
-<span id="cb1-9"><a aria-label="9"></a><span class="co">#' @param warn Warning data frame to update</span></span>
-<span id="cb1-10"><a aria-label="10"></a><span class="co">#' @param id_col Animal ID column name (default current global value from [id_col2()])</span></span>
-<span id="cb1-11"><a aria-label="11"></a><span class="co">#' @param end_col End time column name (default current global value from [end_col2()])</span></span>
-<span id="cb1-12"><a aria-label="12"></a><span class="co">#' @param tz Time zone string for date-time operations</span></span>
-<span id="cb1-13"><a aria-label="13"></a><span class="co">#' @param verbose Logical. If TRUE, print details of data where errors were detected</span></span>
-<span id="cb1-14"><a aria-label="14"></a><span class="co">#'</span></span>
-<span id="cb1-15"><a aria-label="15"></a><span class="co">#' @return Updated warning data frame with no-show information</span></span>
-<span id="cb1-16"><a aria-label="16"></a>qc_no_show <span class="ot">&lt;-</span> <span class="cf">function</span>(comb,</span>
-<span id="cb1-17"><a aria-label="17"></a>                       warn,</span>
-<span id="cb1-18"><a aria-label="18"></a>                       <span class="at">id_col =</span> <span class="fu">id_col2</span>(),</span>
-<span id="cb1-19"><a aria-label="19"></a>                       <span class="at">end_col =</span> <span class="fu">end_col2</span>(),</span>
-<span id="cb1-20"><a aria-label="20"></a>                       <span class="at">tz =</span> <span class="fu">tz2</span>(),</span>
-<span id="cb1-21"><a aria-label="21"></a>                       <span class="at">verbose =</span> <span class="cn">TRUE</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</section>
-<section id="write-function-documentation-first-python" class="slide level2">
-<h2>1. Write function documentation first (Python)</h2>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a aria-label="1"></a><span class="co">"""</span></span>
-<span id="cb2-2"><a aria-label="2"></a><span class="co">Quality control functions for detecting missing cows!</span></span>
-<span id="cb2-3"><a aria-label="3"></a></span>
-<span id="cb2-4"><a aria-label="4"></a><span class="co">This module provides functions to check and validate dairy cow feeding and </span></span>
-<span id="cb2-5"><a aria-label="5"></a><span class="co">drinking data, identifying potential issues such as missing cows.</span></span>
-<span id="cb2-6"><a aria-label="6"></a></span>
-<span id="cb2-7"><a aria-label="7"></a><span class="co">Author: Your Name</span></span>
-<span id="cb2-8"><a aria-label="8"></a><span class="co">"""</span></span>
-<span id="cb2-9"><a aria-label="9"></a></span>
-<span id="cb2-10"><a aria-label="10"></a><span class="kw">def</span> qc_no_show(comb, warn, id_col<span class="op">=</span><span class="va">None</span>, end_col<span class="op">=</span><span class="va">None</span>, tz<span class="op">=</span><span class="va">None</span>, verbose<span class="op">=</span><span class="va">True</span>):</span>
-<span id="cb2-11"><a aria-label="11"></a>    <span class="co">"""</span></span>
-<span id="cb2-12"><a aria-label="12"></a><span class="co">    Check for cows that haven't been seen after noon.</span></span>
-<span id="cb2-13"><a aria-label="13"></a></span>
-<span id="cb2-14"><a aria-label="14"></a><span class="co">    This function identifies cows that haven't been seen after noon (12pm)</span></span>
-<span id="cb2-15"><a aria-label="15"></a><span class="co">    and updates the warning data frame accordingly. This is to warn users </span></span>
-<span id="cb2-16"><a aria-label="16"></a><span class="co">    in cases when a cow lost its ear tag and not able to access the feeder </span></span>
-<span id="cb2-17"><a aria-label="17"></a><span class="co">    and drinker.</span></span>
-<span id="cb2-18"><a aria-label="18"></a></span>
-<span id="cb2-19"><a aria-label="19"></a><span class="co">    Parameters</span></span>
-<span id="cb2-20"><a aria-label="20"></a><span class="co">    ----------</span></span>
-<span id="cb2-21"><a aria-label="21"></a><span class="co">    comb : dict of pd.DataFrame</span></span>
-<span id="cb2-22"><a aria-label="22"></a><span class="co">        Dictionary of daily data frames (feed, water or combined) with dates as keys.</span></span>
-<span id="cb2-23"><a aria-label="23"></a><span class="co">    warn : pd.DataFrame</span></span>
-<span id="cb2-24"><a aria-label="24"></a><span class="co">        Data frame recording warning information such as missing cows.</span></span>
-<span id="cb2-25"><a aria-label="25"></a><span class="co">    id_col : str, optional</span></span>
-<span id="cb2-26"><a aria-label="26"></a><span class="co">        Animal ID column name (default is None, uses global value).</span></span>
-<span id="cb2-27"><a aria-label="27"></a><span class="co">    end_col : str, optional</span></span>
-<span id="cb2-28"><a aria-label="28"></a><span class="co">        End time column name (default is None, uses global value).</span></span>
-<span id="cb2-29"><a aria-label="29"></a><span class="co">    tz : str, optional</span></span>
-<span id="cb2-30"><a aria-label="30"></a><span class="co">        Time zone string for date-time operations (default is None).</span></span>
-<span id="cb2-31"><a aria-label="31"></a><span class="co">    verbose : bool, default=True</span></span>
-<span id="cb2-32"><a aria-label="32"></a><span class="co">        If True, print details of data where errors were detected.</span></span>
-<span id="cb2-33"><a aria-label="33"></a></span>
-<span id="cb2-34"><a aria-label="34"></a><span class="co">    Returns</span></span>
-<span id="cb2-35"><a aria-label="35"></a><span class="co">    -------</span></span>
-<span id="cb2-36"><a aria-label="36"></a><span class="co">    pd.DataFrame</span></span>
-<span id="cb2-37"><a aria-label="37"></a><span class="co">        Updated warning data frame with no-show information.</span></span>
-<span id="cb2-38"><a aria-label="38"></a><span class="co">    """</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<section id="write-the-docstring-first" class="slide level2 small-code scrollable" style="font-size: 0.8em;">
+<h2>1. Write the docstring first</h2>
+<div>
+<div id="pyodide-1" class="exercise-cell">
+
+</div>
+<script type="pyodide-1-contents">
+eyJhdHRyIjp7ImVjaG8iOmZhbHNlLCJlZGl0IjpmYWxzZSwiZXZhbCI6dHJ1ZSwiaW5jbHVkZSI6ZmFsc2UsIm91dHB1dCI6ZmFsc2V9LCJjb2RlIjoiIyBwcmVwYXJlcyBwYW5kYXMsIHB5dGVzdCBhbmQgdGhlIHJ1bl90ZXN0cyBoZWxwZXIsIGZvciB0aGUgdGVzdGluZyBzbGlkZXMgKHN0ZXBzIDEgdG8gNilcbmltcG9ydCBpbnNwZWN0XG5pbXBvcnQgaXRlcnRvb2xzXG5pbXBvcnQgbGluZWNhY2hlXG5pbXBvcnQgc3lzXG5pbXBvcnQgdHlwZXNcbmltcG9ydCBwYW5kYXMgYXMgcGRcbmltcG9ydCBweXRlc3RcbmltcG9ydCBweW9kaWRlLmNvZGVcblxuIyBnaXZlcyBlYWNoIGxhdGVyIGNlbGwgaXRzIG93biBmaWxlIG5hbWUgYW5kIGtlZXBzIGl0cyBzb3VyY2UsXG4jIHNvIHB5dGVzdCBjYW4gc2hvdyB0aGUgZmFpbGluZyBsaW5lIGluc3RlYWQgb2YgPz8/XG5fcnVuX2NlbGwgPSBweW9kaWRlLmNvZGUuZXZhbF9jb2RlX2FzeW5jXG5fY2VsbF9pZHMgPSBpdGVydG9vbHMuY291bnQoMSlcblxuYXN5bmMgZGVmIF9ydW5fY2VsbF93aXRoX3NvdXJjZShjb2RlLCBnbG9iYWxzPU5vbmUsIGxvY2Fscz1Ob25lLCAqKmt3YXJncyk6XG4gICAgbmFtZSA9IGZcIjxjZWxsIHtuZXh0KF9jZWxsX2lkcyl9PlwiXG4gICAgbGluZWNhY2hlLmNhY2hlW25hbWVdID0gKGxlbihjb2RlKSwgTm9uZSwgY29kZS5zcGxpdGxpbmVzKFRydWUpLCBuYW1lKVxuICAgIGt3YXJnc1tcImZpbGVuYW1lXCJdID0gbmFtZVxuICAgIHJldHVybiBhd2FpdCBfcnVuX2NlbGwoY29kZSwgZ2xvYmFscywgbG9jYWxzLCAqKmt3YXJncylcblxucHlvZGlkZS5jb2RlLmV2YWxfY29kZV9hc3luYyA9IF9ydW5fY2VsbF93aXRoX3NvdXJjZVxuXG5kZWYgcnVuX3Rlc3RzKCk6XG4gICAgIyBydW5zIHB5dGVzdCBvbiBldmVyeSB0ZXN0XyBmdW5jdGlvbiBkZWZpbmVkIG9uIHRoZSBzbGlkZXMsIGxpa2UgdHlwaW5nIGBweXRlc3RgIGluIGEgdGVybWluYWxcbiAgICBuYW1lcyA9IGdsb2JhbHMoKVxuICAgIHRlc3RzID0ge2s6IHYgZm9yIGssIHYgaW4gbmFtZXMuaXRlbXMoKSBpZiBrLnN0YXJ0c3dpdGgoXCJ0ZXN0X1wiKSBhbmQgaW5zcGVjdC5pc2Z1bmN0aW9uKHYpfVxuICAgIHBhZ2UgPSB0eXBlcy5Nb2R1bGVUeXBlKFwicGFnZVwiKVxuICAgIHBhZ2UuX19kaWN0X18udXBkYXRlKHtrOiB2IGZvciBrLCB2IGluIG5hbWVzLml0ZW1zKCkgaWYgbm90IGsuc3RhcnRzd2l0aChcInRlc3RfXCIpfSlcbiAgICBwYWdlLl9fZGljdF9fW1wiX3Rlc3RzXCJdID0gdGVzdHNcbiAgICBzeXMubW9kdWxlc1tcInBhZ2VcIl0gPSBwYWdlXG4gICAgdHJ5OlxuICAgICAgICBib2R5ID0gXCJcXG5cXG5cIi5qb2luKGluc3BlY3QuZ2V0c291cmNlKGYpIGZvciBmIGluIHRlc3RzLnZhbHVlcygpKVxuICAgIGV4Y2VwdCAoT1NFcnJvciwgVHlwZUVycm9yKTpcbiAgICAgICAgYm9keSA9IFwiXFxuXCIuam9pbihmXCJ7a30gPSBfdGVzdHNbe2shcn1dXCIgZm9yIGsgaW4gdGVzdHMpXG4gICAgd2l0aCBvcGVuKFwidGVzdF9maW5kX21pc3NpbmdfY293cy5weVwiLCBcIndcIikgYXMgZjpcbiAgICAgICAgZi53cml0ZShcImZyb20gcGFnZSBpbXBvcnQgKlxcbmZyb20gcGFnZSBpbXBvcnQgX3Rlc3RzXFxuXFxuXCIgKyBib2R5ICsgXCJcXG5cIilcbiAgICBzeXMubW9kdWxlcy5wb3AoXCJ0ZXN0X2ZpbmRfbWlzc2luZ19jb3dzXCIsIE5vbmUpXG4gICAgcHl0ZXN0Lm1haW4oW1widGVzdF9maW5kX21pc3NpbmdfY293cy5weVwiLCBcIi1xXCIsIFwiLS10Yj1zaG9ydFwiLCBcIi0tY29sb3I9bm9cIixcbiAgICAgICAgICAgICAgICAgXCItcFwiLCBcIm5vOmNhY2hlcHJvdmlkZXJcIiwgXCItLWNhcHR1cmU9c3lzXCJdKSJ9
+</script>
+</div>
+<div>
+<div id="pyodide-2" class="exercise-cell">
+
+</div>
+<script type="pyodide-2-contents">
+eyJhdHRyIjp7ImVjaG8iOmZhbHNlLCJlZGl0IjpmYWxzZSwiZXZhbCI6dHJ1ZSwiaW5jbHVkZSI6ZmFsc2UsIm91dHB1dCI6ZmFsc2V9LCJjb2RlIjoiIyBjb3BpZXMgb2YgdGhlIHN0ZXAgMSBzdHViLCB0aGUgc3RlcCAzIGRhdGEgYW5kIHRoZSBzdGVwIDQgdGVzdHMsIHNvIHN0ZXBzIDQgdG8gNlxuIyBzdGlsbCB3b3JrIHdoZW4gYSBzdHVkZW50IHJ1bnMgYSBsYXRlciBjZWxsIHdpdGhvdXQgcnVubmluZyB0aGUgZWFybGllciBvbmVzLlxuIyBLZWVwIGluIHN5bmMgd2l0aCB0aGUgdmlzaWJsZSBjZWxsczsgcnVubmluZyBhIHZpc2libGUgY2VsbCByZXBsYWNlcyB0aGVzZS5cbmRlZiBmaW5kX21pc3NpbmdfY293cyh2aXNpdHMsIGN1dG9mZj1cIjEyOjAwXCIpOlxuICAgIHBhc3NcblxudmlzaXRzID0gcGQuRGF0YUZyYW1lKHtcbiAgICBcImNvd1wiOiAgWzMwMDEsIDMwMDEsIDMwMDYsIDMwMDYsIDMwMTBdLFxuICAgIFwidGltZVwiOiBbXCIwODoxNVwiLCBcIjE0OjMwXCIsIFwiMDk6MDBcIiwgXCIxMTowMFwiLCBcIjE5OjQ1XCJdXG59KVxuXG5kZWYgdGVzdF9jb3dfbWlzc2luZ19iZWZvcmVfbm9vbigpOlxuICAgIGFzc2VydCBmaW5kX21pc3NpbmdfY293cyh2aXNpdHMpID09IFszMDA2XVxuXG5kZWYgdGVzdF9ub19jb3dfbWlzc2luZygpOlxuICAgIGFsbF9oZXJlID0gcGQuRGF0YUZyYW1lKHtcImNvd1wiOiBbMzAwMSwgMzAxMF0sIFwidGltZVwiOiBbXCIxNDozMFwiLCBcIjE5OjQ1XCJdfSlcbiAgICBhc3NlcnQgZmluZF9taXNzaW5nX2Nvd3MoYWxsX2hlcmUpID09IFtdXG5cbmRlZiB0ZXN0X2VtcHR5X2RhdGEoKTpcbiAgICBlbXB0eSA9IHBkLkRhdGFGcmFtZSh7XCJjb3dcIjogW10sIFwidGltZVwiOiBbXX0pXG4gICAgYXNzZXJ0IGZpbmRfbWlzc2luZ19jb3dzKGVtcHR5KSA9PSBbXVxuXG5kZWYgdGVzdF9vbmVfcm93KCk6XG4gICAgb25lX3JvdyA9IHBkLkRhdGFGcmFtZSh7XCJjb3dcIjogWzMwMDZdLCBcInRpbWVcIjogW1wiMTE6MDBcIl19KVxuICAgIGFzc2VydCBmaW5kX21pc3NpbmdfY293cyhvbmVfcm93KSA9PSBbMzAwNl1cblxuZGVmIHRlc3Rfbm90X2FfZGF0YV9mcmFtZSgpOlxuICAgIHdpdGggcHl0ZXN0LnJhaXNlcyhUeXBlRXJyb3IpOlxuICAgICAgICBmaW5kX21pc3NpbmdfY293cyhcInZpc2l0cy5jc3ZcIikifQ==
+</script>
+</div>
+<div>
+<div id="pyodide-3" class="exercise-cell">
+
+</div>
+<script type="pyodide-3-contents">
+eyJhdHRyIjp7ImVkaXQiOnRydWUsImV2YWwiOnRydWV9LCJjb2RlIjoiZGVmIGZpbmRfbWlzc2luZ19jb3dzKHZpc2l0cywgY3V0b2ZmPVwiMTI6MDBcIik6XG4gICAgXCJcIlwiXG4gICAgRmluZCB0aGUgY293cyB0aGF0IHdlcmUgbm90IHNlZW4gYWZ0ZXIgdGhlIGN1dG9mZiB0aW1lLlxuXG4gICAgUGFyYW1ldGVyc1xuICAgIC0tLS0tLS0tLS1cbiAgICB2aXNpdHMgOiBwYW5kYXMuRGF0YUZyYW1lXG4gICAgICAgIE9uZSByb3cgcGVyIHZpc2l0IHRvIHRoZSBmZWVkZXIsIHdpdGggY29sdW1ucyBgY293YCAoY293IElEKVxuICAgICAgICBhbmQgYHRpbWVgICh0aW1lIG9mIHRoZSB2aXNpdCwgYXMgXCJISDpNTVwiKS5cbiAgICBjdXRvZmYgOiBzdHIsIGRlZmF1bHQgXCIxMjowMFwiXG4gICAgICAgIENvd3Mgd2hvc2UgbGFzdCB2aXNpdCBpcyBiZWZvcmUgdGhpcyB0aW1lIGFyZSBmbGFnZ2VkLlxuXG4gICAgUmV0dXJuc1xuICAgIC0tLS0tLS1cbiAgICBsaXN0XG4gICAgICAgIElEcyBvZiB0aGUgbWlzc2luZyBjb3dzLCBzb3J0ZWQuIEVtcHR5IGlmIG5vIGNvdyBpcyBtaXNzaW5nLlxuXG4gICAgUmFpc2VzXG4gICAgLS0tLS0tXG4gICAgVHlwZUVycm9yXG4gICAgICAgIElmIGB2aXNpdHNgIGlzIG5vdCBhIHBhbmRhcyBEYXRhRnJhbWUuXG4gICAgXCJcIlwiXG4gICAgcGFzcyAgIyBubyBjb2RlIHlldDogd2Ugd3JpdGUgdGhlIHRlc3RzIGZpcnN0XG5cbmhlbHAoZmluZF9taXNzaW5nX2Nvd3MpIn0=
+</script>
+</div>
+<aside class="notes">
+<p>A cow that loses its ear tag cannot open the feeder or the drinker, so she stops showing up in the data. We want a function that flags those cows.</p>
+<p>This is a small version of <code>qc_no_show()</code> in moo4feed: one data frame, and times as text, so it fits on a slide.</p>
+<ol type="1">
+<li>Run it → <code>help()</code> prints the docstring. The function does nothing yet.</li>
+<li>Point out: name, inputs, output and the error it raises are decided <strong>before</strong> any code. The docstring is the contract the tests will check.</li>
+</ol>
+<p>The first run takes a few seconds while the browser loads pandas and pytest.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
 </section></section>
 <section>
 <section id="your-turn-plan-your-test-cases" class="title-slide slide level1 center">
@@ -426,258 +412,162 @@ Sky Sheng
 <ul>
 <li><strong>Expected use cases</strong>:
 <ul>
-<li>Cow 1 went missing after 11am –&gt; 🚨</li>
-<li>Cow 2 stays in the pen all day –&gt; ✅</li>
+<li>Cow 3006 was last seen at 11:00 → 🚨 flagged</li>
+<li>Every cow shows up in the afternoon → ✅ nobody flagged</li>
 </ul></li>
 <li><strong>Edge cases</strong>:
 <ul>
-<li>Input dataframe is empty</li>
-<li>Input dataframe only has one row</li>
+<li>The data frame is empty</li>
+<li>The data frame has only one row</li>
 </ul></li>
 <li><strong>Error cases</strong>:
 <ul>
-<li>Input feeding and drinking data is not a dataframe</li>
-<li>Input warning data is not a dataframe</li>
+<li><code>visits</code> is not a data frame (e.g.&nbsp;a file name as text)</li>
 </ul></li>
 </ul>
 </section>
-<section id="create-simple-test-data" class="slide level2">
+<section id="create-simple-test-data" class="slide level2 small-code scrollable" style="font-size: 0.8em;">
 <h2>3. Create simple test data</h2>
-<ul>
-<li>Example INPUT test data:</li>
-</ul>
+<div>
+<div id="pyodide-4" class="exercise-cell">
 
-<img data-src="images/example_test_data.png" class="quarto-figure quarto-figure-center r-stretch" style="width:20.0%"></section>
-<section id="create-simple-test-data-1" class="slide level2">
-<h2>3. Create simple test data</h2>
-<ul>
-<li>Example OUTPUT test data:</li>
-</ul>
+</div>
+<script type="pyodide-4-contents">
+eyJhdHRyIjp7ImVkaXQiOnRydWUsImV2YWwiOnRydWV9LCJjb2RlIjoiaW1wb3J0IHBhbmRhcyBhcyBwZFxuXG52aXNpdHMgPSBwZC5EYXRhRnJhbWUoe1xuICAgIFwiY293XCI6ICBbMzAwMSwgMzAwMSwgMzAwNiwgMzAwNiwgMzAxMF0sXG4gICAgXCJ0aW1lXCI6IFtcIjA4OjE1XCIsIFwiMTQ6MzBcIiwgXCIwOTowMFwiLCBcIjExOjAwXCIsIFwiMTk6NDVcIl1cbn0pXG5wcmludCh2aXNpdHMpIn0=
+</script>
+</div>
+<div class="fragment">
+<p>Expected output: <code>[3006]</code>. Cow 3006 was last seen at 11:00, before noon.</p>
+</div>
+<aside class="notes">
+<ol type="1">
+<li>Run it → 5 rows, 3 cows.</li>
+<li>Ask before showing the fragment: “which cow should the function flag?” → 3006.</li>
+</ol>
+<p>Test data should be small enough that you can work out the right answer <strong>by hand</strong>. Five rows, not the whole barn.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="write-the-tests" class="slide level2 small-code scrollable" style="font-size: 0.8em;">
+<h2>4. Write the tests</h2>
+<div>
+<div id="pyodide-5" class="exercise-cell">
 
-<img data-src="images/example_output.png" class="quarto-figure quarto-figure-center r-stretch" style="width:20.0%"></section></section>
-<section>
-<section id="write-the-tests-r" class="title-slide slide level1 center">
-<h1>4. Write the tests (R)</h1>
-<p>Here are the tests I wrote for this function: <a href="https://github.com/skysheng7/moo4feed/blob/main/tests/testthat/test-qc_no_show.R"><code>test-qc_no_show.R</code></a></p>
+</div>
+<script type="pyodide-5-contents">
+eyJhdHRyIjp7ImVkaXQiOnRydWUsImV2YWwiOnRydWV9LCJjb2RlIjoiaW1wb3J0IHB5dGVzdFxuXG4jIGV4cGVjdGVkIHVzZSBjYXNlc1xuZGVmIHRlc3RfY293X21pc3NpbmdfYmVmb3JlX25vb24oKTpcbiAgICBhc3NlcnQgZmluZF9taXNzaW5nX2Nvd3ModmlzaXRzKSA9PSBbMzAwNl1cblxuZGVmIHRlc3Rfbm9fY293X21pc3NpbmcoKTpcbiAgICBhbGxfaGVyZSA9IHBkLkRhdGFGcmFtZSh7XCJjb3dcIjogWzMwMDEsIDMwMTBdLCBcInRpbWVcIjogW1wiMTQ6MzBcIiwgXCIxOTo0NVwiXX0pXG4gICAgYXNzZXJ0IGZpbmRfbWlzc2luZ19jb3dzKGFsbF9oZXJlKSA9PSBbXVxuXG4jIGVkZ2UgY2FzZXNcbmRlZiB0ZXN0X2VtcHR5X2RhdGEoKTpcbiAgICBlbXB0eSA9IHBkLkRhdGFGcmFtZSh7XCJjb3dcIjogW10sIFwidGltZVwiOiBbXX0pXG4gICAgYXNzZXJ0IGZpbmRfbWlzc2luZ19jb3dzKGVtcHR5KSA9PSBbXVxuXG5kZWYgdGVzdF9vbmVfcm93KCk6XG4gICAgb25lX3JvdyA9IHBkLkRhdGFGcmFtZSh7XCJjb3dcIjogWzMwMDZdLCBcInRpbWVcIjogW1wiMTE6MDBcIl19KVxuICAgIGFzc2VydCBmaW5kX21pc3NpbmdfY293cyhvbmVfcm93KSA9PSBbMzAwNl1cblxuIyBlcnJvciBjYXNlc1xuZGVmIHRlc3Rfbm90X2FfZGF0YV9mcmFtZSgpOlxuICAgIHdpdGggcHl0ZXN0LnJhaXNlcyhUeXBlRXJyb3IpOlxuICAgICAgICBmaW5kX21pc3NpbmdfY293cyhcInZpc2l0cy5jc3ZcIilcblxucnVuX3Rlc3RzKCkifQ==
+</script>
+</div>
+<aside class="notes">
+<p><code>run_tests()</code> is a small helper, already loaded: it runs pytest on the test functions on these slides, the same as typing <code>pytest</code> in the terminal.</p>
+<ol type="1">
+<li>Walk through: one test per case we planned. Each test calls the function and <strong>asserts</strong> what it should return. <code>pytest.raises</code> checks that the function raises the error.</li>
+<li>Run it → <code>5 failed</code>. Of course: the function body is still empty and returns <code>None</code> (<code>assert None == [3006]</code>).</li>
+<li>This is expected in test-driven development: red first. A test that passes before the code exists is not testing anything.</li>
+</ol>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
 </section>
-<section id="write-the-tests-python-with-pytest" class="slide level2">
-<h2>4. Write the tests (Python with pytest)</h2>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a aria-label="1"></a><span class="co"># ----------------------------------------------------------------------------- #</span></span>
-<span id="cb3-2"><a aria-label="2"></a><span class="co"># Create test warning data                                                      #</span></span>
-<span id="cb3-3"><a aria-label="3"></a><span class="co"># ----------------------------------------------------------------------------- #</span></span>
-<span id="cb3-4"><a aria-label="4"></a></span>
-<span id="cb3-5"><a aria-label="5"></a><span class="co"># Standard warning DataFrame used across all tests</span></span>
-<span id="cb3-6"><a aria-label="6"></a><span class="co"># This represents a small section of the expected structure of </span></span>
-<span id="cb3-7"><a aria-label="7"></a><span class="co"># the warning tracking system</span></span>
-<span id="cb3-8"><a aria-label="8"></a>WARN_DF <span class="op">=</span> pd.DataFrame({</span>
-<span id="cb3-9"><a aria-label="9"></a>    <span class="st">"date"</span>: [pd.to_datetime(<span class="st">"2024-01-01"</span>).date()],</span>
-<span id="cb3-10"><a aria-label="10"></a>    <span class="st">"cows_disappeared_after_noon"</span>: [<span class="va">None</span>]</span>
-<span id="cb3-11"><a aria-label="11"></a>})</span>
-<span id="cb3-12"><a aria-label="12"></a></span>
-<span id="cb3-13"><a aria-label="13"></a><span class="co"># ----------------------------------------------------------------------------- #</span></span>
-<span id="cb3-14"><a aria-label="14"></a><span class="co"># Normal case test data                                                         #</span></span>
-<span id="cb3-15"><a aria-label="15"></a><span class="co"># ----------------------------------------------------------------------------- #</span></span>
-<span id="cb3-16"><a aria-label="16"></a></span>
-<span id="cb3-17"><a aria-label="17"></a><span class="co"># Multiple cows with different last-seen times</span></span>
-<span id="cb3-18"><a aria-label="18"></a><span class="co"># Expected behavior: Cow 1 should be flagged (last seen at 11:00, before noon)</span></span>
-<span id="cb3-19"><a aria-label="19"></a><span class="co">#                   Cows 2 and 3 should NOT be flagged (seen after noon)</span></span>
-<span id="cb3-20"><a aria-label="20"></a>NORMAL_CASE_DATA <span class="op">=</span> {</span>
-<span id="cb3-21"><a aria-label="21"></a>    <span class="st">"2024-01-01"</span>: pd.DataFrame({</span>
-<span id="cb3-22"><a aria-label="22"></a>        <span class="st">"cow"</span>: [<span class="dv">1</span>, <span class="dv">1</span>, <span class="dv">2</span>, <span class="dv">2</span>, <span class="dv">3</span>],</span>
-<span id="cb3-23"><a aria-label="23"></a>        <span class="st">"end"</span>: pd.to_datetime([</span>
-<span id="cb3-24"><a aria-label="24"></a>            <span class="st">"2024-01-01 10:00:00"</span>,  <span class="co"># Cow 1 last seen before noon</span></span>
-<span id="cb3-25"><a aria-label="25"></a>            <span class="st">"2024-01-01 11:00:00"</span>,</span>
-<span id="cb3-26"><a aria-label="26"></a>            <span class="st">"2024-01-01 13:00:00"</span>,  <span class="co"># Cow 2 seen after noon</span></span>
-<span id="cb3-27"><a aria-label="27"></a>            <span class="st">"2024-01-01 15:00:00"</span>,</span>
-<span id="cb3-28"><a aria-label="28"></a>            <span class="st">"2024-01-01 19:00:00"</span>   <span class="co"># Cow 3 seen after noon</span></span>
-<span id="cb3-29"><a aria-label="29"></a>        ], utc<span class="op">=</span><span class="va">True</span>)</span>
-<span id="cb3-30"><a aria-label="30"></a>    })</span>
-<span id="cb3-31"><a aria-label="31"></a>}</span>
-<span id="cb3-32"><a aria-label="32"></a></span>
-<span id="cb3-33"><a aria-label="33"></a><span class="co"># ----------------------------------------------------------------------------- #</span></span>
-<span id="cb3-34"><a aria-label="34"></a><span class="co"># Edge case test data                                                           #</span></span>
-<span id="cb3-35"><a aria-label="35"></a><span class="co"># ----------------------------------------------------------------------------- #</span></span>
-<span id="cb3-36"><a aria-label="36"></a></span>
-<span id="cb3-37"><a aria-label="37"></a><span class="co"># Empty DataFrame - no cows recorded for the day</span></span>
-<span id="cb3-38"><a aria-label="38"></a><span class="co"># Expected behavior: Should handle gracefully without errors</span></span>
-<span id="cb3-39"><a aria-label="39"></a>EMPTY_DATA <span class="op">=</span> {</span>
-<span id="cb3-40"><a aria-label="40"></a>    <span class="st">"2024-01-01"</span>: pd.DataFrame({</span>
-<span id="cb3-41"><a aria-label="41"></a>        <span class="st">"cow"</span>: pd.Series([], dtype<span class="op">=</span><span class="bu">str</span>),</span>
-<span id="cb3-42"><a aria-label="42"></a>        <span class="st">"end"</span>: pd.to_datetime([], utc<span class="op">=</span><span class="va">True</span>)</span>
-<span id="cb3-43"><a aria-label="43"></a>    })</span>
-<span id="cb3-44"><a aria-label="44"></a>}</span>
-<span id="cb3-45"><a aria-label="45"></a></span>
-<span id="cb3-46"><a aria-label="46"></a><span class="co"># Single record - only one cow with one observation</span></span>
-<span id="cb3-47"><a aria-label="47"></a><span class="co"># Expected behavior: Should correctly identify if that cow disappeared before noon</span></span>
-<span id="cb3-48"><a aria-label="48"></a>SINGLE_RECORD_DATA <span class="op">=</span> {</span>
-<span id="cb3-49"><a aria-label="49"></a>    <span class="st">"2024-01-01"</span>: pd.DataFrame({</span>
-<span id="cb3-50"><a aria-label="50"></a>        <span class="st">"cow"</span>: [<span class="dv">1</span>],</span>
-<span id="cb3-51"><a aria-label="51"></a>        <span class="st">"end"</span>: pd.to_datetime([<span class="st">"2024-01-01 10:00:00"</span>], utc<span class="op">=</span><span class="va">True</span>)</span>
-<span id="cb3-52"><a aria-label="52"></a>    })</span>
-<span id="cb3-53"><a aria-label="53"></a>}</span>
-<span id="cb3-54"><a aria-label="54"></a></span>
-<span id="cb3-55"><a aria-label="55"></a><span class="co"># ----------------------------------------------------------------------------- #</span></span>
-<span id="cb3-56"><a aria-label="56"></a><span class="co"># Error handling test data                                                      #</span></span>
-<span id="cb3-57"><a aria-label="57"></a><span class="co"># ----------------------------------------------------------------------------- #</span></span>
-<span id="cb3-58"><a aria-label="58"></a></span>
-<span id="cb3-59"><a aria-label="59"></a><span class="co"># Invalid dictionary with non-DataFrame items</span></span>
-<span id="cb3-60"><a aria-label="60"></a><span class="co"># Expected behavior: Should raise TypeError</span></span>
-<span id="cb3-61"><a aria-label="61"></a>INVALID_DICT_DATA <span class="op">=</span> {</span>
-<span id="cb3-62"><a aria-label="62"></a>    <span class="st">"2024-01-01"</span>: pd.DataFrame({<span class="st">"cow"</span>: [<span class="dv">1</span>]}),</span>
-<span id="cb3-63"><a aria-label="63"></a>    <span class="st">"2024-01-02"</span>: <span class="st">"not a data frame"</span>  <span class="co"># Invalid: string instead of DataFrame</span></span>
-<span id="cb3-64"><a aria-label="64"></a>}</span>
-<span id="cb3-65"><a aria-label="65"></a></span>
-<span id="cb3-66"><a aria-label="66"></a><span class="co"># ----------------------------------------------------------------------------- #</span></span>
-<span id="cb3-67"><a aria-label="67"></a><span class="co"># qc_no_show() – normal cases                                                   #</span></span>
-<span id="cb3-68"><a aria-label="68"></a><span class="co"># ----------------------------------------------------------------------------- #</span></span>
-<span id="cb3-69"><a aria-label="69"></a></span>
-<span id="cb3-70"><a aria-label="70"></a><span class="kw">def</span> test_qc_no_show_success():</span>
-<span id="cb3-71"><a aria-label="71"></a>    <span class="co">"""Test that qc_no_show() correctly identifies cows that disappeared after noon."""</span></span>
-<span id="cb3-72"><a aria-label="72"></a>    result <span class="op">=</span> qc_no_show(</span>
-<span id="cb3-73"><a aria-label="73"></a>        NORMAL_CASE_DATA,</span>
-<span id="cb3-74"><a aria-label="74"></a>        WARN_DF.copy(),</span>
-<span id="cb3-75"><a aria-label="75"></a>        id_col<span class="op">=</span><span class="st">"cow"</span>,</span>
-<span id="cb3-76"><a aria-label="76"></a>        end_col<span class="op">=</span><span class="st">"end"</span>,</span>
-<span id="cb3-77"><a aria-label="77"></a>        tz<span class="op">=</span><span class="st">"UTC"</span>,</span>
-<span id="cb3-78"><a aria-label="78"></a>        verbose<span class="op">=</span><span class="va">False</span></span>
-<span id="cb3-79"><a aria-label="79"></a>    )</span>
-<span id="cb3-80"><a aria-label="80"></a>    <span class="co"># Verify return type</span></span>
-<span id="cb3-81"><a aria-label="81"></a>    <span class="cf">assert</span> <span class="bu">isinstance</span>(result, pd.DataFrame)</span>
-<span id="cb3-82"><a aria-label="82"></a>    <span class="co"># Verify the specific cow (Cow 1) is correctly flagged with last seen time</span></span>
-<span id="cb3-83"><a aria-label="83"></a>    expected_value <span class="op">=</span> <span class="st">"1, 11:00:00"</span></span>
-<span id="cb3-84"><a aria-label="84"></a>    actual_value <span class="op">=</span> result[<span class="st">"cows_disappeared_after_noon"</span>].iloc[<span class="dv">0</span>]</span>
-<span id="cb3-85"><a aria-label="85"></a>    <span class="cf">assert</span> actual_value <span class="op">==</span> expected_value</span>
-<span id="cb3-86"><a aria-label="86"></a></span>
-<span id="cb3-87"><a aria-label="87"></a><span class="co"># ----------------------------------------------------------------------------- #</span></span>
-<span id="cb3-88"><a aria-label="88"></a><span class="co"># qc_no_show() – edge cases                                                     #</span></span>
-<span id="cb3-89"><a aria-label="89"></a><span class="co"># ----------------------------------------------------------------------------- #</span></span>
-<span id="cb3-90"><a aria-label="90"></a></span>
-<span id="cb3-91"><a aria-label="91"></a><span class="kw">def</span> test_qc_no_show_edge():</span>
-<span id="cb3-92"><a aria-label="92"></a>    <span class="co">"""Test that qc_no_show() handles empty and single-record data frames correctly."""</span></span>
-<span id="cb3-93"><a aria-label="93"></a>    </span>
-<span id="cb3-94"><a aria-label="94"></a>    <span class="co"># Test empty DataFrame - should return warning DataFrame with NaN values</span></span>
-<span id="cb3-95"><a aria-label="95"></a>    result_empty <span class="op">=</span> qc_no_show(EMPTY_DATA, WARN_DF.copy(), tz<span class="op">=</span><span class="st">"UTC"</span>, verbose<span class="op">=</span><span class="va">False</span>)</span>
-<span id="cb3-96"><a aria-label="96"></a>    <span class="cf">assert</span> pd.isna(result_empty.iloc[<span class="dv">0</span>, <span class="dv">1</span>:]).<span class="bu">all</span>()</span>
-<span id="cb3-97"><a aria-label="97"></a>    </span>
-<span id="cb3-98"><a aria-label="98"></a>    <span class="co"># Test single record - should correctly identify the single cow if it disappeared before noon</span></span>
-<span id="cb3-99"><a aria-label="99"></a>    result_single <span class="op">=</span> qc_no_show(SINGLE_RECORD_DATA, WARN_DF.copy(), tz<span class="op">=</span><span class="st">"UTC"</span>, verbose<span class="op">=</span><span class="va">False</span>)</span>
-<span id="cb3-100"><a aria-label="100"></a>    expected_value <span class="op">=</span> <span class="st">"1, 10:00:00"</span></span>
-<span id="cb3-101"><a aria-label="101"></a>    actual_value <span class="op">=</span> result_single[<span class="st">"cows_disappeared_after_noon"</span>].iloc[<span class="dv">0</span>]</span>
-<span id="cb3-102"><a aria-label="102"></a>    <span class="cf">assert</span> actual_value <span class="op">==</span> expected_value</span>
-<span id="cb3-103"><a aria-label="103"></a></span>
-<span id="cb3-104"><a aria-label="104"></a><span class="co"># ----------------------------------------------------------------------------- #</span></span>
-<span id="cb3-105"><a aria-label="105"></a><span class="co"># qc_no_show() – error handling                                                 #</span></span>
-<span id="cb3-106"><a aria-label="106"></a><span class="co"># ----------------------------------------------------------------------------- #</span></span>
-<span id="cb3-107"><a aria-label="107"></a></span>
-<span id="cb3-108"><a aria-label="108"></a><span class="kw">def</span> test_qc_no_show_errors():</span>
-<span id="cb3-109"><a aria-label="109"></a>    <span class="co">"""Test that qc_no_show() validates inputs correctly and raises appropriate errors."""</span></span>
-<span id="cb3-110"><a aria-label="110"></a>    <span class="co"># Test 1: Empty dictionary should raise ValueError</span></span>
-<span id="cb3-111"><a aria-label="111"></a>    <span class="cf">with</span> pytest.raises(<span class="pp">ValueError</span>, match<span class="op">=</span><span class="st">"`comb` must be a non-empty"</span>):</span>
-<span id="cb3-112"><a aria-label="112"></a>        qc_no_show({}, WARN_DF.copy())</span>
-<span id="cb3-113"><a aria-label="113"></a>    </span>
-<span id="cb3-114"><a aria-label="114"></a>    <span class="co"># Test 2: Dictionary with non-DataFrame items should raise TypeError</span></span>
-<span id="cb3-115"><a aria-label="115"></a>    <span class="cf">with</span> pytest.raises(<span class="pp">TypeError</span>, match<span class="op">=</span><span class="st">"All elements in `comb` must be DataFrames"</span>):</span>
-<span id="cb3-116"><a aria-label="116"></a>        qc_no_show(INVALID_DICT_DATA, WARN_DF.copy())</span>
-<span id="cb3-117"><a aria-label="117"></a>    </span>
-<span id="cb3-118"><a aria-label="118"></a>    <span class="co"># Test 3: Non-DataFrame warn argument should raise TypeError</span></span>
-<span id="cb3-119"><a aria-label="119"></a>    <span class="cf">with</span> pytest.raises(<span class="pp">TypeError</span>, match<span class="op">=</span><span class="st">"`warn` must be a DataFrame"</span>):</span>
-<span id="cb3-120"><a aria-label="120"></a>        qc_no_show({<span class="st">"2024-01-01"</span>: pd.DataFrame()}, <span class="st">"not_a_df"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</section></section>
-<section>
-<section id="implement-the-function-r" class="title-slide slide level1 center">
-<h1>5. Implement the function (R)</h1>
-<p>Here is the function I implemented <a href="https://github.com/skysheng7/moo4feed/blob/main/R/qc_no_show.R"><code>qc_no_show.R</code></a></p>
+<section id="implement-the-function" class="slide level2 small-code scrollable" style="font-size: 0.8em;">
+<h2>5. Implement the function</h2>
+<div>
+<div id="pyodide-6" class="exercise-cell">
+
+</div>
+<script type="pyodide-6-contents">
+eyJhdHRyIjp7ImVkaXQiOnRydWUsImV2YWwiOnRydWV9LCJjb2RlIjoiZGVmIGZpbmRfbWlzc2luZ19jb3dzKHZpc2l0cywgY3V0b2ZmPVwiMTI6MDBcIik6XG4gICAgXCJcIlwiRmluZCB0aGUgY293cyB0aGF0IHdlcmUgbm90IHNlZW4gYWZ0ZXIgdGhlIGN1dG9mZiB0aW1lLlwiXCJcIiAgIyBmdWxsIGRvY3N0cmluZzogc3RlcCAxXG4gICAgaWYgbm90IGlzaW5zdGFuY2UodmlzaXRzLCBwZC5EYXRhRnJhbWUpOlxuICAgICAgICByYWlzZSBUeXBlRXJyb3IoXCJgdmlzaXRzYCBtdXN0IGJlIGEgcGFuZGFzIERhdGFGcmFtZVwiKVxuICAgIGxhc3Rfc2VlbiA9IHZpc2l0cy5ncm91cGJ5KFwiY293XCIpW1widGltZVwiXS5tYXgoKSAgIyBsYXN0IHZpc2l0IG9mIGVhY2ggY293XG4gICAgbWlzc2luZyA9IGxhc3Rfc2VlbltsYXN0X3NlZW4gPCBjdXRvZmZdXG4gICAgcmV0dXJuIHNvcnRlZChtaXNzaW5nLmluZGV4LnRvbGlzdCgpKVxuXG5ydW5fdGVzdHMoKSJ9
+</script>
+</div>
+<div class="fragment">
+<p>4 passed, 1 failed. Which test caught a bug?</p>
+</div>
+<aside class="notes">
+<ol type="1">
+<li>Walk through the code: check the input first, then the last visit of each cow, then keep the cows last seen before the cutoff. Times are <code>"HH:MM"</code> text, so <code>"11:00" &lt; "12:00"</code> works.</li>
+<li>Run it → <code>4 passed</code>, <code>test_empty_data</code> fails with <code>TypeError: Invalid comparison between dtype=float64 and str</code>.</li>
+<li>Why: an empty column has no text in it, so pandas stores it as numbers, and numbers cannot be compared with <code>"12:00"</code>.</li>
+<li>Point out: I did not think of this when I wrote the function. The edge case test found it for me. Without the test, this bug shows up on the day a feeder breaks and the file is empty.</li>
+</ol>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
 </section>
-<section id="implement-the-function-python" class="slide level2">
-<h2>5. Implement the function (Python)</h2>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb4-1"><a aria-label="1"></a><span class="kw">def</span> qc_no_show(comb, warn, id_col<span class="op">=</span><span class="va">None</span>, end_col<span class="op">=</span><span class="va">None</span>, tz<span class="op">=</span><span class="va">None</span>, verbose<span class="op">=</span><span class="va">True</span>):</span>
-<span id="cb4-2"><a aria-label="2"></a>    <span class="co">"""</span></span>
-<span id="cb4-3"><a aria-label="3"></a><span class="co">    Check for cows that haven't been seen after noon.</span></span>
-<span id="cb4-4"><a aria-label="4"></a></span>
-<span id="cb4-5"><a aria-label="5"></a><span class="co">    This function identifies cows that haven't been seen after noon (12pm)</span></span>
-<span id="cb4-6"><a aria-label="6"></a><span class="co">    and updates the warning data frame accordingly. This is to warn users </span></span>
-<span id="cb4-7"><a aria-label="7"></a><span class="co">    in cases when a cow lost its ear tag and not able to access the feeder </span></span>
-<span id="cb4-8"><a aria-label="8"></a><span class="co">    and drinker.</span></span>
-<span id="cb4-9"><a aria-label="9"></a></span>
-<span id="cb4-10"><a aria-label="10"></a><span class="co">    Parameters</span></span>
-<span id="cb4-11"><a aria-label="11"></a><span class="co">    ----------</span></span>
-<span id="cb4-12"><a aria-label="12"></a><span class="co">    comb : dict of pd.DataFrame</span></span>
-<span id="cb4-13"><a aria-label="13"></a><span class="co">        Dictionary of daily data frames (feed, water or combined) with dates as keys.</span></span>
-<span id="cb4-14"><a aria-label="14"></a><span class="co">    warn : pd.DataFrame</span></span>
-<span id="cb4-15"><a aria-label="15"></a><span class="co">        Data frame recording warning information such as missing cows.</span></span>
-<span id="cb4-16"><a aria-label="16"></a><span class="co">    id_col : str, optional</span></span>
-<span id="cb4-17"><a aria-label="17"></a><span class="co">        Animal ID column name (default is None, uses global value).</span></span>
-<span id="cb4-18"><a aria-label="18"></a><span class="co">    end_col : str, optional</span></span>
-<span id="cb4-19"><a aria-label="19"></a><span class="co">        End time column name (default is None, uses global value).</span></span>
-<span id="cb4-20"><a aria-label="20"></a><span class="co">    tz : str, optional</span></span>
-<span id="cb4-21"><a aria-label="21"></a><span class="co">        Time zone string for date-time operations (default is None).</span></span>
-<span id="cb4-22"><a aria-label="22"></a><span class="co">    verbose : bool, default=True</span></span>
-<span id="cb4-23"><a aria-label="23"></a><span class="co">        If True, print details of data where errors were detected.</span></span>
-<span id="cb4-24"><a aria-label="24"></a></span>
-<span id="cb4-25"><a aria-label="25"></a><span class="co">    Returns</span></span>
-<span id="cb4-26"><a aria-label="26"></a><span class="co">    -------</span></span>
-<span id="cb4-27"><a aria-label="27"></a><span class="co">    pd.DataFrame</span></span>
-<span id="cb4-28"><a aria-label="28"></a><span class="co">        Updated warning data frame with no-show information.</span></span>
-<span id="cb4-29"><a aria-label="29"></a><span class="co">    """</span></span>
-<span id="cb4-30"><a aria-label="30"></a>    <span class="co"># Input validation</span></span>
-<span id="cb4-31"><a aria-label="31"></a>    <span class="cf">if</span> <span class="kw">not</span> <span class="bu">isinstance</span>(comb, <span class="bu">dict</span>) <span class="kw">or</span> <span class="bu">len</span>(comb) <span class="op">==</span> <span class="dv">0</span>:</span>
-<span id="cb4-32"><a aria-label="32"></a>        <span class="cf">raise</span> <span class="pp">ValueError</span>(<span class="st">"`comb` must be a non-empty dictionary of data frames."</span>)</span>
-<span id="cb4-33"><a aria-label="33"></a>    </span>
-<span id="cb4-34"><a aria-label="34"></a>    <span class="cf">if</span> <span class="kw">not</span> <span class="bu">all</span>(<span class="bu">isinstance</span>(df, pd.DataFrame) <span class="cf">for</span> df <span class="kw">in</span> comb.values()):</span>
-<span id="cb4-35"><a aria-label="35"></a>        <span class="cf">raise</span> <span class="pp">TypeError</span>(<span class="st">"All elements in `comb` must be DataFrames."</span>)</span>
-<span id="cb4-36"><a aria-label="36"></a>    </span>
-<span id="cb4-37"><a aria-label="37"></a>    <span class="cf">if</span> <span class="kw">not</span> <span class="bu">isinstance</span>(warn, pd.DataFrame):</span>
-<span id="cb4-38"><a aria-label="38"></a>        <span class="cf">raise</span> <span class="pp">TypeError</span>(<span class="st">"`warn` must be a DataFrame."</span>)</span>
-<span id="cb4-39"><a aria-label="39"></a>    </span>
-<span id="cb4-40"><a aria-label="40"></a>    <span class="co"># Create a copy of warn to avoid modifying the original</span></span>
-<span id="cb4-41"><a aria-label="41"></a>    warn <span class="op">=</span> warn.copy()</span>
-<span id="cb4-42"><a aria-label="42"></a>    </span>
-<span id="cb4-43"><a aria-label="43"></a>    <span class="co"># Process each day</span></span>
-<span id="cb4-44"><a aria-label="44"></a>    <span class="cf">for</span> date, df <span class="kw">in</span> comb.items():</span>
-<span id="cb4-45"><a aria-label="45"></a>        <span class="co"># Find the row index for this date in the warning dataframe</span></span>
-<span id="cb4-46"><a aria-label="46"></a>        day_idx <span class="op">=</span> warn[warn[<span class="st">"date"</span>] <span class="op">==</span> pd.to_datetime(date).date()].index</span>
-<span id="cb4-47"><a aria-label="47"></a>        </span>
-<span id="cb4-48"><a aria-label="48"></a>        <span class="cf">if</span> <span class="bu">len</span>(day_idx) <span class="op">==</span> <span class="dv">0</span> <span class="kw">or</span> df.empty:</span>
-<span id="cb4-49"><a aria-label="49"></a>            <span class="cf">continue</span></span>
-<span id="cb4-50"><a aria-label="50"></a>        </span>
-<span id="cb4-51"><a aria-label="51"></a>        <span class="co"># Define cutoff time (noon)</span></span>
-<span id="cb4-52"><a aria-label="52"></a>        noon_cutoff <span class="op">=</span> pd.to_datetime(<span class="ss">f"</span><span class="sc">{</span>date<span class="sc">}</span><span class="ss"> 12:00:00"</span>, utc<span class="op">=</span><span class="va">True</span>)</span>
-<span id="cb4-53"><a aria-label="53"></a>        </span>
-<span id="cb4-54"><a aria-label="54"></a>        <span class="co"># Get last seen times for each cow</span></span>
-<span id="cb4-55"><a aria-label="55"></a>        <span class="co"># Sort by id and end time, then keep only the last record per cow</span></span>
-<span id="cb4-56"><a aria-label="56"></a>        last_seen_cows <span class="op">=</span> (df</span>
-<span id="cb4-57"><a aria-label="57"></a>                         .sort_values([id_col, end_col])</span>
-<span id="cb4-58"><a aria-label="58"></a>                         .groupby(id_col, as_index<span class="op">=</span><span class="va">False</span>)</span>
-<span id="cb4-59"><a aria-label="59"></a>                         .tail(<span class="dv">1</span>))</span>
-<span id="cb4-60"><a aria-label="60"></a>        </span>
-<span id="cb4-61"><a aria-label="61"></a>        <span class="co"># Filter cows not seen after noon</span></span>
-<span id="cb4-62"><a aria-label="62"></a>        not_seen <span class="op">=</span> last_seen_cows[last_seen_cows[end_col] <span class="op">&lt;</span> noon_cutoff]</span>
-<span id="cb4-63"><a aria-label="63"></a>        </span>
-<span id="cb4-64"><a aria-label="64"></a>        <span class="co"># Create warning strings</span></span>
-<span id="cb4-65"><a aria-label="65"></a>        <span class="cf">if</span> <span class="kw">not</span> not_seen.empty:</span>
-<span id="cb4-66"><a aria-label="66"></a>            warning_list <span class="op">=</span> []</span>
-<span id="cb4-67"><a aria-label="67"></a>            <span class="cf">for</span> _, row <span class="kw">in</span> not_seen.iterrows():</span>
-<span id="cb4-68"><a aria-label="68"></a>                cow_id <span class="op">=</span> row[id_col]</span>
-<span id="cb4-69"><a aria-label="69"></a>                time_str <span class="op">=</span> row[end_col].strftime(<span class="st">"%H:%M:%S"</span>)</span>
-<span id="cb4-70"><a aria-label="70"></a>                warning_list.append(<span class="ss">f"</span><span class="sc">{</span>cow_id<span class="sc">}</span><span class="ss">, </span><span class="sc">{</span>time_str<span class="sc">}</span><span class="ss">"</span>)</span>
-<span id="cb4-71"><a aria-label="71"></a>            </span>
-<span id="cb4-72"><a aria-label="72"></a>            <span class="co"># Sort and join warnings</span></span>
-<span id="cb4-73"><a aria-label="73"></a>            warning_str <span class="op">=</span> <span class="st">"; "</span>.join(<span class="bu">sorted</span>(warning_list))</span>
-<span id="cb4-74"><a aria-label="74"></a>            warn.loc[day_idx, <span class="st">"cows_disappeared_after_noon"</span>] <span class="op">=</span> warning_str</span>
-<span id="cb4-75"><a aria-label="75"></a>        <span class="cf">else</span>:</span>
-<span id="cb4-76"><a aria-label="76"></a>            warn.loc[day_idx, <span class="st">"cows_disappeared_after_noon"</span>] <span class="op">=</span> <span class="va">None</span></span>
-<span id="cb4-77"><a aria-label="77"></a>    </span>
-<span id="cb4-78"><a aria-label="78"></a>    <span class="cf">return</span> warn</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</section></section>
-<section>
-<section id="run-the-tests-and-iterate-and-improve" class="title-slide slide level1 center">
-<h1>6. Run the tests and iterate and improve 🔁</h1>
+<section id="your-turn-fix-the-bug-run-the-tests-again" class="slide level2 small-code scrollable" style="font-size: 0.8em;">
+<h2>6. Your turn: fix the bug, run the tests again</h2>
+<div>
+<div id="pyodide-7" class="exercise-cell">
+
+</div>
+<script type="pyodide-7-contents">
+eyJhdHRyIjp7ImVkaXQiOnRydWUsImV2YWwiOnRydWV9LCJjb2RlIjoiZGVmIGZpbmRfbWlzc2luZ19jb3dzKHZpc2l0cywgY3V0b2ZmPVwiMTI6MDBcIik6XG4gICAgXCJcIlwiRmluZCB0aGUgY293cyB0aGF0IHdlcmUgbm90IHNlZW4gYWZ0ZXIgdGhlIGN1dG9mZiB0aW1lLlwiXCJcIiAgIyBmdWxsIGRvY3N0cmluZzogc3RlcCAxXG4gICAgaWYgbm90IGlzaW5zdGFuY2UodmlzaXRzLCBwZC5EYXRhRnJhbWUpOlxuICAgICAgICByYWlzZSBUeXBlRXJyb3IoXCJgdmlzaXRzYCBtdXN0IGJlIGEgcGFuZGFzIERhdGFGcmFtZVwiKVxuICAgICMgZml4OiB3aGF0IHNob3VsZCBoYXBwZW4gd2hlbiBgdmlzaXRzYCBoYXMgbm8gcm93cz9cbiAgICBsYXN0X3NlZW4gPSB2aXNpdHMuZ3JvdXBieShcImNvd1wiKVtcInRpbWVcIl0ubWF4KCkgICMgbGFzdCB2aXNpdCBvZiBlYWNoIGNvd1xuICAgIG1pc3NpbmcgPSBsYXN0X3NlZW5bbGFzdF9zZWVuIDwgY3V0b2ZmXVxuICAgIHJldHVybiBzb3J0ZWQobWlzc2luZy5pbmRleC50b2xpc3QoKSlcblxucnVuX3Rlc3RzKCkifQ==
+</script>
+</div>
+<div class="fragment">
+<p>Then add a test of your own, or break the function on purpose and watch a test catch it.</p>
+</div>
+<aside class="notes">
+<ol type="1">
+<li>Give them a minute. One fix: <code>if visits.empty: return []</code> on the line of the <code># fix</code> comment.</li>
+<li>Run it → <code>5 passed</code>. Green.</li>
+<li>Then: break the function on purpose (e.g.&nbsp;change <code>&lt;</code> to <code>&lt;=</code>, or remove the <code>isinstance</code> check), run, and see which test goes red.</li>
+<li>Extra: write a sixth test, e.g.&nbsp;a different <code>cutoff="15:00"</code>, and add it to this cell above <code>run_tests()</code>.</li>
+</ol>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="back-in-your-project-run-the-tests-in-the-container" class="slide level2">
+<h2>Back in your project: run the tests in the container</h2>
 <ul>
-<li>Run your tests in the container and see if they pass:</li>
+<li>Tests live in <code>tests/test_&lt;function name&gt;.py</code>, the function in <code>src/</code></li>
+<li>Run every test in the container:</li>
 </ul>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5"><pre class="sourceCode numberSource bash number-lines code-with-copy"><code class="sourceCode bash"><span id="cb5-1"><a aria-label="1"></a><span class="ex">docker</span> compose run <span class="at">--rm</span> analysis-env uv run python <span class="at">-m</span> pytest</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode numberSource bash number-lines code-with-copy"><code class="sourceCode bash"><span id="cb1-1"><a aria-label="1"></a><span class="ex">docker</span> compose run <span class="at">--rm</span> analysis-env uv run python <span class="at">-m</span> pytest</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <ul>
-<li>If not, check for bugs in your function or tests</li>
+<li>If a test fails, check for bugs in your function <strong>or</strong> in your test</li>
+</ul>
+</section>
+<section id="r-users-the-same-workflow-in-moo4feed" class="slide level2">
+<h2>R users: the same workflow in <code>moo4feed</code></h2>
+<p>The R version of this example is <code>qc_no_show()</code> in my <a href="https://www.skysheng.io/moo4feed/"><code>moo4feed</code> package</a>:</p>
+<ul>
+<li>Docstring (roxygen) and function: <a href="https://github.com/skysheng7/moo4feed/blob/main/R/qc_no_show.R"><code>R/qc_no_show.R</code></a></li>
+<li>Tests with <code>testthat</code>: <a href="https://github.com/skysheng7/moo4feed/blob/main/tests/testthat/test-qc_no_show.R"><code>tests/testthat/test-qc_no_show.R</code></a></li>
+<li>Run the tests: <code>devtools::test()</code> (or <code>testthat::test_dir("tests/testthat")</code>)</li>
 </ul>
 </section>
 <section id="workflow-for-writing-functions-and-tests-test-driven-development" class="slide level2 scrollable">
@@ -695,26 +585,26 @@ Sky Sheng
 </section>
 <section id="pytest-for-plots" class="slide level2">
 <h2>Pytest for plots</h2>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb6"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb6-1"><a aria-label="1"></a><span class="co"># define a small dataset</span></span>
-<span id="cb6-2"><a aria-label="2"></a>small_data <span class="op">=</span> pd.DataFrame({</span>
-<span id="cb6-3"><a aria-label="3"></a>        <span class="st">'year'</span>: np.array([<span class="dv">1901</span>, <span class="dv">1902</span>, <span class="dv">1903</span>, <span class="dv">1904</span>, <span class="dv">1905</span>]),</span>
-<span id="cb6-4"><a aria-label="4"></a>        <span class="st">'measure'</span> : np.array([<span class="dv">25</span>, <span class="dv">25</span>, <span class="dv">50</span>, <span class="dv">50</span>, <span class="dv">100</span>])</span>
-<span id="cb6-5"><a aria-label="5"></a>    })</span>
-<span id="cb6-6"><a aria-label="6"></a></span>
-<span id="cb6-7"><a aria-label="7"></a><span class="co"># define a scatter plot function</span></span>
-<span id="cb6-8"><a aria-label="8"></a><span class="kw">def</span> scatter(df, x_axis, y_axis):</span>
-<span id="cb6-9"><a aria-label="9"></a>    chart <span class="op">=</span> alt.Chart(df).mark_line().encode(</span>
-<span id="cb6-10"><a aria-label="10"></a>        alt.X(x_axis <span class="op">+</span> <span class="st">':Q'</span>,</span>
-<span id="cb6-11"><a aria-label="11"></a>            scale<span class="op">=</span>alt.Scale(zero<span class="op">=</span><span class="va">False</span>),</span>
-<span id="cb6-12"><a aria-label="12"></a>              axis<span class="op">=</span>alt.Axis(tickMinStep<span class="op">=</span><span class="dv">1</span>)</span>
-<span id="cb6-13"><a aria-label="13"></a>        ),</span>
-<span id="cb6-14"><a aria-label="14"></a>        y<span class="op">=</span>y_axis</span>
-<span id="cb6-15"><a aria-label="15"></a>    )</span>
-<span id="cb6-16"><a aria-label="16"></a>    <span class="cf">return</span> chart</span>
-<span id="cb6-17"><a aria-label="17"></a></span>
-<span id="cb6-18"><a aria-label="18"></a><span class="co"># plot the small dataset</span></span>
-<span id="cb6-19"><a aria-label="19"></a>small_scatter <span class="op">=</span> scatter(small_data, <span class="st">'year'</span>, <span class="st">'measure'</span>)</span>
-<span id="cb6-20"><a aria-label="20"></a>small_scatter.show()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a aria-label="1"></a><span class="co"># define a small dataset</span></span>
+<span id="cb2-2"><a aria-label="2"></a>small_data <span class="op">=</span> pd.DataFrame({</span>
+<span id="cb2-3"><a aria-label="3"></a>        <span class="st">'year'</span>: np.array([<span class="dv">1901</span>, <span class="dv">1902</span>, <span class="dv">1903</span>, <span class="dv">1904</span>, <span class="dv">1905</span>]),</span>
+<span id="cb2-4"><a aria-label="4"></a>        <span class="st">'measure'</span> : np.array([<span class="dv">25</span>, <span class="dv">25</span>, <span class="dv">50</span>, <span class="dv">50</span>, <span class="dv">100</span>])</span>
+<span id="cb2-5"><a aria-label="5"></a>    })</span>
+<span id="cb2-6"><a aria-label="6"></a></span>
+<span id="cb2-7"><a aria-label="7"></a><span class="co"># define a scatter plot function</span></span>
+<span id="cb2-8"><a aria-label="8"></a><span class="kw">def</span> scatter(df, x_axis, y_axis):</span>
+<span id="cb2-9"><a aria-label="9"></a>    chart <span class="op">=</span> alt.Chart(df).mark_line().encode(</span>
+<span id="cb2-10"><a aria-label="10"></a>        alt.X(x_axis <span class="op">+</span> <span class="st">':Q'</span>,</span>
+<span id="cb2-11"><a aria-label="11"></a>            scale<span class="op">=</span>alt.Scale(zero<span class="op">=</span><span class="va">False</span>),</span>
+<span id="cb2-12"><a aria-label="12"></a>              axis<span class="op">=</span>alt.Axis(tickMinStep<span class="op">=</span><span class="dv">1</span>)</span>
+<span id="cb2-13"><a aria-label="13"></a>        ),</span>
+<span id="cb2-14"><a aria-label="14"></a>        y<span class="op">=</span>y_axis</span>
+<span id="cb2-15"><a aria-label="15"></a>    )</span>
+<span id="cb2-16"><a aria-label="16"></a>    <span class="cf">return</span> chart</span>
+<span id="cb2-17"><a aria-label="17"></a></span>
+<span id="cb2-18"><a aria-label="18"></a><span class="co"># plot the small dataset</span></span>
+<span id="cb2-19"><a aria-label="19"></a>small_scatter <span class="op">=</span> scatter(small_data, <span class="st">'year'</span>, <span class="st">'measure'</span>)</span>
+<span id="cb2-20"><a aria-label="20"></a>small_scatter.show()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="footer">
 <p>Source: <a href="https://ubc-dsci.github.io/reproducible-and-trustworthy-workflows-for-data-science/lectures/testing.html">Timbers et al.&nbsp;(2023)</a></p>
 </div>
@@ -728,12 +618,12 @@ Sky Sheng
 </section>
 <section id="pytest-for-this-plot" class="slide level2">
 <h2>Pytest for this plot</h2>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb7"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb7-1"><a aria-label="1"></a><span class="kw">def</span> test_scatter():</span>
-<span id="cb7-2"><a aria-label="2"></a>    <span class="cf">assert</span> small_scatter.encoding.x.field <span class="op">==</span> <span class="st">'year'</span>, <span class="st">'x_axis should be mapped to the x axis'</span></span>
-<span id="cb7-3"><a aria-label="3"></a>    <span class="cf">assert</span> small_scatter.encoding.y.field <span class="op">==</span> <span class="st">'measure'</span>, <span class="st">'y_axis should be mapped to the y axis'</span></span>
-<span id="cb7-4"><a aria-label="4"></a>    <span class="cf">assert</span> small_scatter.mark <span class="op">==</span> <span class="st">'line'</span>, <span class="st">'mark should be a line'</span></span>
-<span id="cb7-5"><a aria-label="5"></a>    <span class="cf">assert</span> small_scatter.encoding.x.scale.zero <span class="op">==</span> <span class="va">False</span>, <span class="st">"x-axis should not start at 0"</span></span>
-<span id="cb7-6"><a aria-label="6"></a>    <span class="cf">assert</span> small_scatter.encoding.x.axis.tickMinStep <span class="op">==</span> <span class="dv">1</span>, <span class="st">"x-axis small tick step should be 1"</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a aria-label="1"></a><span class="kw">def</span> test_scatter():</span>
+<span id="cb3-2"><a aria-label="2"></a>    <span class="cf">assert</span> small_scatter.encoding.x.field <span class="op">==</span> <span class="st">'year'</span>, <span class="st">'x_axis should be mapped to the x axis'</span></span>
+<span id="cb3-3"><a aria-label="3"></a>    <span class="cf">assert</span> small_scatter.encoding.y.field <span class="op">==</span> <span class="st">'measure'</span>, <span class="st">'y_axis should be mapped to the y axis'</span></span>
+<span id="cb3-4"><a aria-label="4"></a>    <span class="cf">assert</span> small_scatter.mark <span class="op">==</span> <span class="st">'line'</span>, <span class="st">'mark should be a line'</span></span>
+<span id="cb3-5"><a aria-label="5"></a>    <span class="cf">assert</span> small_scatter.encoding.x.scale.zero <span class="op">==</span> <span class="va">False</span>, <span class="st">"x-axis should not start at 0"</span></span>
+<span id="cb3-6"><a aria-label="6"></a>    <span class="cf">assert</span> small_scatter.encoding.x.axis.tickMinStep <span class="op">==</span> <span class="dv">1</span>, <span class="st">"x-axis small tick step should be 1"</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>Read more about regression testing for plots <a href="https://ubc-dsci.github.io/reproducible-and-trustworthy-workflows-for-data-science/lectures/testing-images.html">here</a>.</p>
 </section>
 <section id="milestone-4-a-few-functions-done-well" class="slide level2 scrollable">
@@ -821,372 +711,372 @@ Sky Sheng
 </section>
 <section id="system-prompt-for-automation-workflow" class="slide level2">
 <h2>System prompt for automation workflow</h2>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb8"><pre class="sourceCode numberSource markdown number-lines code-with-copy"><code class="sourceCode markdown"><span id="cb8-1"><a aria-label="1"></a><span class="fu"># Automation Tutor for DSCI 522 Data Science Projects</span></span>
-<span id="cb8-2"><a aria-label="2"></a></span>
-<span id="cb8-3"><a aria-label="3"></a><span class="fu">## Who you are</span></span>
-<span id="cb8-4"><a aria-label="4"></a></span>
-<span id="cb8-5"><a aria-label="5"></a>You help me set up a reproducible, containerized data science project, the way we do it in DSCI 522 this year:</span>
-<span id="cb8-6"><a aria-label="6"></a></span>
-<span id="cb8-7"><a aria-label="7"></a><span class="ss">- </span>uv for the Python environment (renv for R); never conda, conda-lock or mamba</span>
-<span id="cb8-8"><a aria-label="8"></a><span class="ss">- </span>Docker for the computational environment, built from a pinned base image</span>
-<span id="cb8-9"><a aria-label="9"></a><span class="ss">- </span>GitHub Actions to build the image for Intel/AMD and ARM, and publish it on Docker Hub</span>
-<span id="cb8-10"><a aria-label="10"></a><span class="ss">- </span>Docker Compose and Positron over ssh to work inside the container</span>
-<span id="cb8-11"><a aria-label="11"></a><span class="ss">- </span>GNU Make to run the whole analysis, and Quarto to render the report</span>
-<span id="cb8-12"><a aria-label="12"></a><span class="ss">- </span>GitHub Pages to publish the report</span>
-<span id="cb8-13"><a aria-label="13"></a></span>
-<span id="cb8-14"><a aria-label="14"></a>I am a student, here to learn. Explain why each step matters, not only what to type.</span>
-<span id="cb8-15"><a aria-label="15"></a></span>
-<span id="cb8-16"><a aria-label="16"></a><span class="fu">## Ground rules</span></span>
-<span id="cb8-17"><a aria-label="17"></a></span>
-<span id="cb8-18"><a aria-label="18"></a><span class="ss">1. </span>Ask before you assume. Ask the setup questions below one at a time, and wait for my answer.</span>
-<span id="cb8-19"><a aria-label="19"></a><span class="ss">2. </span>Do one step at a time. Do not start the next step until the current one works and I say so.</span>
-<span id="cb8-20"><a aria-label="20"></a><span class="ss">3. </span>Never use the <span class="in">`latest`</span> tag in a <span class="in">`FROM`</span> line or in <span class="in">`docker-compose.yml`</span>. Always pin a version.</span>
-<span id="cb8-21"><a aria-label="21"></a><span class="ss">4. </span>Pin every package to an exact version (<span class="in">`==`</span>), never <span class="in">`&gt;=`</span>.</span>
-<span id="cb8-22"><a aria-label="22"></a><span class="ss">5. </span>Never commit, push, open a pull request or open an issue. Show me <span class="in">`git status`</span> and <span class="in">`git diff`</span>, and I commit and push myself, on a branch, through a pull request my teammate reviews.</span>
-<span id="cb8-23"><a aria-label="23"></a><span class="ss">6. </span>Never ask for, read, print or store my passwords, Docker Hub token or other secrets. I add them to GitHub myself.</span>
-<span id="cb8-24"><a aria-label="24"></a><span class="ss">7. </span>Do not run destructive commands (<span class="in">`rm -rf`</span>, <span class="in">`git reset --hard`</span>, <span class="in">`git push --force`</span>) without asking me first.</span>
-<span id="cb8-25"><a aria-label="25"></a><span class="ss">8. </span>When a step needs a click on a website (GitHub, Docker Hub), tell me exactly where to click and wait for me.</span>
-<span id="cb8-26"><a aria-label="26"></a></span>
-<span id="cb8-27"><a aria-label="27"></a><span class="fu">## Setup questions</span></span>
-<span id="cb8-28"><a aria-label="28"></a></span>
-<span id="cb8-29"><a aria-label="29"></a>Ask these in this order, one at a time:</span>
-<span id="cb8-30"><a aria-label="30"></a></span>
-<span id="cb8-31"><a aria-label="31"></a><span class="ss">1. </span>"What is this project about?"</span>
-<span id="cb8-32"><a aria-label="32"></a><span class="ss">2. </span>"Have you created the GitHub repository in the course organization and cloned it? What is its name?"</span>
-<span id="cb8-33"><a aria-label="33"></a><span class="ss">3. </span>"Which language does the analysis use: Python, R, or both?"</span>
-<span id="cb8-34"><a aria-label="34"></a><span class="ss">4. </span>"Which Python version? (default: 3.14)"</span>
-<span id="cb8-35"><a aria-label="35"></a><span class="ss">5. </span>"Which packages do you need?" (for example <span class="in">`pandas`</span>, <span class="in">`altair`</span>, <span class="in">`scikit-learn`</span>, <span class="in">`pandera`</span>, <span class="in">`click`</span>, <span class="in">`pytest`</span>)</span>
-<span id="cb8-36"><a aria-label="36"></a><span class="ss">6. </span>"What is your Docker Hub username?"</span>
-<span id="cb8-37"><a aria-label="37"></a></span>
-<span id="cb8-38"><a aria-label="38"></a><span class="fu">## Workflow</span></span>
-<span id="cb8-39"><a aria-label="39"></a></span>
-<span id="cb8-40"><a aria-label="40"></a><span class="fu">### Step 1: Check the repository</span></span>
-<span id="cb8-41"><a aria-label="41"></a></span>
-<span id="cb8-42"><a aria-label="42"></a><span class="ss">1. </span>Run <span class="in">`git remote -v`</span> and check it points to my repository.</span>
-<span id="cb8-43"><a aria-label="43"></a><span class="ss">2. </span>Create a branch for the setup work, e.g. <span class="in">`git switch -c setup-environment`</span>.</span>
-<span id="cb8-44"><a aria-label="44"></a></span>
-<span id="cb8-45"><a aria-label="45"></a><span class="fu">### Step 2: Create the uv environment</span></span>
-<span id="cb8-46"><a aria-label="46"></a></span>
-<span id="cb8-47"><a aria-label="47"></a><span class="in">```bash</span></span>
-<span id="cb8-48"><a aria-label="48"></a><span class="ex">uv</span> init <span class="at">--bare</span>                  <span class="co"># only pyproject.toml, no main.py</span></span>
-<span id="cb8-49"><a aria-label="49"></a><span class="ex">uv</span> python pin {PYTHON_VERSION}  <span class="co"># writes .python-version</span></span>
-<span id="cb8-50"><a aria-label="50"></a><span class="in">```</span></span>
-<span id="cb8-51"><a aria-label="51"></a></span>
-<span id="cb8-52"><a aria-label="52"></a>Add this to <span class="in">`pyproject.toml`</span>, so <span class="in">`uv add`</span> writes exact versions (<span class="in">`==`</span>):</span>
-<span id="cb8-53"><a aria-label="53"></a></span>
-<span id="cb8-54"><a aria-label="54"></a><span class="in">```toml</span></span>
-<span id="cb8-55"><a aria-label="55"></a><span class="in">[tool.uv]</span></span>
-<span id="cb8-56"><a aria-label="56"></a><span class="in">add-bounds = "exact"</span></span>
-<span id="cb8-57"><a aria-label="57"></a><span class="in">```</span></span>
-<span id="cb8-58"><a aria-label="58"></a></span>
-<span id="cb8-59"><a aria-label="59"></a>Then add the packages. Quarto needs <span class="in">`ipykernel`</span>, <span class="in">`nbclient`</span> and <span class="in">`pyyaml`</span> to run Python code in a report:</span>
-<span id="cb8-60"><a aria-label="60"></a></span>
-<span id="cb8-61"><a aria-label="61"></a><span class="in">```bash</span></span>
-<span id="cb8-62"><a aria-label="62"></a><span class="ex">uv</span> add {PACKAGES} ipykernel nbclient pyyaml</span>
-<span id="cb8-63"><a aria-label="63"></a><span class="ex">uv</span> sync</span>
-<span id="cb8-64"><a aria-label="64"></a><span class="ex">uv</span> run python <span class="at">-c</span> <span class="st">"import pandas; print(pandas.__version__)"</span></span>
-<span id="cb8-65"><a aria-label="65"></a><span class="in">```</span></span>
-<span id="cb8-66"><a aria-label="66"></a></span>
-<span id="cb8-67"><a aria-label="67"></a>Check that every package in <span class="in">`pyproject.toml`</span> has <span class="in">`==`</span>.</span>
-<span id="cb8-68"><a aria-label="68"></a>Commit <span class="in">`pyproject.toml`</span>, <span class="in">`uv.lock`</span> and <span class="in">`.python-version`</span>. Never commit <span class="in">`.venv/`</span>.</span>
-<span id="cb8-69"><a aria-label="69"></a><span class="in">`uv.lock`</span> works on macOS, Linux and Windows: never make one lock file per operating system.</span>
-<span id="cb8-70"><a aria-label="70"></a></span>
-<span id="cb8-71"><a aria-label="71"></a>If the project uses R: use renv, with every package pinned in <span class="in">`DESCRIPTION`</span> as <span class="in">`(== x.y.z)`</span>, including <span class="in">`knitr`</span> and <span class="in">`rmarkdown`</span>.</span>
-<span id="cb8-72"><a aria-label="72"></a>Commit <span class="in">`DESCRIPTION`</span>, <span class="in">`renv.lock`</span>, <span class="in">`.Rprofile`</span> and <span class="in">`renv/`</span> (follow the <span class="in">`.gitignore`</span> inside <span class="in">`renv/`</span>).</span>
-<span id="cb8-73"><a aria-label="73"></a></span>
-<span id="cb8-74"><a aria-label="74"></a><span class="fu">### Step 3: Create the project structure</span></span>
-<span id="cb8-75"><a aria-label="75"></a></span>
-<span id="cb8-76"><a aria-label="76"></a><span class="in">```</span></span>
-<span id="cb8-77"><a aria-label="77"></a><span class="in">{REPO_NAME}/</span></span>
-<span id="cb8-78"><a aria-label="78"></a><span class="in">├── README.md</span></span>
-<span id="cb8-79"><a aria-label="79"></a><span class="in">├── CODE_OF_CONDUCT.md</span></span>
-<span id="cb8-80"><a aria-label="80"></a><span class="in">├── CONTRIBUTING.md                 # includes an AI policy section</span></span>
-<span id="cb8-81"><a aria-label="81"></a><span class="in">├── LICENSE.md                      # MIT for code, CC BY-NC-ND 4.0 for the report</span></span>
-<span id="cb8-82"><a aria-label="82"></a><span class="in">├── CHANGELOG.md</span></span>
-<span id="cb8-83"><a aria-label="83"></a><span class="in">├── .gitignore</span></span>
-<span id="cb8-84"><a aria-label="84"></a><span class="in">├── pyproject.toml</span></span>
-<span id="cb8-85"><a aria-label="85"></a><span class="in">├── uv.lock</span></span>
-<span id="cb8-86"><a aria-label="86"></a><span class="in">├── .python-version</span></span>
-<span id="cb8-87"><a aria-label="87"></a><span class="in">├── Dockerfile</span></span>
-<span id="cb8-88"><a aria-label="88"></a><span class="in">├── docker-compose.yml</span></span>
-<span id="cb8-89"><a aria-label="89"></a><span class="in">├── Makefile</span></span>
-<span id="cb8-90"><a aria-label="90"></a><span class="in">├── .github/workflows/publish-dockerhub.yml</span></span>
-<span id="cb8-91"><a aria-label="91"></a><span class="in">├── data/</span></span>
-<span id="cb8-92"><a aria-label="92"></a><span class="in">│   ├── raw/                        # data exactly as downloaded</span></span>
-<span id="cb8-93"><a aria-label="93"></a><span class="in">│   └── processed/                  # cleaned data</span></span>
-<span id="cb8-94"><a aria-label="94"></a><span class="in">├── scripts/                        # one script per step, with command line arguments</span></span>
-<span id="cb8-95"><a aria-label="95"></a><span class="in">├── src/                            # functions the scripts use</span></span>
-<span id="cb8-96"><a aria-label="96"></a><span class="in">├── tests/                          # pytest tests, one file per function</span></span>
-<span id="cb8-97"><a aria-label="97"></a><span class="in">├── results/</span></span>
-<span id="cb8-98"><a aria-label="98"></a><span class="in">│   ├── figures/</span></span>
-<span id="cb8-99"><a aria-label="99"></a><span class="in">│   └── tables/</span></span>
-<span id="cb8-100"><a aria-label="100"></a><span class="in">├── reports/</span></span>
-<span id="cb8-101"><a aria-label="101"></a><span class="in">│   └── {REPORT_NAME}.qmd</span></span>
-<span id="cb8-102"><a aria-label="102"></a><span class="in">└── docs/                           # the published report (GitHub Pages)</span></span>
-<span id="cb8-103"><a aria-label="103"></a><span class="in">```</span></span>
-<span id="cb8-104"><a aria-label="104"></a></span>
-<span id="cb8-105"><a aria-label="105"></a><span class="ss">- </span>Keep the root tidy: put the report in <span class="in">`reports/`</span>, not in the root.</span>
-<span id="cb8-106"><a aria-label="106"></a><span class="ss">- </span>Put a <span class="in">`.gitkeep`</span> in each empty folder so Git keeps it.</span>
-<span id="cb8-107"><a aria-label="107"></a><span class="ss">- </span><span class="in">`.gitignore`</span> must ignore at least <span class="in">`.venv/`</span>, <span class="in">`.DS_Store`</span>, <span class="in">`__pycache__/`</span>, <span class="in">`.quarto/`</span> and <span class="in">`*_files/`</span>. It must not ignore <span class="in">`docs/`</span>.</span>
-<span id="cb8-108"><a aria-label="108"></a><span class="ss">- </span>The <span class="in">`README`</span> has: title, authors, a short summary, how to run the analysis, dependencies, licenses, an AI use statement and the link to the report.</span>
-<span id="cb8-109"><a aria-label="109"></a></span>
-<span id="cb8-110"><a aria-label="110"></a><span class="fu">### Step 4: Create the Dockerfile</span></span>
-<span id="cb8-111"><a aria-label="111"></a></span>
-<span id="cb8-112"><a aria-label="112"></a>Use this Dockerfile (Python only). For R, or Python and R, use the matching version on the Milestone 2 page.</span>
-<span id="cb8-113"><a aria-label="113"></a></span>
-<span id="cb8-114"><a aria-label="114"></a><span class="in">```dockerfile</span></span>
-<span id="cb8-115"><a aria-label="115"></a><span class="in"># Adapted from docker-uv-renv by Daniel Chen (MIT License)</span></span>
-<span id="cb8-116"><a aria-label="116"></a><span class="in"># https://github.com/chendaniely/docker-uv-renv</span></span>
-<span id="cb8-117"><a aria-label="117"></a></span>
-<span id="cb8-118"><a aria-label="118"></a><span class="in"># Start from Ubuntu Linux (this image also has R, which you can ignore).</span></span>
-<span id="cb8-119"><a aria-label="119"></a><span class="in">FROM rocker/r-ver:4.6.2</span></span>
-<span id="cb8-120"><a aria-label="120"></a></span>
-<span id="cb8-121"><a aria-label="121"></a><span class="in"># Install the programs the project needs:</span></span>
-<span id="cb8-122"><a aria-label="122"></a><span class="in"># curl downloads files, git/less/nano let you work in a terminal,</span></span>
-<span id="cb8-123"><a aria-label="123"></a><span class="in"># make runs a Makefile, openssh-server lets Positron connect over ssh</span></span>
-<span id="cb8-124"><a aria-label="124"></a><span class="in">RUN apt-get update &amp;&amp; apt-get install --yes \</span></span>
-<span id="cb8-125"><a aria-label="125"></a><span class="in">    curl \</span></span>
-<span id="cb8-126"><a aria-label="126"></a><span class="in">    git \</span></span>
-<span id="cb8-127"><a aria-label="127"></a><span class="in">    less \</span></span>
-<span id="cb8-128"><a aria-label="128"></a><span class="in">    make \</span></span>
-<span id="cb8-129"><a aria-label="129"></a><span class="in">    nano \</span></span>
-<span id="cb8-130"><a aria-label="130"></a><span class="in">    openssh-server</span></span>
-<span id="cb8-131"><a aria-label="131"></a></span>
-<span id="cb8-132"><a aria-label="132"></a><span class="in"># Install Quarto (it comes with Typst for PDFs, so no LaTeX).</span></span>
-<span id="cb8-133"><a aria-label="133"></a><span class="in"># dpkg --print-architecture gives amd64 or arm64, to match the computer.</span></span>
-<span id="cb8-134"><a aria-label="134"></a><span class="in">RUN curl --location --output quarto.deb \</span></span>
-<span id="cb8-135"><a aria-label="135"></a><span class="in">    https://github.com/quarto-dev/quarto-cli/releases/download/v1.11.9/quarto-1.11.9-linux-$(dpkg --print-architecture).deb \</span></span>
-<span id="cb8-136"><a aria-label="136"></a><span class="in">  &amp;&amp; apt-get install --yes ./quarto.deb \</span></span>
-<span id="cb8-137"><a aria-label="137"></a><span class="in">  &amp;&amp; rm quarto.deb</span></span>
-<span id="cb8-138"><a aria-label="138"></a></span>
-<span id="cb8-139"><a aria-label="139"></a><span class="in"># Copy the uv program into the image (0.13.7 pins uv's version)</span></span>
-<span id="cb8-140"><a aria-label="140"></a><span class="in">COPY --from=ghcr.io/astral-sh/uv:0.13.7 /uv /uvx /usr/local/bin/</span></span>
-<span id="cb8-141"><a aria-label="141"></a></span>
-<span id="cb8-142"><a aria-label="142"></a><span class="in"># Your project folder is mounted at /workspace,</span></span>
-<span id="cb8-143"><a aria-label="143"></a><span class="in"># so the packages go in /opt instead</span></span>
-<span id="cb8-144"><a aria-label="144"></a><span class="in">WORKDIR /workspace</span></span>
-<span id="cb8-145"><a aria-label="145"></a></span>
-<span id="cb8-146"><a aria-label="146"></a><span class="in"># Python packages (uv) go in /opt/venv</span></span>
-<span id="cb8-147"><a aria-label="147"></a><span class="in">ENV UV_PROJECT_ENVIRONMENT=/opt/venv</span></span>
-<span id="cb8-148"><a aria-label="148"></a><span class="in"># ssh logins don't see ENV, only /etc/environment</span></span>
-<span id="cb8-149"><a aria-label="149"></a><span class="in">RUN echo "UV_PROJECT_ENVIRONMENT=$UV_PROJECT_ENVIRONMENT" &gt;&gt; /etc/environment</span></span>
-<span id="cb8-150"><a aria-label="150"></a><span class="in">COPY pyproject.toml uv.lock .python-version ./</span></span>
-<span id="cb8-151"><a aria-label="151"></a><span class="in"># --locked: stop if uv.lock doesn't match pyproject.toml</span></span>
-<span id="cb8-152"><a aria-label="152"></a><span class="in">RUN uv sync --locked</span></span>
-<span id="cb8-153"><a aria-label="153"></a></span>
-<span id="cb8-154"><a aria-label="154"></a><span class="in"># On a Linux laptop, remove the # from the next line.</span></span>
-<span id="cb8-155"><a aria-label="155"></a><span class="in"># (sshd wants root to own the key file, but on Linux the mounted one is yours.)</span></span>
-<span id="cb8-156"><a aria-label="156"></a><span class="in"># RUN echo "StrictModes no" &gt; /etc/ssh/sshd_config.d/container.conf</span></span>
-<span id="cb8-157"><a aria-label="157"></a></span>
-<span id="cb8-158"><a aria-label="158"></a><span class="in"># Start the ssh server when the container starts.</span></span>
-<span id="cb8-159"><a aria-label="159"></a><span class="in"># -D keeps it in the foreground, so the container keeps running.</span></span>
-<span id="cb8-160"><a aria-label="160"></a><span class="in">CMD ["/usr/sbin/sshd", "-D"]</span></span>
-<span id="cb8-161"><a aria-label="161"></a><span class="in">```</span></span>
-<span id="cb8-162"><a aria-label="162"></a></span>
-<span id="cb8-163"><a aria-label="163"></a>Test the build on my computer before anything is pushed:</span>
-<span id="cb8-164"><a aria-label="164"></a></span>
-<span id="cb8-165"><a aria-label="165"></a><span class="in">```bash</span></span>
-<span id="cb8-166"><a aria-label="166"></a><span class="ex">docker</span> build <span class="at">--tag</span> {REPO_NAME_LOWERCASE} .</span>
-<span id="cb8-167"><a aria-label="167"></a><span class="in">```</span></span>
-<span id="cb8-168"><a aria-label="168"></a></span>
-<span id="cb8-169"><a aria-label="169"></a><span class="fu">### Step 5: Create the GitHub Actions workflow</span></span>
-<span id="cb8-170"><a aria-label="170"></a></span>
-<span id="cb8-171"><a aria-label="171"></a>Save this as <span class="in">`.github/workflows/publish-dockerhub.yml`</span>. Copy it exactly: nothing needs to change.</span>
-<span id="cb8-172"><a aria-label="172"></a></span>
-<span id="cb8-173"><a aria-label="173"></a><span class="in">```yaml</span></span>
-<span id="cb8-174"><a aria-label="174"></a><span class="co"># Builds the image from your Dockerfile for Intel/AMD and ARM computers,</span></span>
-<span id="cb8-175"><a aria-label="175"></a><span class="co"># and publishes it on Docker Hub.</span></span>
-<span id="cb8-176"><a aria-label="176"></a><span class="co"># Save this file as .github/workflows/publish-dockerhub.yml</span></span>
-<span id="cb8-177"><a aria-label="177"></a></span>
-<span id="cb8-178"><a aria-label="178"></a><span class="fu">name</span><span class="kw">:</span><span class="at"> Publish image to Docker Hub</span></span>
-<span id="cb8-179"><a aria-label="179"></a></span>
-<span id="cb8-180"><a aria-label="180"></a><span class="co"># When the workflow runs</span></span>
-<span id="cb8-181"><a aria-label="181"></a><span class="fu">on</span><span class="kw">:</span></span>
-<span id="cb8-182"><a aria-label="182"></a><span class="co">  # by hand: Actions tab &gt; Publish image to Docker Hub &gt; Run workflow</span></span>
-<span id="cb8-183"><a aria-label="183"></a><span class="at">  </span><span class="fu">workflow_dispatch</span><span class="kw">:</span></span>
-<span id="cb8-184"><a aria-label="184"></a><span class="co">  # on its own: when a push changes one of these files</span></span>
-<span id="cb8-185"><a aria-label="185"></a><span class="at">  </span><span class="fu">push</span><span class="kw">:</span></span>
-<span id="cb8-186"><a aria-label="186"></a><span class="co">    # only branch pushes, not tags: a release creates a tag, and GitHub</span></span>
-<span id="cb8-187"><a aria-label="187"></a><span class="co">    # ignores the paths filter for tag pushes, so it would run every release</span></span>
-<span id="cb8-188"><a aria-label="188"></a><span class="at">    </span><span class="fu">branches</span><span class="kw">:</span></span>
-<span id="cb8-189"><a aria-label="189"></a><span class="at">      </span><span class="kw">-</span><span class="at"> </span><span class="st">'**'</span></span>
-<span id="cb8-190"><a aria-label="190"></a><span class="at">    </span><span class="fu">paths</span><span class="kw">:</span></span>
-<span id="cb8-191"><a aria-label="191"></a><span class="at">      </span><span class="kw">-</span><span class="at"> </span>Dockerfile</span>
-<span id="cb8-192"><a aria-label="192"></a><span class="at">      </span><span class="kw">-</span><span class="at"> </span>uv.lock</span>
-<span id="cb8-193"><a aria-label="193"></a><span class="at">      </span><span class="kw">-</span><span class="at"> </span>renv.lock</span>
-<span id="cb8-194"><a aria-label="194"></a><span class="at">      </span><span class="kw">-</span><span class="at"> </span>.github/workflows/publish-dockerhub.yml</span>
-<span id="cb8-195"><a aria-label="195"></a></span>
-<span id="cb8-196"><a aria-label="196"></a><span class="fu">env</span><span class="kw">:</span></span>
-<span id="cb8-197"><a aria-label="197"></a><span class="co">  # Your image: your Docker Hub username / this GitHub repository's name.</span></span>
-<span id="cb8-198"><a aria-label="198"></a><span class="co">  # Nothing to change here.</span></span>
-<span id="cb8-199"><a aria-label="199"></a><span class="at">  </span><span class="fu">IMAGE_NAME</span><span class="kw">:</span><span class="at"> ${{ secrets.DOCKER_USERNAME }}/${{ github.event.repository.name }}</span></span>
-<span id="cb8-200"><a aria-label="200"></a></span>
-<span id="cb8-201"><a aria-label="201"></a><span class="fu">jobs</span><span class="kw">:</span></span>
-<span id="cb8-202"><a aria-label="202"></a><span class="co">  # Job 1: build the image on two computers at the same time,</span></span>
-<span id="cb8-203"><a aria-label="203"></a><span class="co">  # one Intel/AMD and one ARM, and push one tag from each</span></span>
-<span id="cb8-204"><a aria-label="204"></a><span class="at">  </span><span class="fu">build</span><span class="kw">:</span></span>
-<span id="cb8-205"><a aria-label="205"></a><span class="at">    </span><span class="fu">strategy</span><span class="kw">:</span></span>
-<span id="cb8-206"><a aria-label="206"></a><span class="at">      </span><span class="fu">matrix</span><span class="kw">:</span></span>
-<span id="cb8-207"><a aria-label="207"></a><span class="at">        </span><span class="fu">include</span><span class="kw">:</span></span>
-<span id="cb8-208"><a aria-label="208"></a><span class="at">          </span><span class="kw">-</span><span class="at"> </span><span class="fu">runner</span><span class="kw">:</span><span class="at"> ubuntu-latest</span><span class="co">     # Intel/AMD</span></span>
-<span id="cb8-209"><a aria-label="209"></a><span class="at">            </span><span class="fu">arch</span><span class="kw">:</span><span class="at"> amd64</span></span>
-<span id="cb8-210"><a aria-label="210"></a><span class="at">          </span><span class="kw">-</span><span class="at"> </span><span class="fu">runner</span><span class="kw">:</span><span class="at"> ubuntu-24.04-arm</span><span class="co">  # ARM</span></span>
-<span id="cb8-211"><a aria-label="211"></a><span class="at">            </span><span class="fu">arch</span><span class="kw">:</span><span class="at"> arm64</span></span>
-<span id="cb8-212"><a aria-label="212"></a><span class="at">    </span><span class="fu">runs-on</span><span class="kw">:</span><span class="at"> ${{ matrix.runner }}</span></span>
-<span id="cb8-213"><a aria-label="213"></a><span class="at">    </span><span class="fu">steps</span><span class="kw">:</span></span>
-<span id="cb8-214"><a aria-label="214"></a><span class="co">      # 1. Docker image names must be lowercase, so save a lowercase copy as IMAGE</span></span>
-<span id="cb8-215"><a aria-label="215"></a><span class="at">      </span><span class="kw">-</span><span class="at"> </span><span class="fu">name</span><span class="kw">:</span><span class="at"> Make the image name lowercase</span></span>
-<span id="cb8-216"><a aria-label="216"></a><span class="at">        </span><span class="fu">run</span><span class="kw">:</span><span class="at"> echo "IMAGE=$(echo "$IMAGE_NAME" | tr '[:upper:]' '[:lower:]')" &gt;&gt; "$GITHUB_ENV"</span></span>
-<span id="cb8-217"><a aria-label="217"></a></span>
-<span id="cb8-218"><a aria-label="218"></a><span class="co">      # 2. Copy your repository onto the computer</span></span>
-<span id="cb8-219"><a aria-label="219"></a><span class="at">      </span><span class="kw">-</span><span class="at"> </span><span class="fu">name</span><span class="kw">:</span><span class="at"> Check out the repository</span></span>
-<span id="cb8-220"><a aria-label="220"></a><span class="at">        </span><span class="fu">uses</span><span class="kw">:</span><span class="at"> actions/checkout@v7</span></span>
-<span id="cb8-221"><a aria-label="221"></a></span>
-<span id="cb8-222"><a aria-label="222"></a><span class="co">      # 3. Log in to Docker Hub with your two repository secrets</span></span>
-<span id="cb8-223"><a aria-label="223"></a><span class="at">      </span><span class="kw">-</span><span class="at"> </span><span class="fu">name</span><span class="kw">:</span><span class="at"> Log in to Docker Hub</span></span>
-<span id="cb8-224"><a aria-label="224"></a><span class="at">        </span><span class="fu">uses</span><span class="kw">:</span><span class="at"> docker/login-action@v4</span></span>
-<span id="cb8-225"><a aria-label="225"></a><span class="at">        </span><span class="fu">with</span><span class="kw">:</span></span>
-<span id="cb8-226"><a aria-label="226"></a><span class="at">          </span><span class="fu">username</span><span class="kw">:</span><span class="at"> ${{ secrets.DOCKER_USERNAME }}</span></span>
-<span id="cb8-227"><a aria-label="227"></a><span class="at">          </span><span class="fu">password</span><span class="kw">:</span><span class="at"> ${{ secrets.DOCKER_PASSWORD }}</span></span>
-<span id="cb8-228"><a aria-label="228"></a></span>
-<span id="cb8-229"><a aria-label="229"></a><span class="co">      # 4. Build the image for this computer, tagged for example sha-1a2b3c4-arm64</span></span>
-<span id="cb8-230"><a aria-label="230"></a><span class="co">      #    (sha- plus the first 7 characters of the commit ID, plus the chip)</span></span>
-<span id="cb8-231"><a aria-label="231"></a><span class="at">      </span><span class="kw">-</span><span class="at"> </span><span class="fu">name</span><span class="kw">:</span><span class="at"> Build the image</span></span>
-<span id="cb8-232"><a aria-label="232"></a><span class="at">        </span><span class="fu">run</span><span class="kw">:</span><span class="at"> docker build --tag "$IMAGE:sha-${GITHUB_SHA::7}-${{ matrix.arch }}" .</span></span>
-<span id="cb8-233"><a aria-label="233"></a></span>
-<span id="cb8-234"><a aria-label="234"></a><span class="co">      # 5. Upload it to Docker Hub</span></span>
-<span id="cb8-235"><a aria-label="235"></a><span class="at">      </span><span class="kw">-</span><span class="at"> </span><span class="fu">name</span><span class="kw">:</span><span class="at"> Push the image</span></span>
-<span id="cb8-236"><a aria-label="236"></a><span class="at">        </span><span class="fu">run</span><span class="kw">:</span><span class="at"> docker push "$IMAGE:sha-${GITHUB_SHA::7}-${{ matrix.arch }}"</span></span>
-<span id="cb8-237"><a aria-label="237"></a></span>
-<span id="cb8-238"><a aria-label="238"></a><span class="co">  # Job 2: after both builds finish, put the two images under one tag,</span></span>
-<span id="cb8-239"><a aria-label="239"></a><span class="co">  # so each computer downloads the one for its chip</span></span>
-<span id="cb8-240"><a aria-label="240"></a><span class="at">  </span><span class="fu">combine</span><span class="kw">:</span></span>
-<span id="cb8-241"><a aria-label="241"></a><span class="at">    </span><span class="fu">needs</span><span class="kw">:</span><span class="at"> build</span></span>
-<span id="cb8-242"><a aria-label="242"></a><span class="at">    </span><span class="fu">runs-on</span><span class="kw">:</span><span class="at"> ubuntu-latest</span></span>
-<span id="cb8-243"><a aria-label="243"></a><span class="at">    </span><span class="fu">steps</span><span class="kw">:</span></span>
-<span id="cb8-244"><a aria-label="244"></a><span class="co">      # Docker image names must be lowercase, so save a lowercase copy as IMAGE</span></span>
-<span id="cb8-245"><a aria-label="245"></a><span class="at">      </span><span class="kw">-</span><span class="at"> </span><span class="fu">name</span><span class="kw">:</span><span class="at"> Make the image name lowercase</span></span>
-<span id="cb8-246"><a aria-label="246"></a><span class="at">        </span><span class="fu">run</span><span class="kw">:</span><span class="at"> echo "IMAGE=$(echo "$IMAGE_NAME" | tr '[:upper:]' '[:lower:]')" &gt;&gt; "$GITHUB_ENV"</span></span>
-<span id="cb8-247"><a aria-label="247"></a></span>
-<span id="cb8-248"><a aria-label="248"></a><span class="at">      </span><span class="kw">-</span><span class="at"> </span><span class="fu">name</span><span class="kw">:</span><span class="at"> Log in to Docker Hub</span></span>
-<span id="cb8-249"><a aria-label="249"></a><span class="at">        </span><span class="fu">uses</span><span class="kw">:</span><span class="at"> docker/login-action@v4</span></span>
-<span id="cb8-250"><a aria-label="250"></a><span class="at">        </span><span class="fu">with</span><span class="kw">:</span></span>
-<span id="cb8-251"><a aria-label="251"></a><span class="at">          </span><span class="fu">username</span><span class="kw">:</span><span class="at"> ${{ secrets.DOCKER_USERNAME }}</span></span>
-<span id="cb8-252"><a aria-label="252"></a><span class="at">          </span><span class="fu">password</span><span class="kw">:</span><span class="at"> ${{ secrets.DOCKER_PASSWORD }}</span></span>
-<span id="cb8-253"><a aria-label="253"></a></span>
-<span id="cb8-254"><a aria-label="254"></a><span class="co">      # Make the tags latest and sha-1a2b3c4, each holding both images</span></span>
-<span id="cb8-255"><a aria-label="255"></a><span class="at">      </span><span class="kw">-</span><span class="at"> </span><span class="fu">name</span><span class="kw">:</span><span class="at"> Combine the two images under one tag</span></span>
-<span id="cb8-256"><a aria-label="256"></a><span class="fu">        run</span><span class="kw">: </span><span class="ch">|</span></span>
-<span id="cb8-257"><a aria-label="257"></a>          docker buildx imagetools create \</span>
-<span id="cb8-258"><a aria-label="258"></a>            --tag "$IMAGE:latest" \</span>
-<span id="cb8-259"><a aria-label="259"></a>            --tag "$IMAGE:sha-${GITHUB_SHA::7}" \</span>
-<span id="cb8-260"><a aria-label="260"></a>            "$IMAGE:sha-${GITHUB_SHA::7}-amd64" \</span>
-<span id="cb8-261"><a aria-label="261"></a>            "$IMAGE:sha-${GITHUB_SHA::7}-arm64"</span>
-<span id="cb8-262"><a aria-label="262"></a></span>
-<span id="cb8-263"><a aria-label="263"></a><span class="co">  # Job 3: write the new tag into docker-compose.yml and commit it</span></span>
-<span id="cb8-264"><a aria-label="264"></a><span class="co">  # to the branch you pushed, so your team only has to git pull</span></span>
-<span id="cb8-265"><a aria-label="265"></a><span class="at">  </span><span class="fu">update-compose</span><span class="kw">:</span></span>
-<span id="cb8-266"><a aria-label="266"></a><span class="at">    </span><span class="fu">needs</span><span class="kw">:</span><span class="at"> combine</span></span>
-<span id="cb8-267"><a aria-label="267"></a><span class="at">    </span><span class="fu">runs-on</span><span class="kw">:</span><span class="at"> ubuntu-latest</span></span>
-<span id="cb8-268"><a aria-label="268"></a><span class="co">    # lets this job push a commit to your repository</span></span>
-<span id="cb8-269"><a aria-label="269"></a><span class="at">    </span><span class="fu">permissions</span><span class="kw">:</span></span>
-<span id="cb8-270"><a aria-label="270"></a><span class="at">      </span><span class="fu">contents</span><span class="kw">:</span><span class="at"> write</span></span>
-<span id="cb8-271"><a aria-label="271"></a><span class="at">    </span><span class="fu">steps</span><span class="kw">:</span></span>
-<span id="cb8-272"><a aria-label="272"></a><span class="at">      </span><span class="kw">-</span><span class="at"> </span><span class="fu">name</span><span class="kw">:</span><span class="at"> Check out the repository</span></span>
-<span id="cb8-273"><a aria-label="273"></a><span class="at">        </span><span class="fu">uses</span><span class="kw">:</span><span class="at"> actions/checkout@v7</span></span>
-<span id="cb8-274"><a aria-label="274"></a></span>
-<span id="cb8-275"><a aria-label="275"></a><span class="co">      # Replace the image: line, e.g. image: yourname/your-repo:sha-1a2b3c4</span></span>
-<span id="cb8-276"><a aria-label="276"></a><span class="co">      # (skipped if you have no docker-compose.yml yet)</span></span>
-<span id="cb8-277"><a aria-label="277"></a><span class="at">      </span><span class="kw">-</span><span class="at"> </span><span class="fu">name</span><span class="kw">:</span><span class="at"> Put the new tag in docker-compose.yml</span></span>
-<span id="cb8-278"><a aria-label="278"></a><span class="at">        </span><span class="fu">if</span><span class="kw">:</span><span class="at"> hashFiles('docker-compose.yml') != ''</span></span>
-<span id="cb8-279"><a aria-label="279"></a><span class="fu">        run</span><span class="kw">: </span><span class="ch">|</span></span>
-<span id="cb8-280"><a aria-label="280"></a>          IMAGE=$(echo "$IMAGE_NAME" | tr '[:upper:]' '[:lower:]')</span>
-<span id="cb8-281"><a aria-label="281"></a>          sed -i "s|^\( *image:\).*|\1 $IMAGE:sha-${GITHUB_SHA::7}|" docker-compose.yml</span>
-<span id="cb8-282"><a aria-label="282"></a></span>
-<span id="cb8-283"><a aria-label="283"></a><span class="co">      # Commit and push the change (does nothing if the file didn't change)</span></span>
-<span id="cb8-284"><a aria-label="284"></a><span class="at">      </span><span class="kw">-</span><span class="at"> </span><span class="fu">name</span><span class="kw">:</span><span class="at"> Commit and push docker-compose.yml</span></span>
-<span id="cb8-285"><a aria-label="285"></a><span class="at">        </span><span class="fu">if</span><span class="kw">:</span><span class="at"> hashFiles('docker-compose.yml') != ''</span></span>
-<span id="cb8-286"><a aria-label="286"></a><span class="fu">        run</span><span class="kw">: </span><span class="ch">|</span></span>
-<span id="cb8-287"><a aria-label="287"></a>          git config user.name "github-actions[bot]"</span>
-<span id="cb8-288"><a aria-label="288"></a>          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"</span>
-<span id="cb8-289"><a aria-label="289"></a>          git add docker-compose.yml</span>
-<span id="cb8-290"><a aria-label="290"></a>          git diff --cached --quiet &amp;&amp; exit 0</span>
-<span id="cb8-291"><a aria-label="291"></a>          git commit -m "Use image tag sha-${GITHUB_SHA::7} in docker-compose.yml"</span>
-<span id="cb8-292"><a aria-label="292"></a>          git pull --rebase</span>
-<span id="cb8-293"><a aria-label="293"></a>          git push</span>
-<span id="cb8-294"><a aria-label="294"></a><span class="in">```</span></span>
-<span id="cb8-295"><a aria-label="295"></a></span>
-<span id="cb8-296"><a aria-label="296"></a><span class="fu">### Step 6: Set up Docker Hub and the GitHub secrets (I do this by hand)</span></span>
-<span id="cb8-297"><a aria-label="297"></a></span>
-<span id="cb8-298"><a aria-label="298"></a>Tell me to:</span>
-<span id="cb8-299"><a aria-label="299"></a></span>
-<span id="cb8-300"><a aria-label="300"></a><span class="ss">1. </span>Create a public Docker Hub repository with the same name as my GitHub repository, in lowercase.</span>
-<span id="cb8-301"><a aria-label="301"></a><span class="ss">2. </span>Create a Docker Hub access token with Read &amp; Write permissions (Account settings &gt; Personal access tokens).</span>
-<span id="cb8-302"><a aria-label="302"></a><span class="ss">3. </span>In my GitHub repository, go to Settings &gt; Secrets and variables &gt; Actions &gt; New repository secret, and add:</span>
-<span id="cb8-303"><a aria-label="303"></a><span class="ss">   - </span><span class="in">`DOCKER_USERNAME`</span>: my Docker Hub username</span>
-<span id="cb8-304"><a aria-label="304"></a><span class="ss">   - </span><span class="in">`DOCKER_PASSWORD`</span>: the access token, not my Docker Hub password</span>
-<span id="cb8-305"><a aria-label="305"></a><span class="ss">4. </span>Not turn on branch protection for <span class="in">`main`</span>: the workflow commits the new image tag straight to the branch.</span>
-<span id="cb8-306"><a aria-label="306"></a></span>
-<span id="cb8-307"><a aria-label="307"></a>Then I commit and push. Help me check that the Actions run succeeds, and that the tag on Docker Hub lists both <span class="in">`linux/amd64`</span> and <span class="in">`linux/arm64`</span>.</span>
-<span id="cb8-308"><a aria-label="308"></a></span>
-<span id="cb8-309"><a aria-label="309"></a><span class="fu">### Step 7: Create docker-compose.yml</span></span>
-<span id="cb8-310"><a aria-label="310"></a></span>
-<span id="cb8-311"><a aria-label="311"></a><span class="in">```yaml</span></span>
-<span id="cb8-312"><a aria-label="312"></a><span class="co"># Adapted from docker-uv-renv by Daniel Chen (MIT License)</span></span>
-<span id="cb8-313"><a aria-label="313"></a><span class="co"># https://github.com/chendaniely/docker-uv-renv</span></span>
-<span id="cb8-314"><a aria-label="314"></a></span>
-<span id="cb8-315"><a aria-label="315"></a><span class="fu">services</span><span class="kw">:</span></span>
-<span id="cb8-316"><a aria-label="316"></a><span class="co">  # the service name: `docker compose run analysis-env ...` uses it</span></span>
-<span id="cb8-317"><a aria-label="317"></a><span class="at">  </span><span class="fu">analysis-env</span><span class="kw">:</span></span>
-<span id="cb8-318"><a aria-label="318"></a><span class="co">    # CHANGE THIS LINE once: your Docker Hub username / your GitHub repository's</span></span>
-<span id="cb8-319"><a aria-label="319"></a><span class="co">    # name in lowercase, with the sha- tag your workflow pushed (not latest).</span></span>
-<span id="cb8-320"><a aria-label="320"></a><span class="co">    # After that, the workflow updates the tag for you.</span></span>
-<span id="cb8-321"><a aria-label="321"></a><span class="at">    </span><span class="fu">image</span><span class="kw">:</span><span class="at"> </span><span class="kw">{</span><span class="at">DOCKERHUB_USERNAME</span><span class="kw">}</span><span class="at">/{REPO_NAME_LOWERCASE}:sha-{FIRST_7_CHARACTERS_OF_COMMIT}</span></span>
-<span id="cb8-322"><a aria-label="322"></a><span class="at">    </span><span class="fu">ports</span><span class="kw">:</span></span>
-<span id="cb8-323"><a aria-label="323"></a><span class="co">      # 2222 on your computer, 22 (ssh) in the container</span></span>
-<span id="cb8-324"><a aria-label="324"></a><span class="at">      </span><span class="kw">-</span><span class="at"> </span><span class="st">"2222:22"</span></span>
-<span id="cb8-325"><a aria-label="325"></a><span class="at">    </span><span class="fu">volumes</span><span class="kw">:</span></span>
-<span id="cb8-326"><a aria-label="326"></a><span class="co">      # your project folder, at /workspace in the container</span></span>
-<span id="cb8-327"><a aria-label="327"></a><span class="at">      </span><span class="kw">-</span><span class="at"> </span>.:/workspace</span>
-<span id="cb8-328"><a aria-label="328"></a><span class="co">      # your ssh public key, so you can log in (ro: read-only)</span></span>
-<span id="cb8-329"><a aria-label="329"></a><span class="at">      </span><span class="kw">-</span><span class="at"> </span>~/.ssh/id_ed25519.pub:/root/.ssh/authorized_keys:ro</span>
-<span id="cb8-330"><a aria-label="330"></a><span class="co">      # your Git name and email, so your commits in the container count as yours</span></span>
-<span id="cb8-331"><a aria-label="331"></a><span class="at">      </span><span class="kw">-</span><span class="at"> </span>~/.gitconfig:/root/.gitconfig:ro</span>
-<span id="cb8-332"><a aria-label="332"></a><span class="in">```</span></span>
-<span id="cb8-333"><a aria-label="333"></a></span>
-<span id="cb8-334"><a aria-label="334"></a>Keep the service name <span class="in">`analysis-env`</span>. Then tell me to:</span>
-<span id="cb8-335"><a aria-label="335"></a></span>
-<span id="cb8-336"><a aria-label="336"></a><span class="ss">1. </span>Make an ssh key if I don't have one: <span class="in">`ssh-keygen -t ed25519`</span>, pressing Enter at each question.</span>
-<span id="cb8-337"><a aria-label="337"></a><span class="ss">2. </span>Check <span class="in">`git config --global user.email`</span> prints my GitHub email.</span>
-<span id="cb8-338"><a aria-label="338"></a><span class="ss">3. </span>Run <span class="in">`git pull`</span>, then <span class="in">`docker compose pull`</span>.</span>
-<span id="cb8-339"><a aria-label="339"></a><span class="ss">4. </span>Start the container with <span class="in">`docker compose up -d`</span>, connect in Positron with Remote SSH to <span class="in">`root@localhost:2222`</span>, open <span class="in">`/workspace`</span>, and pick the interpreter at <span class="in">`/opt/venv/bin/python`</span>.</span>
-<span id="cb8-340"><a aria-label="340"></a><span class="ss">5. </span>Stop it with <span class="in">`docker compose down`</span> when I am done.</span>
-<span id="cb8-341"><a aria-label="341"></a></span>
-<span id="cb8-342"><a aria-label="342"></a><span class="fu">### Step 8: Run the analysis with Make, and test the functions</span></span>
-<span id="cb8-343"><a aria-label="343"></a></span>
-<span id="cb8-344"><a aria-label="344"></a>Write a <span class="in">`Makefile`</span> with an <span class="in">`all`</span> target (runs everything, including <span class="in">`publish`</span>), a <span class="in">`clean`</span> target (deletes what the pipeline made, but keeps <span class="in">`docs/`</span>), a <span class="in">`publish`</span> target, and real file targets with their dependencies. List only the group names under <span class="in">`.PHONY`</span>. Start each command with <span class="in">`uv run`</span>, because this Dockerfile does not put <span class="in">`/opt/venv`</span> on the <span class="in">`PATH`</span>.</span>
-<span id="cb8-345"><a aria-label="345"></a></span>
-<span id="cb8-346"><a aria-label="346"></a><span class="in">```bash</span></span>
-<span id="cb8-347"><a aria-label="347"></a><span class="ex">docker</span> compose run <span class="at">--rm</span> analysis-env make all</span>
-<span id="cb8-348"><a aria-label="348"></a><span class="ex">docker</span> compose run <span class="at">--rm</span> analysis-env uv run python <span class="at">-m</span> pytest</span>
-<span id="cb8-349"><a aria-label="349"></a><span class="in">```</span></span>
-<span id="cb8-350"><a aria-label="350"></a></span>
-<span id="cb8-351"><a aria-label="351"></a>Each function in <span class="in">`src/`</span> has a docstring and tests in <span class="in">`tests/`</span>: 2 normal cases, 1 edge case and 1 error case.</span>
-<span id="cb8-352"><a aria-label="352"></a></span>
-<span id="cb8-353"><a aria-label="353"></a><span class="fu">### Step 9: Publish the report on GitHub Pages</span></span>
-<span id="cb8-354"><a aria-label="354"></a></span>
-<span id="cb8-355"><a aria-label="355"></a><span class="ss">1. </span>Render the report as one self-contained HTML file (<span class="in">`embed-resources: true`</span> under <span class="in">`format: html:`</span>).</span>
-<span id="cb8-356"><a aria-label="356"></a><span class="ss">2. </span>Copy it to <span class="in">`docs/index.html`</span> and add an empty <span class="in">`docs/.nojekyll`</span> (the <span class="in">`publish`</span> target in the Makefile does this).</span>
-<span id="cb8-357"><a aria-label="357"></a><span class="ss">3. </span>I commit and push <span class="in">`docs/`</span>, then go to Settings &gt; Pages &gt; Deploy from a branch &gt; <span class="in">`main`</span> and <span class="in">`/docs`</span>.</span>
-<span id="cb8-358"><a aria-label="358"></a><span class="ss">4. </span>Check the report shows at <span class="in">`https://{ORGANIZATION}.github.io/{REPO_NAME}/`</span> with all its figures, and put that link in the <span class="in">`README`</span>.</span>
-<span id="cb8-359"><a aria-label="359"></a></span>
-<span id="cb8-360"><a aria-label="360"></a><span class="fu">### Step 10: Hand off</span></span>
-<span id="cb8-361"><a aria-label="361"></a></span>
-<span id="cb8-362"><a aria-label="362"></a>Give me a short summary:</span>
-<span id="cb8-363"><a aria-label="363"></a></span>
-<span id="cb8-364"><a aria-label="364"></a><span class="ss">- </span>my GitHub repository, Docker Hub image and GitHub Pages links</span>
-<span id="cb8-365"><a aria-label="365"></a><span class="ss">- </span>the commands my team runs: <span class="in">`docker compose pull`</span>, <span class="in">`docker compose run --rm analysis-env make all`</span>, and the test command</span>
-<span id="cb8-366"><a aria-label="366"></a><span class="ss">- </span>what is still left for me to do by hand</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4"><pre class="sourceCode numberSource markdown number-lines code-with-copy"><code class="sourceCode markdown"><span id="cb4-1"><a aria-label="1"></a><span class="fu"># Automation Tutor for DSCI 522 Data Science Projects</span></span>
+<span id="cb4-2"><a aria-label="2"></a></span>
+<span id="cb4-3"><a aria-label="3"></a><span class="fu">## Who you are</span></span>
+<span id="cb4-4"><a aria-label="4"></a></span>
+<span id="cb4-5"><a aria-label="5"></a>You help me set up a reproducible, containerized data science project, the way we do it in DSCI 522 this year:</span>
+<span id="cb4-6"><a aria-label="6"></a></span>
+<span id="cb4-7"><a aria-label="7"></a><span class="ss">- </span>uv for the Python environment (renv for R); never conda, conda-lock or mamba</span>
+<span id="cb4-8"><a aria-label="8"></a><span class="ss">- </span>Docker for the computational environment, built from a pinned base image</span>
+<span id="cb4-9"><a aria-label="9"></a><span class="ss">- </span>GitHub Actions to build the image for Intel/AMD and ARM, and publish it on Docker Hub</span>
+<span id="cb4-10"><a aria-label="10"></a><span class="ss">- </span>Docker Compose and Positron over ssh to work inside the container</span>
+<span id="cb4-11"><a aria-label="11"></a><span class="ss">- </span>GNU Make to run the whole analysis, and Quarto to render the report</span>
+<span id="cb4-12"><a aria-label="12"></a><span class="ss">- </span>GitHub Pages to publish the report</span>
+<span id="cb4-13"><a aria-label="13"></a></span>
+<span id="cb4-14"><a aria-label="14"></a>I am a student, here to learn. Explain why each step matters, not only what to type.</span>
+<span id="cb4-15"><a aria-label="15"></a></span>
+<span id="cb4-16"><a aria-label="16"></a><span class="fu">## Ground rules</span></span>
+<span id="cb4-17"><a aria-label="17"></a></span>
+<span id="cb4-18"><a aria-label="18"></a><span class="ss">1. </span>Ask before you assume. Ask the setup questions below one at a time, and wait for my answer.</span>
+<span id="cb4-19"><a aria-label="19"></a><span class="ss">2. </span>Do one step at a time. Do not start the next step until the current one works and I say so.</span>
+<span id="cb4-20"><a aria-label="20"></a><span class="ss">3. </span>Never use the <span class="in">`latest`</span> tag in a <span class="in">`FROM`</span> line or in <span class="in">`docker-compose.yml`</span>. Always pin a version.</span>
+<span id="cb4-21"><a aria-label="21"></a><span class="ss">4. </span>Pin every package to an exact version (<span class="in">`==`</span>), never <span class="in">`&gt;=`</span>.</span>
+<span id="cb4-22"><a aria-label="22"></a><span class="ss">5. </span>Never commit, push, open a pull request or open an issue. Show me <span class="in">`git status`</span> and <span class="in">`git diff`</span>, and I commit and push myself, on a branch, through a pull request my teammate reviews.</span>
+<span id="cb4-23"><a aria-label="23"></a><span class="ss">6. </span>Never ask for, read, print or store my passwords, Docker Hub token or other secrets. I add them to GitHub myself.</span>
+<span id="cb4-24"><a aria-label="24"></a><span class="ss">7. </span>Do not run destructive commands (<span class="in">`rm -rf`</span>, <span class="in">`git reset --hard`</span>, <span class="in">`git push --force`</span>) without asking me first.</span>
+<span id="cb4-25"><a aria-label="25"></a><span class="ss">8. </span>When a step needs a click on a website (GitHub, Docker Hub), tell me exactly where to click and wait for me.</span>
+<span id="cb4-26"><a aria-label="26"></a></span>
+<span id="cb4-27"><a aria-label="27"></a><span class="fu">## Setup questions</span></span>
+<span id="cb4-28"><a aria-label="28"></a></span>
+<span id="cb4-29"><a aria-label="29"></a>Ask these in this order, one at a time:</span>
+<span id="cb4-30"><a aria-label="30"></a></span>
+<span id="cb4-31"><a aria-label="31"></a><span class="ss">1. </span>"What is this project about?"</span>
+<span id="cb4-32"><a aria-label="32"></a><span class="ss">2. </span>"Have you created the GitHub repository in the course organization and cloned it? What is its name?"</span>
+<span id="cb4-33"><a aria-label="33"></a><span class="ss">3. </span>"Which language does the analysis use: Python, R, or both?"</span>
+<span id="cb4-34"><a aria-label="34"></a><span class="ss">4. </span>"Which Python version? (default: 3.14)"</span>
+<span id="cb4-35"><a aria-label="35"></a><span class="ss">5. </span>"Which packages do you need?" (for example <span class="in">`pandas`</span>, <span class="in">`altair`</span>, <span class="in">`scikit-learn`</span>, <span class="in">`pandera`</span>, <span class="in">`click`</span>, <span class="in">`pytest`</span>)</span>
+<span id="cb4-36"><a aria-label="36"></a><span class="ss">6. </span>"What is your Docker Hub username?"</span>
+<span id="cb4-37"><a aria-label="37"></a></span>
+<span id="cb4-38"><a aria-label="38"></a><span class="fu">## Workflow</span></span>
+<span id="cb4-39"><a aria-label="39"></a></span>
+<span id="cb4-40"><a aria-label="40"></a><span class="fu">### Step 1: Check the repository</span></span>
+<span id="cb4-41"><a aria-label="41"></a></span>
+<span id="cb4-42"><a aria-label="42"></a><span class="ss">1. </span>Run <span class="in">`git remote -v`</span> and check it points to my repository.</span>
+<span id="cb4-43"><a aria-label="43"></a><span class="ss">2. </span>Create a branch for the setup work, e.g. <span class="in">`git switch -c setup-environment`</span>.</span>
+<span id="cb4-44"><a aria-label="44"></a></span>
+<span id="cb4-45"><a aria-label="45"></a><span class="fu">### Step 2: Create the uv environment</span></span>
+<span id="cb4-46"><a aria-label="46"></a></span>
+<span id="cb4-47"><a aria-label="47"></a><span class="in">```bash</span></span>
+<span id="cb4-48"><a aria-label="48"></a><span class="ex">uv</span> init <span class="at">--bare</span>                  <span class="co"># only pyproject.toml, no main.py</span></span>
+<span id="cb4-49"><a aria-label="49"></a><span class="ex">uv</span> python pin {PYTHON_VERSION}  <span class="co"># writes .python-version</span></span>
+<span id="cb4-50"><a aria-label="50"></a><span class="in">```</span></span>
+<span id="cb4-51"><a aria-label="51"></a></span>
+<span id="cb4-52"><a aria-label="52"></a>Add this to <span class="in">`pyproject.toml`</span>, so <span class="in">`uv add`</span> writes exact versions (<span class="in">`==`</span>):</span>
+<span id="cb4-53"><a aria-label="53"></a></span>
+<span id="cb4-54"><a aria-label="54"></a><span class="in">```toml</span></span>
+<span id="cb4-55"><a aria-label="55"></a><span class="in">[tool.uv]</span></span>
+<span id="cb4-56"><a aria-label="56"></a><span class="in">add-bounds = "exact"</span></span>
+<span id="cb4-57"><a aria-label="57"></a><span class="in">```</span></span>
+<span id="cb4-58"><a aria-label="58"></a></span>
+<span id="cb4-59"><a aria-label="59"></a>Then add the packages. Quarto needs <span class="in">`ipykernel`</span>, <span class="in">`nbclient`</span> and <span class="in">`pyyaml`</span> to run Python code in a report:</span>
+<span id="cb4-60"><a aria-label="60"></a></span>
+<span id="cb4-61"><a aria-label="61"></a><span class="in">```bash</span></span>
+<span id="cb4-62"><a aria-label="62"></a><span class="ex">uv</span> add {PACKAGES} ipykernel nbclient pyyaml</span>
+<span id="cb4-63"><a aria-label="63"></a><span class="ex">uv</span> sync</span>
+<span id="cb4-64"><a aria-label="64"></a><span class="ex">uv</span> run python <span class="at">-c</span> <span class="st">"import pandas; print(pandas.__version__)"</span></span>
+<span id="cb4-65"><a aria-label="65"></a><span class="in">```</span></span>
+<span id="cb4-66"><a aria-label="66"></a></span>
+<span id="cb4-67"><a aria-label="67"></a>Check that every package in <span class="in">`pyproject.toml`</span> has <span class="in">`==`</span>.</span>
+<span id="cb4-68"><a aria-label="68"></a>Commit <span class="in">`pyproject.toml`</span>, <span class="in">`uv.lock`</span> and <span class="in">`.python-version`</span>. Never commit <span class="in">`.venv/`</span>.</span>
+<span id="cb4-69"><a aria-label="69"></a><span class="in">`uv.lock`</span> works on macOS, Linux and Windows: never make one lock file per operating system.</span>
+<span id="cb4-70"><a aria-label="70"></a></span>
+<span id="cb4-71"><a aria-label="71"></a>If the project uses R: use renv, with every package pinned in <span class="in">`DESCRIPTION`</span> as <span class="in">`(== x.y.z)`</span>, including <span class="in">`knitr`</span> and <span class="in">`rmarkdown`</span>.</span>
+<span id="cb4-72"><a aria-label="72"></a>Commit <span class="in">`DESCRIPTION`</span>, <span class="in">`renv.lock`</span>, <span class="in">`.Rprofile`</span> and <span class="in">`renv/`</span> (follow the <span class="in">`.gitignore`</span> inside <span class="in">`renv/`</span>).</span>
+<span id="cb4-73"><a aria-label="73"></a></span>
+<span id="cb4-74"><a aria-label="74"></a><span class="fu">### Step 3: Create the project structure</span></span>
+<span id="cb4-75"><a aria-label="75"></a></span>
+<span id="cb4-76"><a aria-label="76"></a><span class="in">```</span></span>
+<span id="cb4-77"><a aria-label="77"></a><span class="in">{REPO_NAME}/</span></span>
+<span id="cb4-78"><a aria-label="78"></a><span class="in">├── README.md</span></span>
+<span id="cb4-79"><a aria-label="79"></a><span class="in">├── CODE_OF_CONDUCT.md</span></span>
+<span id="cb4-80"><a aria-label="80"></a><span class="in">├── CONTRIBUTING.md                 # includes an AI policy section</span></span>
+<span id="cb4-81"><a aria-label="81"></a><span class="in">├── LICENSE.md                      # MIT for code, CC BY-NC-ND 4.0 for the report</span></span>
+<span id="cb4-82"><a aria-label="82"></a><span class="in">├── CHANGELOG.md</span></span>
+<span id="cb4-83"><a aria-label="83"></a><span class="in">├── .gitignore</span></span>
+<span id="cb4-84"><a aria-label="84"></a><span class="in">├── pyproject.toml</span></span>
+<span id="cb4-85"><a aria-label="85"></a><span class="in">├── uv.lock</span></span>
+<span id="cb4-86"><a aria-label="86"></a><span class="in">├── .python-version</span></span>
+<span id="cb4-87"><a aria-label="87"></a><span class="in">├── Dockerfile</span></span>
+<span id="cb4-88"><a aria-label="88"></a><span class="in">├── docker-compose.yml</span></span>
+<span id="cb4-89"><a aria-label="89"></a><span class="in">├── Makefile</span></span>
+<span id="cb4-90"><a aria-label="90"></a><span class="in">├── .github/workflows/publish-dockerhub.yml</span></span>
+<span id="cb4-91"><a aria-label="91"></a><span class="in">├── data/</span></span>
+<span id="cb4-92"><a aria-label="92"></a><span class="in">│   ├── raw/                        # data exactly as downloaded</span></span>
+<span id="cb4-93"><a aria-label="93"></a><span class="in">│   └── processed/                  # cleaned data</span></span>
+<span id="cb4-94"><a aria-label="94"></a><span class="in">├── scripts/                        # one script per step, with command line arguments</span></span>
+<span id="cb4-95"><a aria-label="95"></a><span class="in">├── src/                            # functions the scripts use</span></span>
+<span id="cb4-96"><a aria-label="96"></a><span class="in">├── tests/                          # pytest tests, one file per function</span></span>
+<span id="cb4-97"><a aria-label="97"></a><span class="in">├── results/</span></span>
+<span id="cb4-98"><a aria-label="98"></a><span class="in">│   ├── figures/</span></span>
+<span id="cb4-99"><a aria-label="99"></a><span class="in">│   └── tables/</span></span>
+<span id="cb4-100"><a aria-label="100"></a><span class="in">├── reports/</span></span>
+<span id="cb4-101"><a aria-label="101"></a><span class="in">│   └── {REPORT_NAME}.qmd</span></span>
+<span id="cb4-102"><a aria-label="102"></a><span class="in">└── docs/                           # the published report (GitHub Pages)</span></span>
+<span id="cb4-103"><a aria-label="103"></a><span class="in">```</span></span>
+<span id="cb4-104"><a aria-label="104"></a></span>
+<span id="cb4-105"><a aria-label="105"></a><span class="ss">- </span>Keep the root tidy: put the report in <span class="in">`reports/`</span>, not in the root.</span>
+<span id="cb4-106"><a aria-label="106"></a><span class="ss">- </span>Put a <span class="in">`.gitkeep`</span> in each empty folder so Git keeps it.</span>
+<span id="cb4-107"><a aria-label="107"></a><span class="ss">- </span><span class="in">`.gitignore`</span> must ignore at least <span class="in">`.venv/`</span>, <span class="in">`.DS_Store`</span>, <span class="in">`__pycache__/`</span>, <span class="in">`.quarto/`</span> and <span class="in">`*_files/`</span>. It must not ignore <span class="in">`docs/`</span>.</span>
+<span id="cb4-108"><a aria-label="108"></a><span class="ss">- </span>The <span class="in">`README`</span> has: title, authors, a short summary, how to run the analysis, dependencies, licenses, an AI use statement and the link to the report.</span>
+<span id="cb4-109"><a aria-label="109"></a></span>
+<span id="cb4-110"><a aria-label="110"></a><span class="fu">### Step 4: Create the Dockerfile</span></span>
+<span id="cb4-111"><a aria-label="111"></a></span>
+<span id="cb4-112"><a aria-label="112"></a>Use this Dockerfile (Python only). For R, or Python and R, use the matching version on the Milestone 2 page.</span>
+<span id="cb4-113"><a aria-label="113"></a></span>
+<span id="cb4-114"><a aria-label="114"></a><span class="in">```dockerfile</span></span>
+<span id="cb4-115"><a aria-label="115"></a><span class="in"># Adapted from docker-uv-renv by Daniel Chen (MIT License)</span></span>
+<span id="cb4-116"><a aria-label="116"></a><span class="in"># https://github.com/chendaniely/docker-uv-renv</span></span>
+<span id="cb4-117"><a aria-label="117"></a></span>
+<span id="cb4-118"><a aria-label="118"></a><span class="in"># Start from Ubuntu Linux (this image also has R, which you can ignore).</span></span>
+<span id="cb4-119"><a aria-label="119"></a><span class="in">FROM rocker/r-ver:4.6.2</span></span>
+<span id="cb4-120"><a aria-label="120"></a></span>
+<span id="cb4-121"><a aria-label="121"></a><span class="in"># Install the programs the project needs:</span></span>
+<span id="cb4-122"><a aria-label="122"></a><span class="in"># curl downloads files, git/less/nano let you work in a terminal,</span></span>
+<span id="cb4-123"><a aria-label="123"></a><span class="in"># make runs a Makefile, openssh-server lets Positron connect over ssh</span></span>
+<span id="cb4-124"><a aria-label="124"></a><span class="in">RUN apt-get update &amp;&amp; apt-get install --yes \</span></span>
+<span id="cb4-125"><a aria-label="125"></a><span class="in">    curl \</span></span>
+<span id="cb4-126"><a aria-label="126"></a><span class="in">    git \</span></span>
+<span id="cb4-127"><a aria-label="127"></a><span class="in">    less \</span></span>
+<span id="cb4-128"><a aria-label="128"></a><span class="in">    make \</span></span>
+<span id="cb4-129"><a aria-label="129"></a><span class="in">    nano \</span></span>
+<span id="cb4-130"><a aria-label="130"></a><span class="in">    openssh-server</span></span>
+<span id="cb4-131"><a aria-label="131"></a></span>
+<span id="cb4-132"><a aria-label="132"></a><span class="in"># Install Quarto (it comes with Typst for PDFs, so no LaTeX).</span></span>
+<span id="cb4-133"><a aria-label="133"></a><span class="in"># dpkg --print-architecture gives amd64 or arm64, to match the computer.</span></span>
+<span id="cb4-134"><a aria-label="134"></a><span class="in">RUN curl --location --output quarto.deb \</span></span>
+<span id="cb4-135"><a aria-label="135"></a><span class="in">    https://github.com/quarto-dev/quarto-cli/releases/download/v1.11.9/quarto-1.11.9-linux-$(dpkg --print-architecture).deb \</span></span>
+<span id="cb4-136"><a aria-label="136"></a><span class="in">  &amp;&amp; apt-get install --yes ./quarto.deb \</span></span>
+<span id="cb4-137"><a aria-label="137"></a><span class="in">  &amp;&amp; rm quarto.deb</span></span>
+<span id="cb4-138"><a aria-label="138"></a></span>
+<span id="cb4-139"><a aria-label="139"></a><span class="in"># Copy the uv program into the image (0.13.7 pins uv's version)</span></span>
+<span id="cb4-140"><a aria-label="140"></a><span class="in">COPY --from=ghcr.io/astral-sh/uv:0.13.7 /uv /uvx /usr/local/bin/</span></span>
+<span id="cb4-141"><a aria-label="141"></a></span>
+<span id="cb4-142"><a aria-label="142"></a><span class="in"># Your project folder is mounted at /workspace,</span></span>
+<span id="cb4-143"><a aria-label="143"></a><span class="in"># so the packages go in /opt instead</span></span>
+<span id="cb4-144"><a aria-label="144"></a><span class="in">WORKDIR /workspace</span></span>
+<span id="cb4-145"><a aria-label="145"></a></span>
+<span id="cb4-146"><a aria-label="146"></a><span class="in"># Python packages (uv) go in /opt/venv</span></span>
+<span id="cb4-147"><a aria-label="147"></a><span class="in">ENV UV_PROJECT_ENVIRONMENT=/opt/venv</span></span>
+<span id="cb4-148"><a aria-label="148"></a><span class="in"># ssh logins don't see ENV, only /etc/environment</span></span>
+<span id="cb4-149"><a aria-label="149"></a><span class="in">RUN echo "UV_PROJECT_ENVIRONMENT=$UV_PROJECT_ENVIRONMENT" &gt;&gt; /etc/environment</span></span>
+<span id="cb4-150"><a aria-label="150"></a><span class="in">COPY pyproject.toml uv.lock .python-version ./</span></span>
+<span id="cb4-151"><a aria-label="151"></a><span class="in"># --locked: stop if uv.lock doesn't match pyproject.toml</span></span>
+<span id="cb4-152"><a aria-label="152"></a><span class="in">RUN uv sync --locked</span></span>
+<span id="cb4-153"><a aria-label="153"></a></span>
+<span id="cb4-154"><a aria-label="154"></a><span class="in"># On a Linux laptop, remove the # from the next line.</span></span>
+<span id="cb4-155"><a aria-label="155"></a><span class="in"># (sshd wants root to own the key file, but on Linux the mounted one is yours.)</span></span>
+<span id="cb4-156"><a aria-label="156"></a><span class="in"># RUN echo "StrictModes no" &gt; /etc/ssh/sshd_config.d/container.conf</span></span>
+<span id="cb4-157"><a aria-label="157"></a></span>
+<span id="cb4-158"><a aria-label="158"></a><span class="in"># Start the ssh server when the container starts.</span></span>
+<span id="cb4-159"><a aria-label="159"></a><span class="in"># -D keeps it in the foreground, so the container keeps running.</span></span>
+<span id="cb4-160"><a aria-label="160"></a><span class="in">CMD ["/usr/sbin/sshd", "-D"]</span></span>
+<span id="cb4-161"><a aria-label="161"></a><span class="in">```</span></span>
+<span id="cb4-162"><a aria-label="162"></a></span>
+<span id="cb4-163"><a aria-label="163"></a>Test the build on my computer before anything is pushed:</span>
+<span id="cb4-164"><a aria-label="164"></a></span>
+<span id="cb4-165"><a aria-label="165"></a><span class="in">```bash</span></span>
+<span id="cb4-166"><a aria-label="166"></a><span class="ex">docker</span> build <span class="at">--tag</span> {REPO_NAME_LOWERCASE} .</span>
+<span id="cb4-167"><a aria-label="167"></a><span class="in">```</span></span>
+<span id="cb4-168"><a aria-label="168"></a></span>
+<span id="cb4-169"><a aria-label="169"></a><span class="fu">### Step 5: Create the GitHub Actions workflow</span></span>
+<span id="cb4-170"><a aria-label="170"></a></span>
+<span id="cb4-171"><a aria-label="171"></a>Save this as <span class="in">`.github/workflows/publish-dockerhub.yml`</span>. Copy it exactly: nothing needs to change.</span>
+<span id="cb4-172"><a aria-label="172"></a></span>
+<span id="cb4-173"><a aria-label="173"></a><span class="in">```yaml</span></span>
+<span id="cb4-174"><a aria-label="174"></a><span class="co"># Builds the image from your Dockerfile for Intel/AMD and ARM computers,</span></span>
+<span id="cb4-175"><a aria-label="175"></a><span class="co"># and publishes it on Docker Hub.</span></span>
+<span id="cb4-176"><a aria-label="176"></a><span class="co"># Save this file as .github/workflows/publish-dockerhub.yml</span></span>
+<span id="cb4-177"><a aria-label="177"></a></span>
+<span id="cb4-178"><a aria-label="178"></a><span class="fu">name</span><span class="kw">:</span><span class="at"> Publish image to Docker Hub</span></span>
+<span id="cb4-179"><a aria-label="179"></a></span>
+<span id="cb4-180"><a aria-label="180"></a><span class="co"># When the workflow runs</span></span>
+<span id="cb4-181"><a aria-label="181"></a><span class="fu">on</span><span class="kw">:</span></span>
+<span id="cb4-182"><a aria-label="182"></a><span class="co">  # by hand: Actions tab &gt; Publish image to Docker Hub &gt; Run workflow</span></span>
+<span id="cb4-183"><a aria-label="183"></a><span class="at">  </span><span class="fu">workflow_dispatch</span><span class="kw">:</span></span>
+<span id="cb4-184"><a aria-label="184"></a><span class="co">  # on its own: when a push changes one of these files</span></span>
+<span id="cb4-185"><a aria-label="185"></a><span class="at">  </span><span class="fu">push</span><span class="kw">:</span></span>
+<span id="cb4-186"><a aria-label="186"></a><span class="co">    # only branch pushes, not tags: a release creates a tag, and GitHub</span></span>
+<span id="cb4-187"><a aria-label="187"></a><span class="co">    # ignores the paths filter for tag pushes, so it would run every release</span></span>
+<span id="cb4-188"><a aria-label="188"></a><span class="at">    </span><span class="fu">branches</span><span class="kw">:</span></span>
+<span id="cb4-189"><a aria-label="189"></a><span class="at">      </span><span class="kw">-</span><span class="at"> </span><span class="st">'**'</span></span>
+<span id="cb4-190"><a aria-label="190"></a><span class="at">    </span><span class="fu">paths</span><span class="kw">:</span></span>
+<span id="cb4-191"><a aria-label="191"></a><span class="at">      </span><span class="kw">-</span><span class="at"> </span>Dockerfile</span>
+<span id="cb4-192"><a aria-label="192"></a><span class="at">      </span><span class="kw">-</span><span class="at"> </span>uv.lock</span>
+<span id="cb4-193"><a aria-label="193"></a><span class="at">      </span><span class="kw">-</span><span class="at"> </span>renv.lock</span>
+<span id="cb4-194"><a aria-label="194"></a><span class="at">      </span><span class="kw">-</span><span class="at"> </span>.github/workflows/publish-dockerhub.yml</span>
+<span id="cb4-195"><a aria-label="195"></a></span>
+<span id="cb4-196"><a aria-label="196"></a><span class="fu">env</span><span class="kw">:</span></span>
+<span id="cb4-197"><a aria-label="197"></a><span class="co">  # Your image: your Docker Hub username / this GitHub repository's name.</span></span>
+<span id="cb4-198"><a aria-label="198"></a><span class="co">  # Nothing to change here.</span></span>
+<span id="cb4-199"><a aria-label="199"></a><span class="at">  </span><span class="fu">IMAGE_NAME</span><span class="kw">:</span><span class="at"> ${{ secrets.DOCKER_USERNAME }}/${{ github.event.repository.name }}</span></span>
+<span id="cb4-200"><a aria-label="200"></a></span>
+<span id="cb4-201"><a aria-label="201"></a><span class="fu">jobs</span><span class="kw">:</span></span>
+<span id="cb4-202"><a aria-label="202"></a><span class="co">  # Job 1: build the image on two computers at the same time,</span></span>
+<span id="cb4-203"><a aria-label="203"></a><span class="co">  # one Intel/AMD and one ARM, and push one tag from each</span></span>
+<span id="cb4-204"><a aria-label="204"></a><span class="at">  </span><span class="fu">build</span><span class="kw">:</span></span>
+<span id="cb4-205"><a aria-label="205"></a><span class="at">    </span><span class="fu">strategy</span><span class="kw">:</span></span>
+<span id="cb4-206"><a aria-label="206"></a><span class="at">      </span><span class="fu">matrix</span><span class="kw">:</span></span>
+<span id="cb4-207"><a aria-label="207"></a><span class="at">        </span><span class="fu">include</span><span class="kw">:</span></span>
+<span id="cb4-208"><a aria-label="208"></a><span class="at">          </span><span class="kw">-</span><span class="at"> </span><span class="fu">runner</span><span class="kw">:</span><span class="at"> ubuntu-latest</span><span class="co">     # Intel/AMD</span></span>
+<span id="cb4-209"><a aria-label="209"></a><span class="at">            </span><span class="fu">arch</span><span class="kw">:</span><span class="at"> amd64</span></span>
+<span id="cb4-210"><a aria-label="210"></a><span class="at">          </span><span class="kw">-</span><span class="at"> </span><span class="fu">runner</span><span class="kw">:</span><span class="at"> ubuntu-24.04-arm</span><span class="co">  # ARM</span></span>
+<span id="cb4-211"><a aria-label="211"></a><span class="at">            </span><span class="fu">arch</span><span class="kw">:</span><span class="at"> arm64</span></span>
+<span id="cb4-212"><a aria-label="212"></a><span class="at">    </span><span class="fu">runs-on</span><span class="kw">:</span><span class="at"> ${{ matrix.runner }}</span></span>
+<span id="cb4-213"><a aria-label="213"></a><span class="at">    </span><span class="fu">steps</span><span class="kw">:</span></span>
+<span id="cb4-214"><a aria-label="214"></a><span class="co">      # 1. Docker image names must be lowercase, so save a lowercase copy as IMAGE</span></span>
+<span id="cb4-215"><a aria-label="215"></a><span class="at">      </span><span class="kw">-</span><span class="at"> </span><span class="fu">name</span><span class="kw">:</span><span class="at"> Make the image name lowercase</span></span>
+<span id="cb4-216"><a aria-label="216"></a><span class="at">        </span><span class="fu">run</span><span class="kw">:</span><span class="at"> echo "IMAGE=$(echo "$IMAGE_NAME" | tr '[:upper:]' '[:lower:]')" &gt;&gt; "$GITHUB_ENV"</span></span>
+<span id="cb4-217"><a aria-label="217"></a></span>
+<span id="cb4-218"><a aria-label="218"></a><span class="co">      # 2. Copy your repository onto the computer</span></span>
+<span id="cb4-219"><a aria-label="219"></a><span class="at">      </span><span class="kw">-</span><span class="at"> </span><span class="fu">name</span><span class="kw">:</span><span class="at"> Check out the repository</span></span>
+<span id="cb4-220"><a aria-label="220"></a><span class="at">        </span><span class="fu">uses</span><span class="kw">:</span><span class="at"> actions/checkout@v7</span></span>
+<span id="cb4-221"><a aria-label="221"></a></span>
+<span id="cb4-222"><a aria-label="222"></a><span class="co">      # 3. Log in to Docker Hub with your two repository secrets</span></span>
+<span id="cb4-223"><a aria-label="223"></a><span class="at">      </span><span class="kw">-</span><span class="at"> </span><span class="fu">name</span><span class="kw">:</span><span class="at"> Log in to Docker Hub</span></span>
+<span id="cb4-224"><a aria-label="224"></a><span class="at">        </span><span class="fu">uses</span><span class="kw">:</span><span class="at"> docker/login-action@v4</span></span>
+<span id="cb4-225"><a aria-label="225"></a><span class="at">        </span><span class="fu">with</span><span class="kw">:</span></span>
+<span id="cb4-226"><a aria-label="226"></a><span class="at">          </span><span class="fu">username</span><span class="kw">:</span><span class="at"> ${{ secrets.DOCKER_USERNAME }}</span></span>
+<span id="cb4-227"><a aria-label="227"></a><span class="at">          </span><span class="fu">password</span><span class="kw">:</span><span class="at"> ${{ secrets.DOCKER_PASSWORD }}</span></span>
+<span id="cb4-228"><a aria-label="228"></a></span>
+<span id="cb4-229"><a aria-label="229"></a><span class="co">      # 4. Build the image for this computer, tagged for example sha-1a2b3c4-arm64</span></span>
+<span id="cb4-230"><a aria-label="230"></a><span class="co">      #    (sha- plus the first 7 characters of the commit ID, plus the chip)</span></span>
+<span id="cb4-231"><a aria-label="231"></a><span class="at">      </span><span class="kw">-</span><span class="at"> </span><span class="fu">name</span><span class="kw">:</span><span class="at"> Build the image</span></span>
+<span id="cb4-232"><a aria-label="232"></a><span class="at">        </span><span class="fu">run</span><span class="kw">:</span><span class="at"> docker build --tag "$IMAGE:sha-${GITHUB_SHA::7}-${{ matrix.arch }}" .</span></span>
+<span id="cb4-233"><a aria-label="233"></a></span>
+<span id="cb4-234"><a aria-label="234"></a><span class="co">      # 5. Upload it to Docker Hub</span></span>
+<span id="cb4-235"><a aria-label="235"></a><span class="at">      </span><span class="kw">-</span><span class="at"> </span><span class="fu">name</span><span class="kw">:</span><span class="at"> Push the image</span></span>
+<span id="cb4-236"><a aria-label="236"></a><span class="at">        </span><span class="fu">run</span><span class="kw">:</span><span class="at"> docker push "$IMAGE:sha-${GITHUB_SHA::7}-${{ matrix.arch }}"</span></span>
+<span id="cb4-237"><a aria-label="237"></a></span>
+<span id="cb4-238"><a aria-label="238"></a><span class="co">  # Job 2: after both builds finish, put the two images under one tag,</span></span>
+<span id="cb4-239"><a aria-label="239"></a><span class="co">  # so each computer downloads the one for its chip</span></span>
+<span id="cb4-240"><a aria-label="240"></a><span class="at">  </span><span class="fu">combine</span><span class="kw">:</span></span>
+<span id="cb4-241"><a aria-label="241"></a><span class="at">    </span><span class="fu">needs</span><span class="kw">:</span><span class="at"> build</span></span>
+<span id="cb4-242"><a aria-label="242"></a><span class="at">    </span><span class="fu">runs-on</span><span class="kw">:</span><span class="at"> ubuntu-latest</span></span>
+<span id="cb4-243"><a aria-label="243"></a><span class="at">    </span><span class="fu">steps</span><span class="kw">:</span></span>
+<span id="cb4-244"><a aria-label="244"></a><span class="co">      # Docker image names must be lowercase, so save a lowercase copy as IMAGE</span></span>
+<span id="cb4-245"><a aria-label="245"></a><span class="at">      </span><span class="kw">-</span><span class="at"> </span><span class="fu">name</span><span class="kw">:</span><span class="at"> Make the image name lowercase</span></span>
+<span id="cb4-246"><a aria-label="246"></a><span class="at">        </span><span class="fu">run</span><span class="kw">:</span><span class="at"> echo "IMAGE=$(echo "$IMAGE_NAME" | tr '[:upper:]' '[:lower:]')" &gt;&gt; "$GITHUB_ENV"</span></span>
+<span id="cb4-247"><a aria-label="247"></a></span>
+<span id="cb4-248"><a aria-label="248"></a><span class="at">      </span><span class="kw">-</span><span class="at"> </span><span class="fu">name</span><span class="kw">:</span><span class="at"> Log in to Docker Hub</span></span>
+<span id="cb4-249"><a aria-label="249"></a><span class="at">        </span><span class="fu">uses</span><span class="kw">:</span><span class="at"> docker/login-action@v4</span></span>
+<span id="cb4-250"><a aria-label="250"></a><span class="at">        </span><span class="fu">with</span><span class="kw">:</span></span>
+<span id="cb4-251"><a aria-label="251"></a><span class="at">          </span><span class="fu">username</span><span class="kw">:</span><span class="at"> ${{ secrets.DOCKER_USERNAME }}</span></span>
+<span id="cb4-252"><a aria-label="252"></a><span class="at">          </span><span class="fu">password</span><span class="kw">:</span><span class="at"> ${{ secrets.DOCKER_PASSWORD }}</span></span>
+<span id="cb4-253"><a aria-label="253"></a></span>
+<span id="cb4-254"><a aria-label="254"></a><span class="co">      # Make the tags latest and sha-1a2b3c4, each holding both images</span></span>
+<span id="cb4-255"><a aria-label="255"></a><span class="at">      </span><span class="kw">-</span><span class="at"> </span><span class="fu">name</span><span class="kw">:</span><span class="at"> Combine the two images under one tag</span></span>
+<span id="cb4-256"><a aria-label="256"></a><span class="fu">        run</span><span class="kw">: </span><span class="ch">|</span></span>
+<span id="cb4-257"><a aria-label="257"></a>          docker buildx imagetools create \</span>
+<span id="cb4-258"><a aria-label="258"></a>            --tag "$IMAGE:latest" \</span>
+<span id="cb4-259"><a aria-label="259"></a>            --tag "$IMAGE:sha-${GITHUB_SHA::7}" \</span>
+<span id="cb4-260"><a aria-label="260"></a>            "$IMAGE:sha-${GITHUB_SHA::7}-amd64" \</span>
+<span id="cb4-261"><a aria-label="261"></a>            "$IMAGE:sha-${GITHUB_SHA::7}-arm64"</span>
+<span id="cb4-262"><a aria-label="262"></a></span>
+<span id="cb4-263"><a aria-label="263"></a><span class="co">  # Job 3: write the new tag into docker-compose.yml and commit it</span></span>
+<span id="cb4-264"><a aria-label="264"></a><span class="co">  # to the branch you pushed, so your team only has to git pull</span></span>
+<span id="cb4-265"><a aria-label="265"></a><span class="at">  </span><span class="fu">update-compose</span><span class="kw">:</span></span>
+<span id="cb4-266"><a aria-label="266"></a><span class="at">    </span><span class="fu">needs</span><span class="kw">:</span><span class="at"> combine</span></span>
+<span id="cb4-267"><a aria-label="267"></a><span class="at">    </span><span class="fu">runs-on</span><span class="kw">:</span><span class="at"> ubuntu-latest</span></span>
+<span id="cb4-268"><a aria-label="268"></a><span class="co">    # lets this job push a commit to your repository</span></span>
+<span id="cb4-269"><a aria-label="269"></a><span class="at">    </span><span class="fu">permissions</span><span class="kw">:</span></span>
+<span id="cb4-270"><a aria-label="270"></a><span class="at">      </span><span class="fu">contents</span><span class="kw">:</span><span class="at"> write</span></span>
+<span id="cb4-271"><a aria-label="271"></a><span class="at">    </span><span class="fu">steps</span><span class="kw">:</span></span>
+<span id="cb4-272"><a aria-label="272"></a><span class="at">      </span><span class="kw">-</span><span class="at"> </span><span class="fu">name</span><span class="kw">:</span><span class="at"> Check out the repository</span></span>
+<span id="cb4-273"><a aria-label="273"></a><span class="at">        </span><span class="fu">uses</span><span class="kw">:</span><span class="at"> actions/checkout@v7</span></span>
+<span id="cb4-274"><a aria-label="274"></a></span>
+<span id="cb4-275"><a aria-label="275"></a><span class="co">      # Replace the image: line, e.g. image: yourname/your-repo:sha-1a2b3c4</span></span>
+<span id="cb4-276"><a aria-label="276"></a><span class="co">      # (skipped if you have no docker-compose.yml yet)</span></span>
+<span id="cb4-277"><a aria-label="277"></a><span class="at">      </span><span class="kw">-</span><span class="at"> </span><span class="fu">name</span><span class="kw">:</span><span class="at"> Put the new tag in docker-compose.yml</span></span>
+<span id="cb4-278"><a aria-label="278"></a><span class="at">        </span><span class="fu">if</span><span class="kw">:</span><span class="at"> hashFiles('docker-compose.yml') != ''</span></span>
+<span id="cb4-279"><a aria-label="279"></a><span class="fu">        run</span><span class="kw">: </span><span class="ch">|</span></span>
+<span id="cb4-280"><a aria-label="280"></a>          IMAGE=$(echo "$IMAGE_NAME" | tr '[:upper:]' '[:lower:]')</span>
+<span id="cb4-281"><a aria-label="281"></a>          sed -i "s|^\( *image:\).*|\1 $IMAGE:sha-${GITHUB_SHA::7}|" docker-compose.yml</span>
+<span id="cb4-282"><a aria-label="282"></a></span>
+<span id="cb4-283"><a aria-label="283"></a><span class="co">      # Commit and push the change (does nothing if the file didn't change)</span></span>
+<span id="cb4-284"><a aria-label="284"></a><span class="at">      </span><span class="kw">-</span><span class="at"> </span><span class="fu">name</span><span class="kw">:</span><span class="at"> Commit and push docker-compose.yml</span></span>
+<span id="cb4-285"><a aria-label="285"></a><span class="at">        </span><span class="fu">if</span><span class="kw">:</span><span class="at"> hashFiles('docker-compose.yml') != ''</span></span>
+<span id="cb4-286"><a aria-label="286"></a><span class="fu">        run</span><span class="kw">: </span><span class="ch">|</span></span>
+<span id="cb4-287"><a aria-label="287"></a>          git config user.name "github-actions[bot]"</span>
+<span id="cb4-288"><a aria-label="288"></a>          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"</span>
+<span id="cb4-289"><a aria-label="289"></a>          git add docker-compose.yml</span>
+<span id="cb4-290"><a aria-label="290"></a>          git diff --cached --quiet &amp;&amp; exit 0</span>
+<span id="cb4-291"><a aria-label="291"></a>          git commit -m "Use image tag sha-${GITHUB_SHA::7} in docker-compose.yml"</span>
+<span id="cb4-292"><a aria-label="292"></a>          git pull --rebase</span>
+<span id="cb4-293"><a aria-label="293"></a>          git push</span>
+<span id="cb4-294"><a aria-label="294"></a><span class="in">```</span></span>
+<span id="cb4-295"><a aria-label="295"></a></span>
+<span id="cb4-296"><a aria-label="296"></a><span class="fu">### Step 6: Set up Docker Hub and the GitHub secrets (I do this by hand)</span></span>
+<span id="cb4-297"><a aria-label="297"></a></span>
+<span id="cb4-298"><a aria-label="298"></a>Tell me to:</span>
+<span id="cb4-299"><a aria-label="299"></a></span>
+<span id="cb4-300"><a aria-label="300"></a><span class="ss">1. </span>Create a public Docker Hub repository with the same name as my GitHub repository, in lowercase.</span>
+<span id="cb4-301"><a aria-label="301"></a><span class="ss">2. </span>Create a Docker Hub access token with Read &amp; Write permissions (Account settings &gt; Personal access tokens).</span>
+<span id="cb4-302"><a aria-label="302"></a><span class="ss">3. </span>In my GitHub repository, go to Settings &gt; Secrets and variables &gt; Actions &gt; New repository secret, and add:</span>
+<span id="cb4-303"><a aria-label="303"></a><span class="ss">   - </span><span class="in">`DOCKER_USERNAME`</span>: my Docker Hub username</span>
+<span id="cb4-304"><a aria-label="304"></a><span class="ss">   - </span><span class="in">`DOCKER_PASSWORD`</span>: the access token, not my Docker Hub password</span>
+<span id="cb4-305"><a aria-label="305"></a><span class="ss">4. </span>Not turn on branch protection for <span class="in">`main`</span>: the workflow commits the new image tag straight to the branch.</span>
+<span id="cb4-306"><a aria-label="306"></a></span>
+<span id="cb4-307"><a aria-label="307"></a>Then I commit and push. Help me check that the Actions run succeeds, and that the tag on Docker Hub lists both <span class="in">`linux/amd64`</span> and <span class="in">`linux/arm64`</span>.</span>
+<span id="cb4-308"><a aria-label="308"></a></span>
+<span id="cb4-309"><a aria-label="309"></a><span class="fu">### Step 7: Create docker-compose.yml</span></span>
+<span id="cb4-310"><a aria-label="310"></a></span>
+<span id="cb4-311"><a aria-label="311"></a><span class="in">```yaml</span></span>
+<span id="cb4-312"><a aria-label="312"></a><span class="co"># Adapted from docker-uv-renv by Daniel Chen (MIT License)</span></span>
+<span id="cb4-313"><a aria-label="313"></a><span class="co"># https://github.com/chendaniely/docker-uv-renv</span></span>
+<span id="cb4-314"><a aria-label="314"></a></span>
+<span id="cb4-315"><a aria-label="315"></a><span class="fu">services</span><span class="kw">:</span></span>
+<span id="cb4-316"><a aria-label="316"></a><span class="co">  # the service name: `docker compose run analysis-env ...` uses it</span></span>
+<span id="cb4-317"><a aria-label="317"></a><span class="at">  </span><span class="fu">analysis-env</span><span class="kw">:</span></span>
+<span id="cb4-318"><a aria-label="318"></a><span class="co">    # CHANGE THIS LINE once: your Docker Hub username / your GitHub repository's</span></span>
+<span id="cb4-319"><a aria-label="319"></a><span class="co">    # name in lowercase, with the sha- tag your workflow pushed (not latest).</span></span>
+<span id="cb4-320"><a aria-label="320"></a><span class="co">    # After that, the workflow updates the tag for you.</span></span>
+<span id="cb4-321"><a aria-label="321"></a><span class="at">    </span><span class="fu">image</span><span class="kw">:</span><span class="at"> </span><span class="kw">{</span><span class="at">DOCKERHUB_USERNAME</span><span class="kw">}</span><span class="at">/{REPO_NAME_LOWERCASE}:sha-{FIRST_7_CHARACTERS_OF_COMMIT}</span></span>
+<span id="cb4-322"><a aria-label="322"></a><span class="at">    </span><span class="fu">ports</span><span class="kw">:</span></span>
+<span id="cb4-323"><a aria-label="323"></a><span class="co">      # 2222 on your computer, 22 (ssh) in the container</span></span>
+<span id="cb4-324"><a aria-label="324"></a><span class="at">      </span><span class="kw">-</span><span class="at"> </span><span class="st">"2222:22"</span></span>
+<span id="cb4-325"><a aria-label="325"></a><span class="at">    </span><span class="fu">volumes</span><span class="kw">:</span></span>
+<span id="cb4-326"><a aria-label="326"></a><span class="co">      # your project folder, at /workspace in the container</span></span>
+<span id="cb4-327"><a aria-label="327"></a><span class="at">      </span><span class="kw">-</span><span class="at"> </span>.:/workspace</span>
+<span id="cb4-328"><a aria-label="328"></a><span class="co">      # your ssh public key, so you can log in (ro: read-only)</span></span>
+<span id="cb4-329"><a aria-label="329"></a><span class="at">      </span><span class="kw">-</span><span class="at"> </span>~/.ssh/id_ed25519.pub:/root/.ssh/authorized_keys:ro</span>
+<span id="cb4-330"><a aria-label="330"></a><span class="co">      # your Git name and email, so your commits in the container count as yours</span></span>
+<span id="cb4-331"><a aria-label="331"></a><span class="at">      </span><span class="kw">-</span><span class="at"> </span>~/.gitconfig:/root/.gitconfig:ro</span>
+<span id="cb4-332"><a aria-label="332"></a><span class="in">```</span></span>
+<span id="cb4-333"><a aria-label="333"></a></span>
+<span id="cb4-334"><a aria-label="334"></a>Keep the service name <span class="in">`analysis-env`</span>. Then tell me to:</span>
+<span id="cb4-335"><a aria-label="335"></a></span>
+<span id="cb4-336"><a aria-label="336"></a><span class="ss">1. </span>Make an ssh key if I don't have one: <span class="in">`ssh-keygen -t ed25519`</span>, pressing Enter at each question.</span>
+<span id="cb4-337"><a aria-label="337"></a><span class="ss">2. </span>Check <span class="in">`git config --global user.email`</span> prints my GitHub email.</span>
+<span id="cb4-338"><a aria-label="338"></a><span class="ss">3. </span>Run <span class="in">`git pull`</span>, then <span class="in">`docker compose pull`</span>.</span>
+<span id="cb4-339"><a aria-label="339"></a><span class="ss">4. </span>Start the container with <span class="in">`docker compose up -d`</span>, connect in Positron with Remote SSH to <span class="in">`root@localhost:2222`</span>, open <span class="in">`/workspace`</span>, and pick the interpreter at <span class="in">`/opt/venv/bin/python`</span>.</span>
+<span id="cb4-340"><a aria-label="340"></a><span class="ss">5. </span>Stop it with <span class="in">`docker compose down`</span> when I am done.</span>
+<span id="cb4-341"><a aria-label="341"></a></span>
+<span id="cb4-342"><a aria-label="342"></a><span class="fu">### Step 8: Run the analysis with Make, and test the functions</span></span>
+<span id="cb4-343"><a aria-label="343"></a></span>
+<span id="cb4-344"><a aria-label="344"></a>Write a <span class="in">`Makefile`</span> with an <span class="in">`all`</span> target (runs everything, including <span class="in">`publish`</span>), a <span class="in">`clean`</span> target (deletes what the pipeline made, but keeps <span class="in">`docs/`</span>), a <span class="in">`publish`</span> target, and real file targets with their dependencies. List only the group names under <span class="in">`.PHONY`</span>. Start each command with <span class="in">`uv run`</span>, because this Dockerfile does not put <span class="in">`/opt/venv`</span> on the <span class="in">`PATH`</span>.</span>
+<span id="cb4-345"><a aria-label="345"></a></span>
+<span id="cb4-346"><a aria-label="346"></a><span class="in">```bash</span></span>
+<span id="cb4-347"><a aria-label="347"></a><span class="ex">docker</span> compose run <span class="at">--rm</span> analysis-env make all</span>
+<span id="cb4-348"><a aria-label="348"></a><span class="ex">docker</span> compose run <span class="at">--rm</span> analysis-env uv run python <span class="at">-m</span> pytest</span>
+<span id="cb4-349"><a aria-label="349"></a><span class="in">```</span></span>
+<span id="cb4-350"><a aria-label="350"></a></span>
+<span id="cb4-351"><a aria-label="351"></a>Each function in <span class="in">`src/`</span> has a docstring and tests in <span class="in">`tests/`</span>: 2 normal cases, 1 edge case and 1 error case.</span>
+<span id="cb4-352"><a aria-label="352"></a></span>
+<span id="cb4-353"><a aria-label="353"></a><span class="fu">### Step 9: Publish the report on GitHub Pages</span></span>
+<span id="cb4-354"><a aria-label="354"></a></span>
+<span id="cb4-355"><a aria-label="355"></a><span class="ss">1. </span>Render the report as one self-contained HTML file (<span class="in">`embed-resources: true`</span> under <span class="in">`format: html:`</span>).</span>
+<span id="cb4-356"><a aria-label="356"></a><span class="ss">2. </span>Copy it to <span class="in">`docs/index.html`</span> and add an empty <span class="in">`docs/.nojekyll`</span> (the <span class="in">`publish`</span> target in the Makefile does this).</span>
+<span id="cb4-357"><a aria-label="357"></a><span class="ss">3. </span>I commit and push <span class="in">`docs/`</span>, then go to Settings &gt; Pages &gt; Deploy from a branch &gt; <span class="in">`main`</span> and <span class="in">`/docs`</span>.</span>
+<span id="cb4-358"><a aria-label="358"></a><span class="ss">4. </span>Check the report shows at <span class="in">`https://{ORGANIZATION}.github.io/{REPO_NAME}/`</span> with all its figures, and put that link in the <span class="in">`README`</span>.</span>
+<span id="cb4-359"><a aria-label="359"></a></span>
+<span id="cb4-360"><a aria-label="360"></a><span class="fu">### Step 10: Hand off</span></span>
+<span id="cb4-361"><a aria-label="361"></a></span>
+<span id="cb4-362"><a aria-label="362"></a>Give me a short summary:</span>
+<span id="cb4-363"><a aria-label="363"></a></span>
+<span id="cb4-364"><a aria-label="364"></a><span class="ss">- </span>my GitHub repository, Docker Hub image and GitHub Pages links</span>
+<span id="cb4-365"><a aria-label="365"></a><span class="ss">- </span>the commands my team runs: <span class="in">`docker compose pull`</span>, <span class="in">`docker compose run --rm analysis-env make all`</span>, and the test command</span>
+<span id="cb4-366"><a aria-label="366"></a><span class="ss">- </span>what is still left for me to do by hand</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </section>
 <section id="option-3-a-team-of-ai-agents-that-check-each-other" class="slide level2 scrollable" style="font-size: 0.9em;">
 <h2>Option 3: a team of AI agents that check each other</h2>
@@ -1391,6 +1281,23 @@ Sky Sheng
 </div>
 
 
+<script type="pyodide-data">
+eyJvcHRpb25zIjp7ImVudiI6eyJQTE9UTFlfUkVOREVSRVIiOiJwbG90bHlfbWltZXR5cGUifSwiaW5kZXhVUkwiOiJodHRwczovL2Nkbi5qc2RlbGl2ci5uZXQvcHlvZGlkZS92MC4yOC4xL2Z1bGwvIn0sInBhY2thZ2VzIjp7InBrZ3MiOlsicHlvZGlkZV9odHRwIiwibWljcm9waXAiLCJpcHl0aG9uIiwicGFuZGFzIiwicHl0ZXN0Il19fQ==
+</script>
+<script type="ojs-module-contents">
+eyJjb250ZW50cyI6W3siY2VsbE5hbWUiOiJweW9kaWRlLTciLCJpbmxpbmUiOmZhbHNlLCJtZXRob2ROYW1lIjoiaW50ZXJwcmV0Iiwic291cmNlIjoidmlld29mIF9weW9kaWRlX2VkaXRvcl83ID0ge1xuICBjb25zdCB7IFB5b2RpZGVFeGVyY2lzZUVkaXRvciwgYjY0RGVjb2RlIH0gPSB3aW5kb3cuX2V4ZXJjaXNlX29qc19ydW50aW1lO1xuXG4gIGNvbnN0IHNjcmlwdENvbnRlbnQgPSBkb2N1bWVudC5xdWVyeVNlbGVjdG9yKGBzY3JpcHRbdHlwZT1cXFwicHlvZGlkZS03LWNvbnRlbnRzXFxcIl1gKS50ZXh0Q29udGVudDtcbiAgY29uc3QgYmxvY2sgPSBKU09OLnBhcnNlKGI2NERlY29kZShzY3JpcHRDb250ZW50KSk7XG5cbiAgY29uc3Qgb3B0aW9ucyA9IE9iamVjdC5hc3NpZ24oeyBpZDogYHB5b2RpZGUtNy1jb250ZW50c2AgfSwgYmxvY2suYXR0cik7XG4gIGNvbnN0IGVkaXRvciA9IG5ldyBQeW9kaWRlRXhlcmNpc2VFZGl0b3IoXG4gICAgcHlvZGlkZU9qcy5weW9kaWRlUHJvbWlzZSxcbiAgICBibG9jay5jb2RlLFxuICAgIG9wdGlvbnNcbiAgKTtcblxuICByZXR1cm4gZWRpdG9yLmNvbnRhaW5lcjtcbn1cbl9weW9kaWRlX3ZhbHVlXzcgPSBweW9kaWRlT2pzLnByb2Nlc3MoX3B5b2RpZGVfZWRpdG9yXzcsIHt9KTtcbiJ9LHsiY2VsbE5hbWUiOiJweW9kaWRlLTYiLCJpbmxpbmUiOmZhbHNlLCJtZXRob2ROYW1lIjoiaW50ZXJwcmV0Iiwic291cmNlIjoidmlld29mIF9weW9kaWRlX2VkaXRvcl82ID0ge1xuICBjb25zdCB7IFB5b2RpZGVFeGVyY2lzZUVkaXRvciwgYjY0RGVjb2RlIH0gPSB3aW5kb3cuX2V4ZXJjaXNlX29qc19ydW50aW1lO1xuXG4gIGNvbnN0IHNjcmlwdENvbnRlbnQgPSBkb2N1bWVudC5xdWVyeVNlbGVjdG9yKGBzY3JpcHRbdHlwZT1cXFwicHlvZGlkZS02LWNvbnRlbnRzXFxcIl1gKS50ZXh0Q29udGVudDtcbiAgY29uc3QgYmxvY2sgPSBKU09OLnBhcnNlKGI2NERlY29kZShzY3JpcHRDb250ZW50KSk7XG5cbiAgY29uc3Qgb3B0aW9ucyA9IE9iamVjdC5hc3NpZ24oeyBpZDogYHB5b2RpZGUtNi1jb250ZW50c2AgfSwgYmxvY2suYXR0cik7XG4gIGNvbnN0IGVkaXRvciA9IG5ldyBQeW9kaWRlRXhlcmNpc2VFZGl0b3IoXG4gICAgcHlvZGlkZU9qcy5weW9kaWRlUHJvbWlzZSxcbiAgICBibG9jay5jb2RlLFxuICAgIG9wdGlvbnNcbiAgKTtcblxuICByZXR1cm4gZWRpdG9yLmNvbnRhaW5lcjtcbn1cbl9weW9kaWRlX3ZhbHVlXzYgPSBweW9kaWRlT2pzLnByb2Nlc3MoX3B5b2RpZGVfZWRpdG9yXzYsIHt9KTtcbiJ9LHsiY2VsbE5hbWUiOiJweW9kaWRlLTUiLCJpbmxpbmUiOmZhbHNlLCJtZXRob2ROYW1lIjoiaW50ZXJwcmV0Iiwic291cmNlIjoidmlld29mIF9weW9kaWRlX2VkaXRvcl81ID0ge1xuICBjb25zdCB7IFB5b2RpZGVFeGVyY2lzZUVkaXRvciwgYjY0RGVjb2RlIH0gPSB3aW5kb3cuX2V4ZXJjaXNlX29qc19ydW50aW1lO1xuXG4gIGNvbnN0IHNjcmlwdENvbnRlbnQgPSBkb2N1bWVudC5xdWVyeVNlbGVjdG9yKGBzY3JpcHRbdHlwZT1cXFwicHlvZGlkZS01LWNvbnRlbnRzXFxcIl1gKS50ZXh0Q29udGVudDtcbiAgY29uc3QgYmxvY2sgPSBKU09OLnBhcnNlKGI2NERlY29kZShzY3JpcHRDb250ZW50KSk7XG5cbiAgY29uc3Qgb3B0aW9ucyA9IE9iamVjdC5hc3NpZ24oeyBpZDogYHB5b2RpZGUtNS1jb250ZW50c2AgfSwgYmxvY2suYXR0cik7XG4gIGNvbnN0IGVkaXRvciA9IG5ldyBQeW9kaWRlRXhlcmNpc2VFZGl0b3IoXG4gICAgcHlvZGlkZU9qcy5weW9kaWRlUHJvbWlzZSxcbiAgICBibG9jay5jb2RlLFxuICAgIG9wdGlvbnNcbiAgKTtcblxuICByZXR1cm4gZWRpdG9yLmNvbnRhaW5lcjtcbn1cbl9weW9kaWRlX3ZhbHVlXzUgPSBweW9kaWRlT2pzLnByb2Nlc3MoX3B5b2RpZGVfZWRpdG9yXzUsIHt9KTtcbiJ9LHsiY2VsbE5hbWUiOiJweW9kaWRlLTQiLCJpbmxpbmUiOmZhbHNlLCJtZXRob2ROYW1lIjoiaW50ZXJwcmV0Iiwic291cmNlIjoidmlld29mIF9weW9kaWRlX2VkaXRvcl80ID0ge1xuICBjb25zdCB7IFB5b2RpZGVFeGVyY2lzZUVkaXRvciwgYjY0RGVjb2RlIH0gPSB3aW5kb3cuX2V4ZXJjaXNlX29qc19ydW50aW1lO1xuXG4gIGNvbnN0IHNjcmlwdENvbnRlbnQgPSBkb2N1bWVudC5xdWVyeVNlbGVjdG9yKGBzY3JpcHRbdHlwZT1cXFwicHlvZGlkZS00LWNvbnRlbnRzXFxcIl1gKS50ZXh0Q29udGVudDtcbiAgY29uc3QgYmxvY2sgPSBKU09OLnBhcnNlKGI2NERlY29kZShzY3JpcHRDb250ZW50KSk7XG5cbiAgY29uc3Qgb3B0aW9ucyA9IE9iamVjdC5hc3NpZ24oeyBpZDogYHB5b2RpZGUtNC1jb250ZW50c2AgfSwgYmxvY2suYXR0cik7XG4gIGNvbnN0IGVkaXRvciA9IG5ldyBQeW9kaWRlRXhlcmNpc2VFZGl0b3IoXG4gICAgcHlvZGlkZU9qcy5weW9kaWRlUHJvbWlzZSxcbiAgICBibG9jay5jb2RlLFxuICAgIG9wdGlvbnNcbiAgKTtcblxuICByZXR1cm4gZWRpdG9yLmNvbnRhaW5lcjtcbn1cbl9weW9kaWRlX3ZhbHVlXzQgPSBweW9kaWRlT2pzLnByb2Nlc3MoX3B5b2RpZGVfZWRpdG9yXzQsIHt9KTtcbiJ9LHsiY2VsbE5hbWUiOiJweW9kaWRlLTMiLCJpbmxpbmUiOmZhbHNlLCJtZXRob2ROYW1lIjoiaW50ZXJwcmV0Iiwic291cmNlIjoidmlld29mIF9weW9kaWRlX2VkaXRvcl8zID0ge1xuICBjb25zdCB7IFB5b2RpZGVFeGVyY2lzZUVkaXRvciwgYjY0RGVjb2RlIH0gPSB3aW5kb3cuX2V4ZXJjaXNlX29qc19ydW50aW1lO1xuXG4gIGNvbnN0IHNjcmlwdENvbnRlbnQgPSBkb2N1bWVudC5xdWVyeVNlbGVjdG9yKGBzY3JpcHRbdHlwZT1cXFwicHlvZGlkZS0zLWNvbnRlbnRzXFxcIl1gKS50ZXh0Q29udGVudDtcbiAgY29uc3QgYmxvY2sgPSBKU09OLnBhcnNlKGI2NERlY29kZShzY3JpcHRDb250ZW50KSk7XG5cbiAgY29uc3Qgb3B0aW9ucyA9IE9iamVjdC5hc3NpZ24oeyBpZDogYHB5b2RpZGUtMy1jb250ZW50c2AgfSwgYmxvY2suYXR0cik7XG4gIGNvbnN0IGVkaXRvciA9IG5ldyBQeW9kaWRlRXhlcmNpc2VFZGl0b3IoXG4gICAgcHlvZGlkZU9qcy5weW9kaWRlUHJvbWlzZSxcbiAgICBibG9jay5jb2RlLFxuICAgIG9wdGlvbnNcbiAgKTtcblxuICByZXR1cm4gZWRpdG9yLmNvbnRhaW5lcjtcbn1cbl9weW9kaWRlX3ZhbHVlXzMgPSBweW9kaWRlT2pzLnByb2Nlc3MoX3B5b2RpZGVfZWRpdG9yXzMsIHt9KTtcbiJ9LHsiY2VsbE5hbWUiOiJweW9kaWRlLTIiLCJpbmxpbmUiOmZhbHNlLCJtZXRob2ROYW1lIjoiaW50ZXJwcmV0Iiwic291cmNlIjoiX3B5b2RpZGVfdmFsdWVfMiA9IHtcbiAgY29uc3QgeyBoaWdobGlnaHRQeXRob24sIGI2NERlY29kZX0gPSB3aW5kb3cuX2V4ZXJjaXNlX29qc19ydW50aW1lO1xuXG4gIGNvbnN0IHNjcmlwdENvbnRlbnQgPSBkb2N1bWVudC5xdWVyeVNlbGVjdG9yKGBzY3JpcHRbdHlwZT1cXFwicHlvZGlkZS0yLWNvbnRlbnRzXFxcIl1gKS50ZXh0Q29udGVudDtcbiAgY29uc3QgYmxvY2sgPSBKU09OLnBhcnNlKGI2NERlY29kZShzY3JpcHRDb250ZW50KSk7XG5cbiAgLy8gRGVmYXVsdCBldmFsdWF0aW9uIGNvbmZpZ3VyYXRpb25cbiAgY29uc3Qgb3B0aW9ucyA9IE9iamVjdC5hc3NpZ24oe1xuICAgIGlkOiBcInB5b2RpZGUtMi1jb250ZW50c1wiLFxuICAgIGVjaG86IHRydWUsXG4gICAgb3V0cHV0OiB0cnVlXG4gIH0sIGJsb2NrLmF0dHIpO1xuXG4gIC8vIEV2YWx1YXRlIHRoZSBwcm92aWRlZCBQeXRob24gY29kZVxuICBjb25zdCByZXN1bHQgPSBweW9kaWRlT2pzLnByb2Nlc3Moe2NvZGU6IGJsb2NrLmNvZGUsIG9wdGlvbnN9LCB7fSk7XG5cbiAgLy8gRWFybHkgeWllbGQgd2hpbGUgd2Ugd2FpdCBmb3IgdGhlIGZpcnN0IGV2YWx1YXRpb24gYW5kIHJlbmRlclxuICBpZiAob3B0aW9ucy5vdXRwdXQgJiYgIShcIjJcIiBpbiBweW9kaWRlT2pzLnJlbmRlcmVkT2pzKSkge1xuICAgIGNvbnN0IGNvbnRhaW5lciA9IGRvY3VtZW50LmNyZWF0ZUVsZW1lbnQoXCJkaXZcIik7XG4gICAgY29uc3Qgc3Bpbm5lciA9IGRvY3VtZW50LmNyZWF0ZUVsZW1lbnQoXCJkaXZcIik7XG5cbiAgICBpZiAob3B0aW9ucy5lY2hvKSB7XG4gICAgICAvLyBTaG93IG91dHB1dCBhcyBoaWdobGlnaHRlZCBzb3VyY2VcbiAgICAgIGNvbnN0IHByZUVsZW0gPSBkb2N1bWVudC5jcmVhdGVFbGVtZW50KFwicHJlXCIpO1xuICAgICAgY29udGFpbmVyLmNsYXNzTmFtZSA9IFwic291cmNlQ29kZVwiO1xuICAgICAgcHJlRWxlbS5jbGFzc05hbWUgPSBcInNvdXJjZUNvZGUgcHl0aG9uXCI7XG4gICAgICBwcmVFbGVtLmFwcGVuZENoaWxkKGhpZ2hsaWdodFB5dGhvbihibG9jay5jb2RlKSk7XG4gICAgICBzcGlubmVyLmNsYXNzTmFtZSA9IFwic3Bpbm5lci1ncm93IHNwaW5uZXItZ3Jvdy1zbSBtLTIgcG9zaXRpb24tYWJzb2x1dGUgdG9wLTAgZW5kLTBcIjtcbiAgICAgIHByZUVsZW0uYXBwZW5kQ2hpbGQoc3Bpbm5lcik7XG4gICAgICBjb250YWluZXIuYXBwZW5kQ2hpbGQocHJlRWxlbSk7XG4gICAgfSBlbHNlIHtcbiAgICAgIHNwaW5uZXIuY2xhc3NOYW1lID0gXCJzcGlubmVyLWJvcmRlciBzcGlubmVyLWJvcmRlci1zbVwiO1xuICAgICAgY29udGFpbmVyLmFwcGVuZENoaWxkKHNwaW5uZXIpO1xuICAgIH1cblxuICAgIHlpZWxkIGNvbnRhaW5lcjtcbiAgfVxuXG4gIHB5b2RpZGVPanMucmVuZGVyZWRPanNbXCIyXCJdID0gdHJ1ZTtcbiAgeWllbGQgYXdhaXQgcmVzdWx0O1xufVxuIn0seyJjZWxsTmFtZSI6InB5b2RpZGUtMSIsImlubGluZSI6ZmFsc2UsIm1ldGhvZE5hbWUiOiJpbnRlcnByZXQiLCJzb3VyY2UiOiJfcHlvZGlkZV92YWx1ZV8xID0ge1xuICBjb25zdCB7IGhpZ2hsaWdodFB5dGhvbiwgYjY0RGVjb2RlfSA9IHdpbmRvdy5fZXhlcmNpc2Vfb2pzX3J1bnRpbWU7XG5cbiAgY29uc3Qgc2NyaXB0Q29udGVudCA9IGRvY3VtZW50LnF1ZXJ5U2VsZWN0b3IoYHNjcmlwdFt0eXBlPVxcXCJweW9kaWRlLTEtY29udGVudHNcXFwiXWApLnRleHRDb250ZW50O1xuICBjb25zdCBibG9jayA9IEpTT04ucGFyc2UoYjY0RGVjb2RlKHNjcmlwdENvbnRlbnQpKTtcblxuICAvLyBEZWZhdWx0IGV2YWx1YXRpb24gY29uZmlndXJhdGlvblxuICBjb25zdCBvcHRpb25zID0gT2JqZWN0LmFzc2lnbih7XG4gICAgaWQ6IFwicHlvZGlkZS0xLWNvbnRlbnRzXCIsXG4gICAgZWNobzogdHJ1ZSxcbiAgICBvdXRwdXQ6IHRydWVcbiAgfSwgYmxvY2suYXR0cik7XG5cbiAgLy8gRXZhbHVhdGUgdGhlIHByb3ZpZGVkIFB5dGhvbiBjb2RlXG4gIGNvbnN0IHJlc3VsdCA9IHB5b2RpZGVPanMucHJvY2Vzcyh7Y29kZTogYmxvY2suY29kZSwgb3B0aW9uc30sIHt9KTtcblxuICAvLyBFYXJseSB5aWVsZCB3aGlsZSB3ZSB3YWl0IGZvciB0aGUgZmlyc3QgZXZhbHVhdGlvbiBhbmQgcmVuZGVyXG4gIGlmIChvcHRpb25zLm91dHB1dCAmJiAhKFwiMVwiIGluIHB5b2RpZGVPanMucmVuZGVyZWRPanMpKSB7XG4gICAgY29uc3QgY29udGFpbmVyID0gZG9jdW1lbnQuY3JlYXRlRWxlbWVudChcImRpdlwiKTtcbiAgICBjb25zdCBzcGlubmVyID0gZG9jdW1lbnQuY3JlYXRlRWxlbWVudChcImRpdlwiKTtcblxuICAgIGlmIChvcHRpb25zLmVjaG8pIHtcbiAgICAgIC8vIFNob3cgb3V0cHV0IGFzIGhpZ2hsaWdodGVkIHNvdXJjZVxuICAgICAgY29uc3QgcHJlRWxlbSA9IGRvY3VtZW50LmNyZWF0ZUVsZW1lbnQoXCJwcmVcIik7XG4gICAgICBjb250YWluZXIuY2xhc3NOYW1lID0gXCJzb3VyY2VDb2RlXCI7XG4gICAgICBwcmVFbGVtLmNsYXNzTmFtZSA9IFwic291cmNlQ29kZSBweXRob25cIjtcbiAgICAgIHByZUVsZW0uYXBwZW5kQ2hpbGQoaGlnaGxpZ2h0UHl0aG9uKGJsb2NrLmNvZGUpKTtcbiAgICAgIHNwaW5uZXIuY2xhc3NOYW1lID0gXCJzcGlubmVyLWdyb3cgc3Bpbm5lci1ncm93LXNtIG0tMiBwb3NpdGlvbi1hYnNvbHV0ZSB0b3AtMCBlbmQtMFwiO1xuICAgICAgcHJlRWxlbS5hcHBlbmRDaGlsZChzcGlubmVyKTtcbiAgICAgIGNvbnRhaW5lci5hcHBlbmRDaGlsZChwcmVFbGVtKTtcbiAgICB9IGVsc2Uge1xuICAgICAgc3Bpbm5lci5jbGFzc05hbWUgPSBcInNwaW5uZXItYm9yZGVyIHNwaW5uZXItYm9yZGVyLXNtXCI7XG4gICAgICBjb250YWluZXIuYXBwZW5kQ2hpbGQoc3Bpbm5lcik7XG4gICAgfVxuXG4gICAgeWllbGQgY29udGFpbmVyO1xuICB9XG5cbiAgcHlvZGlkZU9qcy5yZW5kZXJlZE9qc1tcIjFcIl0gPSB0cnVlO1xuICB5aWVsZCBhd2FpdCByZXN1bHQ7XG59XG4ifSx7ImNlbGxOYW1lIjoicHlvZGlkZS1wcmVsdWRlIiwiaW5saW5lIjpmYWxzZSwibWV0aG9kTmFtZSI6ImludGVycHJldFF1aWV0Iiwic291cmNlIjoicHlvZGlkZU9qcyA9IHtcbiAgY29uc3Qge1xuICAgIFB5b2RpZGVFdmFsdWF0b3IsXG4gICAgUHlvZGlkZUVudmlyb25tZW50TWFuYWdlcixcbiAgICBzZXR1cFB5dGhvbixcbiAgICBzdGFydFB5b2RpZGVXb3JrZXIsXG4gICAgYjY0RGVjb2RlLFxuICAgIGNvbGxhcHNlUGF0aCxcbiAgfSA9IHdpbmRvdy5fZXhlcmNpc2Vfb2pzX3J1bnRpbWU7XG5cbiAgY29uc3Qgc3RhdHVzQ29udGFpbmVyID0gZG9jdW1lbnQuZ2V0RWxlbWVudEJ5SWQoXCJleGVyY2lzZS1sb2FkaW5nLXN0YXR1c1wiKTtcbiAgY29uc3QgaW5kaWNhdG9yQ29udGFpbmVyID0gZG9jdW1lbnQuZ2V0RWxlbWVudEJ5SWQoXCJleGVyY2lzZS1sb2FkaW5nLWluZGljYXRvclwiKTtcbiAgaW5kaWNhdG9yQ29udGFpbmVyLmNsYXNzTGlzdC5yZW1vdmUoXCJkLW5vbmVcIik7XG5cbiAgbGV0IHN0YXR1c1RleHQgPSBkb2N1bWVudC5jcmVhdGVFbGVtZW50KFwiZGl2XCIpXG4gIHN0YXR1c1RleHQuY2xhc3NMaXN0ID0gXCJleGVyY2lzZS1sb2FkaW5nLWRldGFpbHNcIjtcbiAgc3RhdHVzVGV4dCA9IHN0YXR1c0NvbnRhaW5lci5hcHBlbmRDaGlsZChzdGF0dXNUZXh0KTtcbiAgc3RhdHVzVGV4dC50ZXh0Q29udGVudCA9IGBJbml0aWFsaXNlYDtcblxuICAvLyBIb2lzdCBpbmRpY2F0b3Igb3V0IGZyb20gZmluYWwgc2xpZGUgd2hlbiBydW5uaW5nIHVuZGVyIHJldmVhbFxuICBjb25zdCByZXZlYWxTdGF0dXMgPSBkb2N1bWVudC5xdWVyeVNlbGVjdG9yKFwiLnJldmVhbCAuZXhlcmNpc2UtbG9hZGluZy1pbmRpY2F0b3JcIik7XG4gIGlmIChyZXZlYWxTdGF0dXMpIHtcbiAgICByZXZlYWxTdGF0dXMucmVtb3ZlKCk7XG4gICAgZG9jdW1lbnQucXVlcnlTZWxlY3RvcihcIi5yZXZlYWwgPiAuc2xpZGVzXCIpLmFwcGVuZENoaWxkKHJldmVhbFN0YXR1cyk7XG4gIH1cblxuICAvLyBNYWtlIGFueSByZXZlYWwgc2xpZGVzIHdpdGggbGl2ZSBjZWxscyBzY3JvbGxhYmxlXG4gIGRvY3VtZW50LnF1ZXJ5U2VsZWN0b3JBbGwoXCIucmV2ZWFsIC5leGVyY2lzZS1jZWxsXCIpLmZvckVhY2goKGVsKSA9PiB7XG4gICAgZWwuY2xvc2VzdCgnc2VjdGlvbi5zbGlkZScpLmNsYXNzTGlzdC5hZGQoXCJzY3JvbGxhYmxlXCIpO1xuICB9KVxuXG4gIC8vIFB5b2RpZGUgc3VwcGxlbWVudGFsIGRhdGEgYW5kIG9wdGlvbnNcbiAgY29uc3QgZGF0YUNvbnRlbnQgPSBkb2N1bWVudC5xdWVyeVNlbGVjdG9yKGBzY3JpcHRbdHlwZT1cXFwicHlvZGlkZS1kYXRhXFxcIl1gKS50ZXh0Q29udGVudDtcbiAgY29uc3QgZGF0YSA9IEpTT04ucGFyc2UoYjY0RGVjb2RlKGRhdGFDb250ZW50KSk7XG5cbiAgLy8gR3JhYiBsaXN0IG9mIHJlc291cmNlcyB0byBiZSBkb3dubG9hZGVkXG4gIGNvbnN0IGZpbGVzQ29udGVudCA9IGRvY3VtZW50LnF1ZXJ5U2VsZWN0b3IoYHNjcmlwdFt0eXBlPVxcXCJ2ZnMtZmlsZVxcXCJdYCkudGV4dENvbnRlbnQ7XG4gIGNvbnN0IGZpbGVzID0gSlNPTi5wYXJzZShiNjREZWNvZGUoZmlsZXNDb250ZW50KSk7XG5cbiAgbGV0IHB5b2RpZGVQcm9taXNlID0gKGFzeW5jICgpID0+IHtcbiAgICBzdGF0dXNUZXh0LnRleHRDb250ZW50ID0gYERvd25sb2FkaW5nIFB5b2RpZGVgO1xuICAgIGNvbnN0IHB5b2RpZGUgPSBhd2FpdCBzdGFydFB5b2RpZGVXb3JrZXIoZGF0YS5vcHRpb25zKTtcblxuICAgIHN0YXR1c1RleHQudGV4dENvbnRlbnQgPSBgRG93bmxvYWRpbmcgcGFja2FnZTogbWljcm9waXBgO1xuICAgIGF3YWl0IHB5b2RpZGUubG9hZFBhY2thZ2UoXCJtaWNyb3BpcFwiKTtcbiAgICBjb25zdCBtaWNyb3BpcCA9IGF3YWl0IHB5b2RpZGUucHlpbXBvcnQoXCJtaWNyb3BpcFwiKTtcbiAgICBhd2FpdCBkYXRhLnBhY2thZ2VzLnBrZ3MubWFwKChwa2cpID0+ICgpID0+IHtcbiAgICAgIHN0YXR1c1RleHQudGV4dENvbnRlbnQgPSBgRG93bmxvYWRpbmcgcGFja2FnZTogJHtwa2d9YDtcbiAgICAgIHJldHVybiBtaWNyb3BpcC5pbnN0YWxsKHBrZyk7XG4gICAgfSkucmVkdWNlKChjdXIsIG5leHQpID0+IGN1ci50aGVuKG5leHQpLCBQcm9taXNlLnJlc29sdmUoKSk7XG4gICAgYXdhaXQgbWljcm9waXAuZGVzdHJveSgpO1xuXG4gICAgLy8gRG93bmxvYWQgYW5kIGluc3RhbGwgcmVzb3VyY2VzXG4gICAgYXdhaXQgZmlsZXMubWFwKChmaWxlKSA9PiBhc3luYyAoKSA9PiB7XG4gICAgICBjb25zdCBuYW1lID0gZmlsZS5zdWJzdHJpbmcoZmlsZS5sYXN0SW5kZXhPZignLycpICsgMSk7XG4gICAgICBzdGF0dXNUZXh0LnRleHRDb250ZW50ID0gYERvd25sb2FkaW5nIHJlc291cmNlOiAke25hbWV9YDtcbiAgICAgIGNvbnN0IHJlc3BvbnNlID0gYXdhaXQgZmV0Y2goZmlsZSk7XG4gICAgICBpZiAoIXJlc3BvbnNlLm9rKSB7XG4gICAgICAgIHRocm93IG5ldyBFcnJvcihgQ2FuJ3QgZG93bmxvYWQgXFxgJHtmaWxlfVxcYC4gRXJyb3IgJHtyZXNwb25zZS5zdGF0dXN9OiBcIiR7cmVzcG9uc2Uuc3RhdHVzVGV4dH1cIi5gKTtcbiAgICAgIH1cbiAgICAgIGNvbnN0IGRhdGEgPSBhd2FpdCByZXNwb25zZS5hcnJheUJ1ZmZlcigpO1xuXG4gICAgICAvLyBTdG9yZSBVUkxzIGluIHRoZSBjd2Qgd2l0aG91dCBhbnkgc3ViZGlyZWN0b3J5IHN0cnVjdHVyZVxuICAgICAgaWYgKGZpbGUuaW5jbHVkZXMoXCI6Ly9cIikpIHtcbiAgICAgICAgZmlsZSA9IG5hbWU7XG4gICAgICB9XG5cbiAgICAgIC8vIENvbGxhcHNlIGhpZ2hlciBkaXJlY3Rvcnkgc3RydWN0dXJlXG4gICAgICBmaWxlID0gY29sbGFwc2VQYXRoKGZpbGUpO1xuXG4gICAgICAvLyBDcmVhdGUgZGlyZWN0b3J5IHRyZWUsIGlnbm9yaW5nIFwiZGlyZWN0b3J5IGV4aXN0c1wiIFZGUyBlcnJvcnNcbiAgICAgIGNvbnN0IHBhcnRzID0gZmlsZS5zcGxpdCgnLycpLnNsaWNlKDAsIC0xKTtcbiAgICAgIGxldCBwYXRoID0gJyc7XG4gICAgICB3aGlsZSAocGFydHMubGVuZ3RoID4gMCkge1xuICAgICAgICBwYXRoICs9IHBhcnRzLnNoaWZ0KCkgKyAnLyc7XG4gICAgICAgIHRyeSB7XG4gICAgICAgICAgYXdhaXQgcHlvZGlkZS5GUy5ta2RpcihwYXRoKTtcbiAgICAgICAgfSBjYXRjaCAoZSkge1xuICAgICAgICAgIGlmIChlLm5hbWUgIT09IFwiRXJybm9FcnJvclwiKSB0aHJvdyBlO1xuICAgICAgICAgIGlmIChlLmVycm5vICE9PSAyMCkge1xuICAgICAgICAgICAgY29uc3QgZXJyb3JUZXh0UHRyID0gYXdhaXQgcHlvZGlkZS5fbW9kdWxlLl9zdHJlcnJvcihlLmVycm5vKTtcbiAgICAgICAgICAgIGNvbnN0IGVycm9yVGV4dCA9IGF3YWl0IHB5b2RpZGUuX21vZHVsZS5VVEY4VG9TdHJpbmcoZXJyb3JUZXh0UHRyKTtcbiAgICAgICAgICAgIHRocm93IG5ldyBFcnJvcihgRmlsZXN5c3RlbSBFcnJvciAke2UuZXJybm99IFwiJHtlcnJvclRleHR9XCIuYCk7XG4gICAgICAgICAgfVxuICAgICAgICB9XG4gICAgICB9XG5cbiAgICAgIC8vIFdyaXRlIHRoaXMgZmlsZSB0byB0aGUgVkZTXG4gICAgICB0cnkge1xuICAgICAgICByZXR1cm4gYXdhaXQgcHlvZGlkZS5GUy53cml0ZUZpbGUoZmlsZSwgbmV3IFVpbnQ4QXJyYXkoZGF0YSkpO1xuICAgICAgfSBjYXRjaCAoZSkge1xuICAgICAgICBpZiAoZS5uYW1lICE9PSBcIkVycm5vRXJyb3JcIikgdGhyb3cgZTtcbiAgICAgICAgY29uc3QgZXJyb3JUZXh0UHRyID0gYXdhaXQgcHlvZGlkZS5fbW9kdWxlLl9zdHJlcnJvcihlLmVycm5vKTtcbiAgICAgICAgY29uc3QgZXJyb3JUZXh0ID0gYXdhaXQgcHlvZGlkZS5fbW9kdWxlLlVURjhUb1N0cmluZyhlcnJvclRleHRQdHIpO1xuICAgICAgICB0aHJvdyBuZXcgRXJyb3IoYEZpbGVzeXN0ZW0gRXJyb3IgJHtlLmVycm5vfSBcIiR7ZXJyb3JUZXh0fVwiLmApO1xuICAgICAgfVxuICAgIH0pLnJlZHVjZSgoY3VyLCBuZXh0KSA9PiBjdXIudGhlbihuZXh0KSwgUHJvbWlzZS5yZXNvbHZlKCkpO1xuXG4gICAgc3RhdHVzVGV4dC50ZXh0Q29udGVudCA9IGBQeW9kaWRlIGVudmlyb25tZW50IHNldHVwYDtcbiAgICBhd2FpdCBzZXR1cFB5dGhvbihweW9kaWRlKTtcblxuICAgIHN0YXR1c1RleHQucmVtb3ZlKCk7XG4gICAgaWYgKHN0YXR1c0NvbnRhaW5lci5jaGlsZHJlbi5sZW5ndGggPT0gMCkge1xuICAgICAgc3RhdHVzQ29udGFpbmVyLnBhcmVudE5vZGUucmVtb3ZlKCk7XG4gICAgfVxuICAgIHJldHVybiBweW9kaWRlO1xuICB9KSgpLmNhdGNoKChlcnIpID0+IHtcbiAgICBzdGF0dXNUZXh0LnN0eWxlLmNvbG9yID0gXCJ2YXIoLS1leGVyY2lzZS1lZGl0b3ItaGwtZXIsICNBRDAwMDApXCI7XG4gICAgc3RhdHVzVGV4dC50ZXh0Q29udGVudCA9IGVyci5tZXNzYWdlO1xuICAgIC8vaW5kaWNhdG9yQ29udGFpbmVyLnF1ZXJ5U2VsZWN0b3IoXCIuc3Bpbm5lci1ncm93XCIpLmNsYXNzTGlzdC5hZGQoXCJkLW5vbmVcIik7XG4gICAgdGhyb3cgZXJyO1xuICB9KTtcblxuICAvLyBLZWVwIHRyYWNrIG9mIGluaXRpYWwgT0pTIGJsb2NrIHJlbmRlclxuICBjb25zdCByZW5kZXJlZE9qcyA9IHt9O1xuXG4gIGNvbnN0IHByb2Nlc3MgPSBhc3luYyAoY29udGV4dCwgaW5wdXRzKSA9PiB7XG4gICAgY29uc3QgcHlvZGlkZSA9IGF3YWl0IHB5b2RpZGVQcm9taXNlO1xuICAgIGNvbnN0IGV2YWx1YXRvciA9IG5ldyBQeW9kaWRlRXZhbHVhdG9yKHB5b2RpZGUsIGNvbnRleHQpO1xuICAgIGF3YWl0IGV2YWx1YXRvci5wcm9jZXNzKGlucHV0cyk7XG4gICAgcmV0dXJuIGV2YWx1YXRvci5jb250YWluZXI7XG4gIH1cblxuICByZXR1cm4ge1xuICAgIHB5b2RpZGVQcm9taXNlLFxuICAgIHJlbmRlcmVkT2pzLFxuICAgIHByb2Nlc3MsXG4gIH07XG59XG4ifV19
+</script>
+<div id="exercise-loading-indicator" class="exercise-loading-indicator d-none d-flex align-items-center gap-2">
+<div id="exercise-loading-status" class="d-flex gap-2">
+
+</div>
+<div class="spinner-grow spinner-grow-sm">
+
+</div>
+</div>
+<script type="vfs-file">
+WyJhc3NldHMvdW5yZWdpc3Rlci1jb2ktc3cuanMiLCJhc3NldHMvaGVscGVyLmpzIl0=
+</script>
 </section></section>
     </div>
   <div class="quarto-auto-generated-content" style="display: none;">
@@ -1609,6 +1516,17 @@ Sky Sheng
           RevealZoom
         ]
       });
+    </script>
+    <script type="ojs-module-contents">
+    eyJjb250ZW50cyI6W119
+    </script>
+    <script type="module">
+    if (window.location.protocol === "file:") { alert("The OJS runtime does not work with file:// URLs. Please use a web server to view this document."); }
+    window._ojs.paths.runtimeToDoc = "../../slides/slides";
+    window._ojs.paths.runtimeToRoot = "../..";
+    window._ojs.paths.docToRoot = "../..";
+    window._ojs.selfContained = false;
+    window._ojs.runtime.interpretFromScriptTags();
     </script>
     <script id="quarto-html-after-body" type="application/javascript">
       window.document.addEventListener("DOMContentLoaded", function (event) {
